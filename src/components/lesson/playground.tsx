@@ -2,15 +2,26 @@
 
 import { closeBrackets, closeBracketsKeymap } from "@codemirror/autocomplete";
 import { defaultKeymap, history, historyKeymap, indentWithTab } from "@codemirror/commands";
+import { css } from "@codemirror/lang-css";
+import { html } from "@codemirror/lang-html";
 import { python } from "@codemirror/lang-python";
 import { bracketMatching, HighlightStyle, indentOnInput, indentUnit, syntaxHighlighting } from "@codemirror/language";
 import { EditorState } from "@codemirror/state";
 import { drawSelection, EditorView, highlightActiveLine, keymap, lineNumbers } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
 import { AlertTriangle, Check, CircleCheck, Loader2, Play, RotateCcw, Square, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { grade, type ExerciseTest, type Verdict } from "@/lib/python/grade";
-import { runPython, stopPython, warmUp, type OutputChunk, type RunStatus } from "@/lib/python/runner";
+import { HtmlPreview, htmlPages, requestCalls, startPath } from "./html-preview";
+import {
+  packagesFor,
+  runPython,
+  stopPython,
+  warmUp,
+  type OutputChunk,
+  type Route,
+  type RunStatus,
+} from "@/lib/python/runner";
 import { cn, fill } from "@/lib/utils";
 
 export type PlaygroundLabels = {
@@ -31,6 +42,28 @@ export type PlaygroundLabels = {
   stopped: string;
   crash: string;
   offline: string;
+  viewText: string;
+  viewPreview: string;
+  chart: string;
+  previewPage: string;
+  previewPrevious: string;
+  previewNext: string;
+  previewFrame: string;
+  previewNote: string;
+  previewBrowseNote: string;
+  previewAddress: string;
+  previewGo: string;
+  previewBack: string;
+  previewLoading: string;
+  previewExpired: string;
+  previewLog: string;
+  previewNotFound: string;
+  previewNotAllowed: string;
+  previewNotAllowedGet: string;
+  previewBadRequest: string;
+  previewServerError: string;
+  previewOtherError: string;
+  previewRoutes: string;
 };
 
 /** Labels for exercise checking; {n} {passed} {total} are filled with fill(). */
@@ -50,7 +83,7 @@ export type CheckLabels = {
 
 type Phase = "idle" | "loading" | "running" | "input" | "done";
 
-const highlight = HighlightStyle.define([
+export const highlight = HighlightStyle.define([
   {
     tag: [tags.keyword, tags.controlKeyword, tags.definitionKeyword, tags.moduleKeyword],
     color: "var(--code-keyword)",
@@ -59,9 +92,12 @@ const highlight = HighlightStyle.define([
   { tag: [tags.string, tags.special(tags.string)], color: "var(--code-string)" },
   { tag: [tags.number, tags.bool, tags.null], color: "var(--code-number)" },
   { tag: tags.comment, color: "var(--code-comment)", fontStyle: "italic" },
+  { tag: [tags.tagName, tags.angleBracket], color: "var(--code-keyword)" },
+  { tag: [tags.attributeName, tags.propertyName], color: "var(--code-number)" },
+  { tag: tags.className, color: "var(--code-keyword)" },
 ]);
 
-const theme = EditorView.theme({
+export const theme = EditorView.theme({
   "&": { backgroundColor: "transparent" },
   "&.cm-focused": { outline: "none" },
   ".cm-content": { fontFamily: "var(--font-jetbrains), monospace", padding: "12px 0", caretColor: "var(--foreground)" },
@@ -81,29 +117,54 @@ const endNotice: Partial<Record<RunStatus, keyof PlaygroundLabels>> = {
   offline: "offline",
 };
 
+const MAIN = "main.py";
+
 export function Playground({
   initialCode,
+  files,
   expectError,
   labels,
   tests,
+  htmlOutput,
   checkLabels,
   onChecked,
 }: {
   initialCode: string;
+  /** Extra files next to main.py, e.g. { "templates/index.html": "..." }, each in its own editor tab. */
+  files?: Record<string, string>;
   expectError?: boolean;
   labels: PlaygroundLabels;
   /** Exercise mode: adds "Check" which runs the code once per test. */
   tests?: ExerciseTest[];
+  /** Grade printed HTML without counting indentation and blank lines (templates written across lines). */
+  htmlOutput?: boolean;
   checkLabels?: CheckLabels;
   onChecked?: (passed: boolean) => void;
 }) {
   const code = initialCode.trim();
+  const filesKey = JSON.stringify(files ?? {});
+  const initial = useMemo<Record<string, string>>(() => {
+    const extra = JSON.parse(filesKey) as Record<string, string>;
+    return { [MAIN]: code, ...Object.fromEntries(Object.entries(extra).map(([k, v]) => [k, v.trim()])) };
+  }, [code, filesKey]);
+  const names = Object.keys(initial);
+  const [tab, setTab] = useState(MAIN);
+  // One editor state per file (keeps each file's undo history); the view shows the active one.
+  const states = useRef<Record<string, EditorState>>({});
+  const makeState = useRef<(name: string) => EditorState>(null!);
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView>(null);
   const runRef = useRef<() => void>(() => {});
   const [phase, setPhase] = useState<Phase>("idle");
   const [out, setOut] = useState<OutputChunk[]>([]);
+  const [outView, setOutView] = useState<"text" | "preview">("text");
+  const [runId, setRunId] = useState<number>(); // set when the run left a Flask app to browse
+  const [ranCalls, setRanCalls] = useState<{ method: string; path: string }[]>([]);
+  const [routes, setRoutes] = useState<Route[]>([]);
+  const [ranFiles, setRanFiles] = useState<Record<string, string>>({}); // the file tabs of the run shown, for the preview's CSS
   const [notice, setNotice] = useState<keyof PlaygroundLabels | null>(null);
+  // pandas prints tables: wrapping their lines would scramble the columns, so data output scrolls sideways instead.
+  const [tables, setTables] = useState(false);
   const [answer, setAnswer] = useState("");
   const [verdicts, setVerdicts] = useState<Verdict[] | null>(null);
   const [checking, setChecking] = useState(false); // the panel shows check results, not a run's output
@@ -111,21 +172,22 @@ export function Playground({
   const session = useRef({ inputs: [] as string[], seed: 0 });
 
   useEffect(() => {
-    const v = new EditorView({
-      parent: host.current!,
-      state: EditorState.create({
-        doc: code,
+    const create = (name: string) =>
+      EditorState.create({
+        doc: initial[name] ?? "",
         extensions: [
           lineNumbers(),
+          // Wrap long lines so learners never scroll sideways to read code.
+          EditorView.lineWrapping,
           highlightActiveLine(),
           history(),
           drawSelection(),
-          indentUnit.of("    "),
+          indentUnit.of(name.endsWith(".py") ? "    " : "  "),
           EditorState.tabSize.of(4),
           indentOnInput(),
           bracketMatching(),
           closeBrackets(),
-          python(),
+          name.endsWith(".html") ? html() : name.endsWith(".css") ? css() : name.endsWith(".py") ? python() : [],
           syntaxHighlighting(highlight),
           theme,
           EditorView.contentAttributes.of({ "aria-label": labels.editor }),
@@ -144,17 +206,47 @@ export function Playground({
             indentWithTab,
           ]),
         ],
-      }),
-    });
+      });
+    makeState.current = create;
+    states.current = {};
+    setTab(MAIN);
+    const v = new EditorView({ parent: host.current!, state: create(MAIN) });
     view.current = v;
     return () => v.destroy();
-  }, [code, labels.editor]);
+  }, [initial, labels.editor]);
+
+  /** Every file's current text; main.py is the program, the rest are written next to it before a run. */
+  function contents() {
+    const all: Record<string, string> = {};
+    for (const name of names) {
+      const state = name === tab ? view.current!.state : states.current[name];
+      all[name] = state ? state.doc.toString() : initial[name]!;
+    }
+    const { [MAIN]: main, ...rest } = all;
+    // Trimmed like the lesson tests do, so a blank first line in a template doesn't change the output.
+    const extra = Object.fromEntries(Object.entries(rest).map(([k, v]) => [k, v.trim()]));
+    return { main: main!, extra };
+  }
+
+  function switchTo(name: string) {
+    if (name === tab) return;
+    const v = view.current!;
+    states.current[tab] = v.state;
+    v.setState(states.current[name] ?? makeState.current(name));
+    setTab(name);
+  }
 
   async function execute(inputs: string[]) {
     session.current.inputs = inputs;
     setNotice(null);
-    const result = await runPython(view.current!.state.doc.toString(), inputs, session.current.seed, setPhase);
+    const { main, extra } = contents();
+    const result = await runPython(main, inputs, session.current.seed, setPhase, true, extra);
     setOut(result.out);
+    setRanFiles(extra);
+    setRanCalls(requestCalls(main));
+    setTables(packagesFor(main).includes("data"));
+    setRoutes(result.routes ?? []);
+    setRunId(result.runId);
     setNotice(endNotice[result.status] ?? null);
     setPhase(result.status === "input" ? "input" : "done");
   }
@@ -163,6 +255,7 @@ export function Playground({
     if (phase === "loading" || phase === "running") return;
     session.current.seed = Math.floor(Math.random() * 2 ** 31);
     setOut([]);
+    setRunId(undefined);
     setVerdicts(null);
     setChecking(false);
     void execute([]);
@@ -173,21 +266,22 @@ export function Playground({
 
   async function check() {
     if (!tests || phase === "loading" || phase === "running") return;
-    const source = view.current!.state.doc.toString();
+    const { main, extra } = contents();
     setOut([]);
+    setRunId(undefined);
     setNotice(null);
     setVerdicts(null);
     setChecking(true);
     const results: Verdict[] = [];
     for (const test of tests) {
-      const result = await runPython(source, test.input ?? [], 0, setPhase, false);
+      const result = await runPython(main, test.input ?? [], 0, setPhase, false, extra);
       // Stop or no Python: not the learner's fault, so no verdicts.
       if (result.status === "stopped" || result.status === "offline") {
         setNotice(result.status);
         setPhase("done");
         return;
       }
-      results.push(grade(test, result));
+      results.push(grade(test, result, htmlOutput));
     }
     setVerdicts(results);
     setPhase("done");
@@ -196,21 +290,50 @@ export function Playground({
 
   function reset() {
     if (phase === "loading" || phase === "running") stopPython();
-    const v = view.current!;
-    v.dispatch({ changes: { from: 0, to: v.state.doc.length, insert: code } });
+    states.current = {};
+    view.current!.setState(makeState.current(tab));
     setOut([]);
+    setRunId(undefined);
     setNotice(null);
     setVerdicts(null);
     setPhase("idle");
   }
 
   const busy = phase === "loading" || phase === "running";
+  // Complete HTML pages the program printed (Flask responses): these can also be shown rendered.
+  const pages =
+    busy || checking ? [] : htmlPages(out.flatMap(([kind, text]) => (kind === "out" ? [text] : [])).join(""));
+
+  // Something to look at: a printed page, or a running app with a GET page to open (a POST-only API has none).
+  const canPreview = pages.length > 0 || (runId !== undefined && startPath(ranCalls, routes) !== null);
 
   return (
     <div data-phase={phase} className="my-6 overflow-hidden rounded-2xl border bg-card">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2">
         <div className="flex min-w-0 items-center gap-3 pl-1 font-mono text-[0.78rem] text-muted-foreground">
-          <span>main.py</span>
+          {names.length > 1 ? (
+            <div role="tablist" className="flex flex-wrap gap-1">
+              {names.map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  role="tab"
+                  aria-selected={name === tab}
+                  onClick={() => switchTo(name)}
+                  className={cn(
+                    "rounded-full px-2.5 py-1 outline-none focus-visible:ring-4 focus-visible:ring-ring/50",
+                    name === tab
+                      ? "bg-primary/10 font-semibold text-primary-text"
+                      : "hover:bg-muted hover:text-foreground",
+                  )}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <span>{MAIN}</span>
+          )}
           {expectError && (
             <span className="font-sans text-[0.75rem] font-semibold text-highlight-text">
               <AlertTriangle className="mr-1 inline size-3.5 align-[-2px]" aria-hidden />
@@ -262,16 +385,43 @@ export function Playground({
       </div>
 
       {/* 16px on phones so iOS does not zoom in when the editor gets focus. */}
-      <div ref={host} className="overflow-x-auto text-[16px] sm:text-[0.875rem]">
+      <div ref={host} className="text-[16px] sm:text-[0.875rem]">
         {/* Shown until CodeMirror mounts (and without JavaScript). */}
-        <pre className="m-0 px-4 py-3 font-mono leading-[1.4] [&:not(:only-child)]:hidden">{code}</pre>
+        <pre className="m-0 px-4 py-3 font-mono leading-[1.4] break-words whitespace-pre-wrap [&:not(:only-child)]:hidden">
+          {code}
+        </pre>
       </div>
 
       {phase !== "idle" && (
         <div className="border-t bg-muted/40 px-4 py-3">
-          <p className="mt-0 mb-1.5 text-[0.72rem] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
-            {checking ? checkLabels?.check : labels.output}
-          </p>
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <p className="my-0 text-[0.72rem] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+              {checking ? checkLabels?.check : labels.output}
+            </p>
+            {canPreview && (
+              <div
+                role="tablist"
+                aria-label={labels.output}
+                className="flex gap-1 rounded-full border bg-background p-0.5"
+              >
+                {(["text", "preview"] as const).map((v) => (
+                  <button
+                    key={v}
+                    type="button"
+                    role="tab"
+                    aria-selected={outView === v}
+                    onClick={() => setOutView(v)}
+                    className={cn(
+                      "rounded-full px-2.5 py-0.5 text-[0.75rem] font-semibold outline-none focus-visible:ring-4 focus-visible:ring-ring/50",
+                      outView === v ? "bg-primary/10 text-primary-text" : "text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {v === "text" ? labels.viewText : labels.viewPreview}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           <div aria-live="polite" className="font-mono text-[0.85rem] leading-relaxed">
             {busy ? (
               <p className="my-0 flex items-center gap-2 font-sans text-muted-foreground">
@@ -282,13 +432,59 @@ export function Playground({
               <CheckResults tests={tests} verdicts={verdicts} labels={checkLabels} runnerLabels={labels} />
             ) : (
               <>
-                {out.length > 0 ? (
-                  <pre className="m-0 max-h-80 overflow-auto whitespace-pre-wrap">
-                    {out.map(([kind, text], i) => (
-                      <span key={i} className={cn(kind === "err" && "text-destructive")}>
-                        {text}
-                      </span>
-                    ))}
+                {canPreview && outView === "preview" ? (
+                  <HtmlPreview
+                    key={runId}
+                    pages={pages}
+                    files={ranFiles}
+                    calls={ranCalls}
+                    routes={routes}
+                    runId={runId}
+                    labels={{
+                      page: labels.previewPage,
+                      previous: labels.previewPrevious,
+                      next: labels.previewNext,
+                      frame: labels.previewFrame,
+                      note: labels.previewNote,
+                      browseNote: labels.previewBrowseNote,
+                      address: labels.previewAddress,
+                      go: labels.previewGo,
+                      back: labels.previewBack,
+                      loading: labels.previewLoading,
+                      expired: labels.previewExpired,
+                      log: labels.previewLog,
+                      notFound: labels.previewNotFound,
+                      notAllowed: labels.previewNotAllowed,
+                      notAllowedGet: labels.previewNotAllowedGet,
+                      badRequest: labels.previewBadRequest,
+                      serverError: labels.previewServerError,
+                      otherError: labels.previewOtherError,
+                      routes: labels.previewRoutes,
+                    }}
+                  />
+                ) : out.length > 0 ? (
+                  <pre
+                    className={cn(
+                      "m-0 overflow-auto",
+                      tables ? "max-h-[40rem] whitespace-pre" : "max-h-80 whitespace-pre-wrap",
+                    )}
+                  >
+                    {out.map(([kind, text], i) =>
+                      kind === "img" ? (
+                        // A PNG data URL from plt.show(); next/image has nothing to optimise here.
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          key={i}
+                          src={text}
+                          alt={labels.chart}
+                          className="my-2 block h-auto max-w-full rounded-lg border bg-white"
+                        />
+                      ) : (
+                        <span key={i} className={cn(kind === "err" && "whitespace-pre-wrap text-destructive")}>
+                          {text}
+                        </span>
+                      ),
+                    )}
                   </pre>
                 ) : (
                   !notice &&

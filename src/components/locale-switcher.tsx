@@ -33,7 +33,7 @@ export function LocaleSwitcher({ label, names }: { label: string; names: Record<
           key={l}
           type="button"
           lang={l}
-          aria-label={names[l]}
+          title={names[l]}
           aria-pressed={l === locale}
           onClick={() => choose(l)}
           className={cn(
@@ -42,6 +42,8 @@ export function LocaleSwitcher({ label, names }: { label: string; names: Record<
           )}
         >
           {l}
+          {/* Name reads "ID Bahasa Indonesia": it starts with what's on the button (WCAG 2.5.3). */}
+          <span className="sr-only"> {names[l]}</span>
         </button>
       ))}
     </div>

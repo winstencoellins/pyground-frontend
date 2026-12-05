@@ -37,7 +37,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   return (
     <>
       <SiteHeader />
-      <main id="top" className="flex-1">
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <Hero />
         <TopicStrip />
         <Why />

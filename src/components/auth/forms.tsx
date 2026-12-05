@@ -304,6 +304,10 @@ export function ResetForm() {
   const { t, fields } = useAuthText();
   const params = useSearchParams();
   const token = params.get("token");
+  // A marketer's invite (an admin created the account): same token flow, "create" wording, then the partner portal.
+  const invite = params.get("invite") === "1";
+  const r = (key: "title" | "body" | "submit" | "doneTitle" | "doneBody" | "signIn" | "invalidBody") =>
+    invite ? t(`reset.invite.${key}`) : t(`reset.${key}`);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<AuthErrorKey | null>(null);
   const [done, setDone] = useState(false);
@@ -311,7 +315,7 @@ export function ResetForm() {
   if (!token || params.get("error") || error === "INVALID_TOKEN") {
     return (
       <>
-        <AuthHeading title={t("reset.invalidTitle")} body={t("reset.invalidBody")} />
+        <AuthHeading title={t("reset.invalidTitle")} body={r("invalidBody")} />
         <Link
           href="/forgot-password"
           className="inline-flex h-12 w-full items-center justify-center rounded-full bg-foreground text-[0.95rem] font-semibold text-background"
@@ -325,12 +329,12 @@ export function ResetForm() {
   if (done) {
     return (
       <>
-        <AuthHeading title={t("reset.doneTitle")} body={t("reset.doneBody")} />
+        <AuthHeading title={r("doneTitle")} body={r("doneBody")} />
         <Link
-          href="/sign-in"
+          href={invite ? "/marketer/sign-in" : "/sign-in"}
           className="inline-flex h-12 w-full items-center justify-center rounded-full bg-foreground text-[0.95rem] font-semibold text-background"
         >
-          {t("reset.signIn")}
+          {r("signIn")}
         </Link>
       </>
     );
@@ -350,7 +354,7 @@ export function ResetForm() {
 
   return (
     <>
-      <AuthHeading title={t("reset.title")} body={t("reset.body")} />
+      <AuthHeading title={r("title")} body={r("body")} />
       <form onSubmit={onSubmit} className="grid gap-4">
         {error && <FormMessage tone="error">{t(`errors.${error}`)}</FormMessage>}
         <PasswordField
@@ -363,7 +367,7 @@ export function ResetForm() {
           maxLength={128}
           {...fields}
         />
-        <SubmitButton pending={pending}>{t("reset.submit")}</SubmitButton>
+        <SubmitButton pending={pending}>{r("submit")}</SubmitButton>
       </form>
     </>
   );

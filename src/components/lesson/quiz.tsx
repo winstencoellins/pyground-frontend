@@ -69,7 +69,7 @@ export function Quiz({ questions, slug, labels }: { questions: QuizQuestion[]; s
                   {qi + 1}. {q.question}
                 </legend>
                 {q.code && (
-                  <pre className="mt-0 mb-3 overflow-x-auto rounded-xl border bg-muted px-4 py-3 font-mono text-[0.85rem] leading-relaxed">
+                  <pre className="mt-0 mb-3 rounded-xl border bg-muted px-4 py-3 font-mono text-[0.85rem] leading-relaxed break-words whitespace-pre-wrap">
                     {q.code.trim()}
                   </pre>
                 )}

@@ -1,9 +1,10 @@
-import { ArrowLeft, ArrowRight, Check, ChevronDown, Lock } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, Lock } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { getLessonIndex } from "@/lib/lessons";
 import { cn } from "@/lib/utils";
+import { isCheckpoint, Tick } from "@/components/progress/tick";
 
 type Index = Awaited<ReturnType<typeof getLessonIndex>>;
 type Stage = Index["stages"][number];
@@ -36,23 +37,26 @@ export async function StageNav({
 
   const heading = (
     <span className="grid gap-0.5">
-      <span className="text-[0.7rem] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
-        {t("stage", { number: stage.stage })}
-      </span>
       <span className="font-semibold">{stage.title}</span>
+      <span className="text-[0.8rem] text-muted-foreground">{t("stage", { number: stage.stage })}</span>
     </span>
   );
   const progress = completed && (
     <div className="grid gap-1.5">
-      <div
-        role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={lessons.length}
-        aria-valuenow={done}
-        aria-label={t("stageProgress", { done, total: lessons.length })}
-        className="h-1.5 overflow-hidden rounded-full bg-muted"
-      >
-        <div className="bg-brand-gradient h-full rounded-full" style={{ width: `${(done / lessons.length) * 100}%` }} />
+      {/* The stage as lesson squares, grouped by module, same as the dashboard. */}
+      <div aria-hidden className="flex flex-wrap gap-x-2 gap-y-1">
+        {stage.modules.map((m) => (
+          <span key={m.id} className="flex gap-[3px]">
+            {m.lessons.map((l) => (
+              <Tick
+                key={l.slug}
+                state={completed.has(l.slug) ? "done" : l.slug === slug ? "next" : "todo"}
+                checkpoint={isCheckpoint(l.slug)}
+                locked={l.locked}
+              />
+            ))}
+          </span>
+        ))}
       </div>
       <p className="text-[0.78rem] text-muted-foreground">{t("stageProgress", { done, total: lessons.length })}</p>
     </div>
@@ -76,15 +80,13 @@ export async function StageNav({
                       current && "bg-primary/10 font-semibold text-primary-text hover:bg-primary/10",
                     )}
                   >
-                    <span
-                      className={cn(
-                        "grid size-4 shrink-0 place-items-center rounded-full border",
-                        isDone && "border-success bg-success text-background",
-                        current && !isDone && "border-primary",
-                      )}
-                    >
-                      {isDone && <Check className="size-2.5" strokeWidth={3.5} aria-label={t("doneLabel")} />}
+                    <span className="shrink-0">
+                      <Tick
+                        state={isDone ? "done" : current ? "next" : "todo"}
+                        checkpoint={isCheckpoint(lesson.slug)}
+                      />
                     </span>
+                    {isDone && <span className="sr-only">{t("doneLabel")}:</span>}
                     <span className="min-w-0 flex-1 leading-snug break-words">{lesson.title}</span>
                     {lesson.locked && (
                       <Lock className="size-3.5 shrink-0 text-muted-foreground" aria-label={t("locked")} />

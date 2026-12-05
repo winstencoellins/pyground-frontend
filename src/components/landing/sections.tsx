@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { brand } from "@/config/brand";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { landingOnly } from "@/config/routes";
 import { DashboardMock } from "./dashboard-mock";
 import { stageVisuals, type StageShape, type StageStatus } from "./data";
 import { LearnTicker } from "./learn-ticker";
@@ -36,9 +37,11 @@ export function Hero() {
           <p className="motion-enter max-w-[30em] text-[1.05rem] leading-relaxed text-muted-foreground [--i:2]">
             {t("body")}
           </p>
-          <PillLink href="/sign-up" className="motion-enter [--i:3]">
-            {t("cta")}
-          </PillLink>
+          {!landingOnly && (
+            <PillLink href="/sign-up" className="motion-enter [--i:3]">
+              {t("cta")}
+            </PillLink>
+          )}
           <ul className="motion-enter mt-4 grid gap-1.5 text-sm text-muted-foreground [--i:4]">
             {points.map((p) => (
               <li key={p} className="flex items-center gap-2">
@@ -179,7 +182,7 @@ export function Overview() {
           <SectionTitle tag={t("tag")} label={t("label")} title={t("title")}>
             {t("body")}
           </SectionTitle>
-          <PillLink href="/sign-up">{t("cta")}</PillLink>
+          {!landingOnly && <PillLink href="/sign-up">{t("cta")}</PillLink>}
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[0.88rem]">
             {(t.raw("points") as string[]).map((p) => (
               <li key={p} className="flex items-center gap-2">
@@ -240,6 +243,113 @@ function Shape({ kind }: { kind: StageShape }) {
         ))}
       </div>
     );
+  if (kind === "frame")
+    // A browser window: the page you build in the HTML & CSS stage.
+    return (
+      <div className={cn(base, "grid w-28 gap-1.5 overflow-hidden rounded-xl bg-card p-2 pt-0")}>
+        <div
+          className="-mx-2 flex gap-1 px-2 py-1.5"
+          style={{ background: "color-mix(in srgb, var(--primary) 70%, #fff)" }}
+        >
+          {[0, 1, 2].map((i) => (
+            <span key={i} className="size-1.5 rounded-full bg-white/80" />
+          ))}
+        </div>
+        <span className="h-2.5 w-3/4 rounded-sm" style={{ background: "var(--primary)" }} />
+        <span className="h-1.5 rounded-sm bg-muted-foreground/25" />
+        <span className="h-1.5 w-5/6 rounded-sm bg-muted-foreground/25" />
+        <div className="grid grid-cols-2 gap-1.5">
+          <span className="h-6 rounded-md" style={{ background: "color-mix(in srgb, var(--primary) 35%, #fff)" }} />
+          <span className="h-6 rounded-md" style={{ background: "var(--highlight)" }} />
+        </div>
+      </div>
+    );
+  if (kind === "chips")
+    // Utility classes stacking up into a design: the advanced (Tailwind) stage.
+    return (
+      <div className={cn(base, "grid w-28 justify-items-start gap-1.5")}>
+        {[
+          ["w-16", "var(--primary)"],
+          ["w-24", "color-mix(in srgb, var(--primary) 45%, #fff)"],
+          ["w-12", "var(--highlight)"],
+          ["w-20", "color-mix(in srgb, var(--primary) 70%, #fff)"],
+        ].map(([w, bg], i) => (
+          <span
+            key={i}
+            className={cn("h-5 rounded-full shadow-[inset_0_1px_2px_rgb(255_255_255/0.6)]", w)}
+            style={{ background: bg, marginLeft: `${(i % 2) * 12}px` }}
+          />
+        ))}
+      </div>
+    );
+  if (kind === "bars")
+    // A bar chart: what the data analysis stage draws.
+    return (
+      <div
+        className={cn(
+          base,
+          "flex h-24 w-28 items-end gap-1.5 border-b-2 border-l-2 border-muted-foreground/40 p-1.5 pt-0",
+        )}
+      >
+        {[45, 70, 55, 100].map((h, i) => (
+          <span
+            key={i}
+            className="flex-1 rounded-t-md"
+            style={{
+              height: `${h}%`,
+              background: i === 3 ? "var(--highlight)" : `color-mix(in srgb, var(--primary) ${40 + i * 20}%, #fff)`,
+            }}
+          />
+        ))}
+      </div>
+    );
+  if (kind === "table")
+    // Rows and columns: the SQL stage.
+    return (
+      <div className={cn(base, "grid w-28 grid-cols-3 gap-1 rounded-xl bg-card p-2")}>
+        {Array.from({ length: 12 }, (_, i) => (
+          <span
+            key={i}
+            className="h-3.5 rounded-sm"
+            style={{
+              background:
+                i < 3
+                  ? "var(--primary)"
+                  : i === 7
+                    ? "var(--highlight)"
+                    : "color-mix(in srgb, var(--primary) 22%, #fff)",
+            }}
+          />
+        ))}
+      </div>
+    );
+  if (kind === "pipeline")
+    // Data flowing through steps: the data engineering stage.
+    return (
+      <div className={cn(base, "flex w-32 items-center")}>
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="flex flex-1 items-center last:flex-none">
+            <span
+              className="size-8 shrink-0 rounded-lg shadow-[inset_0_1px_2px_rgb(255_255_255/0.6)]"
+              style={{
+                background: i === 2 ? "var(--highlight)" : `color-mix(in srgb, var(--primary) ${50 + i * 30}%, #fff)`,
+              }}
+            />
+            {i < 2 && <span className="h-1 flex-1 bg-muted-foreground/40" />}
+          </div>
+        ))}
+      </div>
+    );
+  if (kind === "api")
+    // A JSON response: the FastAPI stage.
+    return (
+      <div className={cn(base, "grid w-28 gap-1.5 rounded-xl bg-card p-2.5 font-mono text-[0.7rem] font-bold")}>
+        <span style={{ color: "var(--primary)" }}>{"{"}</span>
+        <span className="ml-3 h-2 w-14 rounded-sm" style={{ background: "var(--primary)" }} />
+        <span className="ml-3 h-2 w-10 rounded-sm" style={{ background: "var(--highlight)" }} />
+        <span style={{ color: "var(--primary)" }}>{"}"}</span>
+      </div>
+    );
   return (
     <div
       className={cn(base, "h-24 w-28")}
@@ -255,7 +365,7 @@ function Shape({ kind }: { kind: StageShape }) {
 const statusClass: Record<StageStatus, string> = {
   free: "bg-highlight text-highlight-foreground",
   paid: "border text-muted-foreground",
-  soon: "bg-muted text-primary-text",
+  soon: "border border-dashed text-muted-foreground",
 };
 
 export function Stages() {
@@ -267,14 +377,20 @@ export function Stages() {
         <SectionTitle tag={t("tag")} label={t("label")} title={t("title")}>
           {t("body")}
         </SectionTitle>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-start lg:[--stagger:14px]">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-start">
           {items.map((s, i) => {
             const v = stageVisuals[i]!;
+            const soon = v.status === "soon";
             return (
               <article
                 key={s.title}
-                className="motion-reveal grid gap-4 rounded-[20px] border bg-card p-5 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_40px_-28px_rgb(10_31_28/0.45)]"
-                style={{ ...order(i), marginTop: `calc(var(--stagger, 0px) * ${i})` }}
+                className={cn(
+                  "motion-reveal grid gap-4 rounded-[20px] border p-5",
+                  soon
+                    ? "border-dashed"
+                    : "bg-card transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_40px_-28px_rgb(10_31_28/0.45)]",
+                )}
+                style={order(i)}
               >
                 <div className="grid gap-1">
                   <div className="flex items-center justify-between gap-2">
@@ -293,7 +409,12 @@ export function Stages() {
                   <h3 className="text-[1.15rem] font-semibold tracking-tight">{s.title}</h3>
                   <p className="text-[0.85rem] leading-relaxed text-muted-foreground">{s.summary}</p>
                 </div>
-                <div className="grid aspect-[4/3] place-items-center rounded-2xl bg-muted bg-[radial-gradient(circle_at_50%_35%,var(--card),var(--muted))]">
+                <div
+                  className={cn(
+                    "grid aspect-[4/3] place-items-center rounded-2xl bg-muted bg-[radial-gradient(circle_at_50%_35%,var(--card),var(--muted))]",
+                    soon && "opacity-70 grayscale-[35%]",
+                  )}
+                >
                   <div className="motion-float" style={order(i)}>
                     <Shape kind={v.shape} />
                   </div>
@@ -380,7 +501,7 @@ export function Pricing() {
                 <CheckItem key={f}>{f}</CheckItem>
               ))}
             </ul>
-            <OutlinePill href="/sign-up">{t("free.cta")}</OutlinePill>
+            {!landingOnly && <OutlinePill href="/sign-up">{t("free.cta")}</OutlinePill>}
           </div>
 
           <div className="motion-reveal overflow-hidden rounded-[22px] border-2 border-highlight [--i:1]">
@@ -407,7 +528,7 @@ export function Pricing() {
                   <CheckItem key={f}>{f}</CheckItem>
                 ))}
               </ul>
-              <PillLink href="/billing">{t("pass.cta")}</PillLink>
+              {!landingOnly && <PillLink href="/billing">{t("pass.cta")}</PillLink>}
             </div>
           </div>
         </div>
@@ -464,9 +585,11 @@ export function FinalCta() {
             </h2>
             <p className="text-white/70">{t("body")}</p>
             <div className="flex flex-wrap gap-3">
-              <PillLink href="/sign-up" tone="light">
-                {t("primary")}
-              </PillLink>
+              {!landingOnly && (
+                <PillLink href="/sign-up" tone="light">
+                  {t("primary")}
+                </PillLink>
+              )}
               <a
                 href="#kurikulum"
                 className="inline-flex h-12 items-center rounded-full border border-white/30 px-5 text-[0.95rem] font-semibold hover:border-white/60"
@@ -516,13 +639,17 @@ export function SiteFooter() {
         [t("links.faq"), "#faq"],
       ],
     },
-    {
-      title: t("account"),
-      links: [
-        [t("links.signIn"), "/sign-in"],
-        [t("links.signUp"), "/sign-up"],
-      ],
-    },
+    ...(landingOnly
+      ? []
+      : [
+          {
+            title: t("account"),
+            links: [
+              [t("links.signIn"), "/sign-in"],
+              [t("links.signUp"), "/sign-up"],
+            ],
+          },
+        ]),
   ];
   return (
     <footer className="pt-10 pb-12">

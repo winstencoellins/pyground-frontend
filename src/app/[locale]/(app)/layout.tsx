@@ -11,7 +11,7 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
   return (
     <>
       <AppHeader />
-      <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 py-10 sm:px-6">
+      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[1200px] flex-1 px-4 py-10 outline-none sm:px-6">
         {/* The session check reads cookies, so it streams in after the static shell. */}
         <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
           <AuthGate locale={locale}>{children}</AuthGate>

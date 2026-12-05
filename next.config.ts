@@ -24,7 +24,8 @@ const csp = [
   `worker-src 'self' ${PYODIDE_CDN}`,
   `connect-src 'self' ${PYODIDE_CDN}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  // https: so images in lesson previews (students' own HTML) load; images can't run code.
+  "img-src 'self' data: blob: https:",
   "font-src 'self'",
   "object-src 'none'",
   "frame-src 'none'",
@@ -60,10 +61,15 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   turbopack: {
     rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
+      "*.css": [
+        // Tailwind's own stylesheet, imported by lib/web/tailwind-base.ts as a string: lesson previews compile it.
+        { condition: { path: /node_modules\/tailwindcss\/index\.css$/ }, type: "raw" },
+        {
+          condition: { not: { path: /node_modules\/tailwindcss\/index\.css$/ } },
+          loaders: ["@tailwindcss/turbopack"],
+          as: "*.css",
+        },
+      ],
     },
   },
 };

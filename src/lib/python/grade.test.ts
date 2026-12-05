@@ -36,4 +36,15 @@ describe("grade", () => {
     expect(grade(test, { status: "input", out: [] })).toEqual({ pass: false, reason: "input" });
     expect(grade(test, { status: "timeout", out: [] })).toEqual({ pass: false, reason: "timeout" });
   });
+  it("htmlOutput ignores indentation and blank lines, but not the text", () => {
+    const html = { output: "<ul>\n<li>teh</li>\n</ul>" };
+    const ok = {
+      status: "ok" as const,
+      out: [["out", "\n  <ul>\n\n    <li>teh</li>\n  </ul>\n"]] as ["out", string][],
+    };
+    expect(grade(html, ok, true)).toEqual({ pass: true });
+    expect(grade(html, ok).pass).toBe(false);
+    const wrong = { status: "ok" as const, out: [["out", "<ul><li>kopi</li></ul>"]] as ["out", string][] };
+    expect(grade(html, wrong, true).pass).toBe(false);
+  });
 });

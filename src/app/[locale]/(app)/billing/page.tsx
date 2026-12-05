@@ -6,6 +6,7 @@ import { CheckoutButton } from "@/components/billing/checkout-button";
 import { PassPrice } from "@/components/landing/pass-price";
 import { Link } from "@/i18n/navigation";
 import { serverApi } from "@/lib/api-server";
+import { getPaymentMethodName } from "@/lib/payment-method";
 import { getMe } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
@@ -24,11 +25,14 @@ const statusStyle = {
   REFUNDED: "bg-muted text-muted-foreground",
 } as const;
 
-export default async function BillingPage({ params }: PageProps<"/[locale]/billing">) {
+export default async function BillingPage({ params, searchParams }: PageProps<"/[locale]/billing">) {
   const locale = (await params).locale as Locale;
-  const [t, tp, format, me, orders] = await Promise.all([
+  // A share link like /billing?code=K7Q2MX-7K3QX prefills (and checks) the promo code.
+  const { code } = await searchParams;
+  const [t, tp, method, format, me, orders] = await Promise.all([
     getTranslations({ locale, namespace: "Billing" }),
     getTranslations({ locale, namespace: "Pricing" }),
+    getPaymentMethodName(locale),
     getFormatter({ locale }),
     getMe(),
     (await serverApi()).api.payments.orders.get(),
@@ -44,7 +48,10 @@ export default async function BillingPage({ params }: PageProps<"/[locale]/billi
         : accessUntil
           ? t("statusExpired", { date: date(accessUntil) })
           : t("statusFree");
+  const state = me?.role === "ADMIN" ? "admin" : active ? "active" : accessUntil ? "expired" : "free";
+  const daysLeft = active ? Math.ceil((accessUntil.getTime() - new Date().getTime()) / 86_400_000) : 0;
   const list = orders.data ?? [];
+  const paid = list.filter((o) => o.status === "PAID");
   // An order whose Snap page can still be paid (newest first, so the latest one).
   const open = list.find((o) => o.status === "PENDING" && o.paymentUrl);
   const rupiah = (n: number) => `Rp${n.toLocaleString(locale === "id" ? "id-ID" : "en-US")}`;
@@ -72,9 +79,9 @@ export default async function BillingPage({ params }: PageProps<"/[locale]/billi
     );
 
   return (
-    <div className="grid max-w-[860px] grid-cols-[minmax(0,1fr)] gap-10">
-      <header className="grid gap-2">
-        <h1 className="text-[clamp(2rem,4vw,2.6rem)] leading-tight font-semibold tracking-[-0.035em]">{t("title")}</h1>
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8">
+      <header className="grid gap-1">
+        <h1 className="text-[2rem] leading-tight font-semibold tracking-[-0.03em]">{t("title")}</h1>
         <p className="text-muted-foreground">{t("body")}</p>
       </header>
 
@@ -107,51 +114,97 @@ export default async function BillingPage({ params }: PageProps<"/[locale]/billi
         </section>
       )}
 
-      <section className="grid gap-6 rounded-[24px] border bg-card p-6 sm:p-8">
-        <p
-          className={cn(
-            "w-fit rounded-full px-3 py-1 text-[0.88rem] font-semibold",
-            active ? statusStyle.PAID : "bg-muted",
+      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <Stat label={t("statAccess")}>
+          <dd className="text-[1.9rem] leading-none font-semibold tracking-[-0.02em]">{t(`accessState.${state}`)}</dd>
+          {/* Active: the days-left card already says until when. */}
+          {!active && <dd className="text-[0.82rem] text-muted-foreground">{status}</dd>}
+        </Stat>
+        <Stat label={t("statDaysLeft")}>
+          <dd className="text-[1.9rem] leading-none font-semibold tracking-[-0.02em] tabular-nums">
+            {active ? t("daysLeft", { count: daysLeft }) : "—"}
+          </dd>
+          {active && (
+            <dd className="text-[0.82rem] text-muted-foreground">{t("untilDate", { date: date(accessUntil) })}</dd>
           )}
-        >
-          {status}
-        </p>
-        <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <div className="grid content-start gap-3">
-            <h2 className="font-semibold text-highlight-text">{t("passName")}</h2>
+        </Stat>
+        <Stat label={t("statPaid")} className="max-sm:col-span-2">
+          <dd className="text-[1.9rem] leading-none font-semibold tracking-[-0.02em] tabular-nums">
+            {rupiah(paid.reduce((n, o) => n + o.amount, 0))}
+          </dd>
+          <dd className="text-[0.82rem] text-muted-foreground">{t("paidCount", { count: paid.length })}</dd>
+        </Stat>
+      </dl>
+
+      {/* The one action on this page, in the dashboard's resume band. */}
+      <section
+        aria-labelledby="pass-title"
+        className="grid gap-6 rounded-[22px] bg-band bg-[image:var(--gradient-band)] p-6 text-band-foreground sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end"
+      >
+        <div className="grid gap-4">
+          <div className="grid gap-2">
+            <h2 id="pass-title" className="text-[1.45rem] leading-tight font-semibold tracking-[-0.02em]">
+              {t("passName")}
+            </h2>
             <p className="flex items-baseline gap-1.5">
               <b className="text-[2.4rem] leading-none font-semibold tracking-tight tabular-nums">
                 <Suspense
-                  fallback={<span className="inline-block h-[0.8em] w-[4.5em] animate-pulse rounded-lg bg-muted" />}
+                  fallback={
+                    <span className="inline-block h-[0.8em] w-[4.5em] animate-pulse rounded-lg bg-band-foreground/15" />
+                  }
                 >
                   <PassPrice locale={locale} fallback={tp("pass.priceFallback")} />
                 </Suspense>
               </b>
-              <span className="text-sm text-muted-foreground">{t("period")}</span>
-            </p>
-            <ul className="mt-1 grid gap-2 text-[0.92rem]">
-              {(tp.raw("pass.features") as string[]).map((f) => (
-                <li key={f} className="flex gap-2.5">
-                  <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden /> {f}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="grid content-start gap-4">
-            {me?.role !== "ADMIN" && (
-              <CheckoutButton
-                label={active ? t("extend") : t("buy")}
-                labels={{ redirecting: t("redirecting"), failed: t("checkoutFailed") }}
-              />
-            )}
-            {active && <p className="text-[0.88rem] text-muted-foreground">{t("extendNote")}</p>}
-            <p className="text-[0.82rem] text-muted-foreground">{tp("methods")}</p>
-            <p className="flex items-center gap-2 text-[0.85rem] text-muted-foreground">
-              <ShieldCheck className="size-4 shrink-0" aria-hidden /> {t("processedBy")}
+              <span className="text-sm text-band-muted">{t("period")}</span>
             </p>
           </div>
+          <ul className="grid gap-2 text-[0.92rem] sm:grid-cols-2 sm:gap-x-6">
+            {(tp.raw("pass.features") as string[]).map((f) => (
+              <li key={f} className="flex gap-2.5">
+                <Check className="mt-0.5 size-4 shrink-0 text-highlight" aria-hidden /> {f}
+              </li>
+            ))}
+          </ul>
+          {active && <p className="text-[0.88rem] text-band-muted">{t("extendNote")}</p>}
         </div>
+        {me?.role !== "ADMIN" && (
+          <CheckoutButton
+            onBand
+            label={active ? t("extend") : t("buy")}
+            labels={{ redirecting: t("redirecting"), failed: t("checkoutFailed") }}
+            locale={locale}
+            initialCode={typeof code === "string" ? code.slice(0, 40) : undefined}
+            code={{
+              label: t("code.label"),
+              placeholder: t("code.placeholder"),
+              apply: t("code.apply"),
+              checking: t("code.checking"),
+              remove: t("code.remove"),
+              applied: t.raw("code.applied") as string,
+              referral: t.raw("code.referral") as string,
+              listPrice: t("code.listPrice"),
+              newPrice: t("code.newPrice"),
+              saving: t.raw("code.saving") as string,
+              errors: {
+                CODE_INVALID: t("code.errors.CODE_INVALID"),
+                CODE_EXPIRED: t("code.errors.CODE_EXPIRED"),
+                CODE_OWN: t("code.errors.CODE_OWN"),
+                CODE_FIRST_ONLY: t("code.errors.CODE_FIRST_ONLY"),
+                CODE_ATTRIBUTED: t("code.errors.CODE_ATTRIBUTED"),
+                RATE_LIMITED: t("code.errors.RATE_LIMITED"),
+                UNKNOWN: t("code.errors.UNKNOWN"),
+              },
+            }}
+          />
+        )}
       </section>
+      <p className="-mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.85rem] text-muted-foreground">
+        <span>{tp("methods")}</span>
+        <span className="flex items-center gap-1.5">
+          <ShieldCheck className="size-4 shrink-0" aria-hidden /> {t("processedBy")}
+        </span>
+      </p>
 
       <section aria-labelledby="orders-title" className="grid gap-4">
         <h2 id="orders-title" className="text-[1.3rem] font-semibold tracking-[-0.02em]">
@@ -171,7 +224,7 @@ export default async function BillingPage({ params }: PageProps<"/[locale]/billi
                   </div>
                   <p className="text-[0.85rem] text-muted-foreground">
                     {date(o.paidAt ?? o.createdAt)}
-                    {o.paymentType && <span className="capitalize"> · {o.paymentType.replaceAll("_", " ")}</span>}
+                    {o.paymentType && <span> · {method(o.paymentType)}</span>}
                   </p>
                   <p className="font-mono text-[0.75rem] break-all text-muted-foreground">{o.orderId}</p>
                 </li>
@@ -194,7 +247,7 @@ export default async function BillingPage({ params }: PageProps<"/[locale]/billi
                       <td className="px-4 py-3 whitespace-nowrap">{date(o.paidAt ?? o.createdAt)}</td>
                       <td className="px-4 py-3 font-mono text-[0.8rem] whitespace-nowrap">{o.orderId}</td>
                       <td className="px-4 py-3 whitespace-nowrap tabular-nums">{rupiah(o.amount)}</td>
-                      <td className="px-4 py-3 capitalize">{o.paymentType?.replaceAll("_", " ") ?? "—"}</td>
+                      <td className="px-4 py-3">{method(o.paymentType)}</td>
                       <td className="px-4 py-3">{badge(o)}</td>
                     </tr>
                   ))}
@@ -204,6 +257,15 @@ export default async function BillingPage({ params }: PageProps<"/[locale]/billi
           </>
         )}
       </section>
+    </div>
+  );
+}
+
+function Stat({ label, className, children }: { label: string; className?: string; children: React.ReactNode }) {
+  return (
+    <div className={cn("grid content-start gap-2 rounded-[18px] border bg-card p-4 sm:px-5", className)}>
+      <dt className="text-[0.85rem] text-muted-foreground">{label}</dt>
+      {children}
     </div>
   );
 }

@@ -154,9 +154,9 @@
   --border: #223a36;
   --input: #223a36;
   --ring: #2dd4bf;
-  --band: #101e1c;
-  --band-foreground: #e6f2ef;
-  --band-muted: #94aca7;
+  --band: #134a44;
+  --band-foreground: #f0fdf9;
+  --band-muted: #b9d3cd;
   --code-keyword: #5eead4;
   --code-string: #fdba74;
   --code-number: #ff8c7f;
@@ -176,7 +176,7 @@
   --sidebar-ring: #2dd4bf;
 
   --gradient-brand: linear-gradient(90deg, #14b8a6, #2dd4bf 50%, #bef264);
-  --gradient-band: linear-gradient(135deg, #0f2421 0%, #12332f 60%, #1a3a1c 100%);
+  --gradient-band: linear-gradient(135deg, #10403b 0%, #14524a 60%, #2a4a18 100%);
 }
 
 @layer base {
@@ -185,6 +185,12 @@
   }
   body {
     @apply bg-background text-foreground;
+    caret-color: var(--primary);
+    scrollbar-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent) transparent;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--highlight) 55%, transparent);
+    color: var(--foreground);
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
@@ -225,6 +231,11 @@
 @keyframes grow {
   from {
     transform: scaleX(0);
+  }
+}
+@keyframes grow-up {
+  from {
+    transform: scaleY(0);
   }
 }
 @keyframes bob {
@@ -283,4 +294,16 @@
 /* Brand gradient helpers. */
 .bg-brand-gradient {
   background-image: var(--gradient-brand);
+}
+
+/* Roadmap: the line from the selected stage to the ones it unlocks drifts forward. */
+@media (prefers-reduced-motion: no-preference) {
+  .roadmap-flow {
+    animation: roadmap-flow 1.2s linear infinite;
+  }
+}
+@keyframes roadmap-flow {
+  to {
+    stroke-dashoffset: -12;
+  }
 }

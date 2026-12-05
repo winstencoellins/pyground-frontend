@@ -4,6 +4,14 @@
     "description": "Kursus Python interaktif berbahasa Indonesia untuk pemula. Tulis dan jalankan kode langsung di browser, tanpa instalasi."
   },
   "Common": {
+    "paymentMethods": {
+      "qris": "QRIS",
+      "gopay": "GoPay",
+      "shopeepay": "ShopeePay",
+      "bank_transfer": "Virtual Account",
+      "echannel": "Mandiri Bill",
+      "credit_card": "Kartu kredit"
+    },
     "supportedBy": "Didukung oleh {name}",
     "tagline": "Belajar Python dari nol, langsung di browser.",
     "themeToggle": "Ganti mode terang/gelap",
@@ -11,7 +19,8 @@
     "languageNames": {
       "id": "Bahasa Indonesia",
       "en": "English"
-    }
+    },
+    "skipToContent": "Lewati ke konten"
   },
   "Header": {
     "nav": {
@@ -26,11 +35,11 @@
   },
   "Hero": {
     "chipTag": "Gratis",
-    "chip": "Tahap 1 untuk semua",
+    "chip": "Dasar Python dan HTML & CSS",
     "title": "Belajar Python dari nol",
     "body": "Pelajaran singkat berbahasa Indonesia yang bisa langsung kamu praktikkan. Tulis kode, jalankan, dan lihat hasilnya di halaman yang sama.",
     "cta": "Mulai belajar gratis",
-    "points": ["14 pelajaran pertama gratis", "Tanpa instalasi, bisa di HP"],
+    "points": ["29 pelajaran gratis", "Tanpa instalasi, bisa di HP"],
     "progressLabel": "Progres Tahap 1",
     "streak": "Streak {days} hari",
     "statement": "Kodemu jalan. Tanpa install."
@@ -114,8 +123,8 @@
   },
   "Stages": {
     "tag": "Kurikulum",
-    "label": "Empat tahap",
-    "title": "Dari print pertama sampai membangun web",
+    "label": "Tujuh tahap, tiga lagi menyusul",
+    "title": "Dari print pertama sampai web dan analisis data",
     "body": "Materi tersusun berurutan. Kamu tahu persis apa yang dipelajari selanjutnya.",
     "stage": "Tahap {number}",
     "status": {
@@ -132,17 +141,47 @@
       {
         "title": "Inti Pemula",
         "summary": "Perulangan, list, dictionary, fungsi, dan debugging.",
-        "meta": "19 pelajaran · ±5 jam"
+        "meta": "21 pelajaran + 5 uji kemampuan · ±7 jam"
       },
       {
         "title": "Menengah",
         "summary": "File, OOP, decorator, generator, type hint, dan pytest.",
-        "meta": "27 pelajaran · ±8 jam"
+        "meta": "30 pelajaran + 11 uji kemampuan · ±13 jam"
+      },
+      {
+        "title": "HTML & CSS",
+        "summary": "Struktur halaman, formulir, selector, box model, flexbox, grid, dan desain responsif.",
+        "meta": "15 pelajaran + 5 uji kemampuan · ±6 jam"
+      },
+      {
+        "title": "HTML & CSS Lanjutan",
+        "summary": "Tailwind CSS, komponen, aksesibilitas, CSS modern, dan HTML siap produksi.",
+        "meta": "22 pelajaran + 6 uji kemampuan · ±12 jam"
       },
       {
         "title": "Web dengan Flask",
         "summary": "Routing, template, form, database, login, dan deploy.",
-        "meta": "Pelajaran pertama sudah tersedia"
+        "meta": "20 pelajaran + 7 uji kemampuan · ±10 jam"
+      },
+      {
+        "title": "Analisis Data",
+        "summary": "pandas, membersihkan data, groupby, grafik matplotlib, data waktu, dan proyek penjualan warung.",
+        "meta": "15 pelajaran + 5 uji kemampuan · ±8 jam"
+      },
+      {
+        "title": "SQL",
+        "summary": "SELECT, filter, JOIN, GROUP BY, subquery, dan desain tabel dengan SQLite.",
+        "meta": "Sedang disiapkan"
+      },
+      {
+        "title": "Data Engineering",
+        "summary": "Pipeline ETL, membaca CSV dan API, validasi data, penjadwalan, dan gudang data sederhana.",
+        "meta": "Sedang disiapkan"
+      },
+      {
+        "title": "FastAPI",
+        "summary": "Endpoint, model Pydantic, validasi, database, autentikasi, dan dokumentasi API otomatis.",
+        "meta": "Sedang disiapkan"
       }
     ]
   },
@@ -163,11 +202,11 @@
     "projects": "Kasir Warung · Buku Nilai Siswa · Pencatat Pengeluaran",
     "stats": [
       {
-        "value": "61",
+        "value": "115",
         "label": "pelajaran interaktif"
       },
       {
-        "value": "15+ jam",
+        "value": "49 jam",
         "label": "materi belajar"
       },
       {
@@ -188,7 +227,8 @@
       "period": "selamanya",
       "body": "Untuk mencoba cara belajar di Pyground.",
       "features": [
-        "Seluruh Tahap 1 (14 pelajaran + 5 uji kemampuan)",
+        "Seluruh Tahap 1: Dasar-Dasar (14 pelajaran + 5 uji kemampuan)",
+        "Seluruh Tahap 4: HTML & CSS (15 pelajaran + 5 uji kemampuan)",
         "Playground dan kuis",
         "Progres dan streak tersimpan"
       ],
@@ -200,7 +240,7 @@
       "period": "/ 30 hari",
       "body": "Semua tahap, semua proyek.",
       "features": [
-        "Semua 61 pelajaran dan pelajaran baru",
+        "Semua pelajaran di semua tahap, termasuk yang baru",
         "Semua proyek dan kuis",
         "Perpanjang lebih awal, sisa hari tidak hangus",
         "Pengingat email sebelum akses berakhir"
@@ -232,7 +272,7 @@
       },
       {
         "q": "Apa yang terjadi dengan progres saya kalau akses berakhir?",
-        "a": "Progresmu tetap tersimpan. Tahap 1 tetap bisa dibuka, dan pelajaran lain terbuka lagi begitu kamu memperpanjang."
+        "a": "Progresmu tetap tersimpan. Tahap 1 dan Tahap 4 tetap bisa dibuka, dan pelajaran lain terbuka lagi begitu kamu memperpanjang."
       },
       {
         "q": "Ada versi bahasa Inggris?",
@@ -244,7 +284,7 @@
     "tag": "Mulai",
     "label": "Hari ini",
     "title": "Siap menulis baris Python pertamamu?",
-    "body": "14 pelajaran pertama gratis. Daftar cukup dengan email.",
+    "body": "29 pelajaran gratis: dasar Python serta HTML & CSS. Daftar cukup dengan email.",
     "primary": "Mulai gratis",
     "secondary": "Lihat kurikulum",
     "ran": "main.py · 0,2 detik",
@@ -323,7 +363,16 @@
       "signIn": "Masuk",
       "invalidTitle": "Link tidak berlaku",
       "invalidBody": "Link ini sudah kedaluwarsa atau pernah dipakai. Minta link baru dari halaman lupa kata sandi.",
-      "requestNew": "Minta link baru"
+      "requestNew": "Minta link baru",
+      "invite": {
+        "title": "Buat kata sandi akun mitramu",
+        "body": "Setelah ini kamu bisa masuk ke portal mitra dengan email dan kata sandi ini.",
+        "submit": "Buat kata sandi",
+        "doneTitle": "Kata sandi dibuat",
+        "doneBody": "Masuk ke portal mitra dengan email dan kata sandi barumu.",
+        "signIn": "Masuk ke portal mitra",
+        "invalidBody": "Link ini sudah kedaluwarsa atau pernah dipakai. Minta tim Pyground mengirim ulang emailnya, atau minta link baru di bawah."
+      }
     },
     "errors": {
       "INVALID_EMAIL_OR_PASSWORD": "Email atau kata sandi salah.",
@@ -348,6 +397,7 @@
     "nav": {
       "dashboard": "Dashboard",
       "curriculum": "Kurikulum",
+      "roadmap": "Roadmap",
       "billing": "Akses",
       "profile": "Profil"
     },
@@ -356,8 +406,6 @@
     "dashboard": {
       "title": "Dashboard",
       "greeting": "Halo, {name}!",
-      "continueLabel": "Lanjutkan belajar",
-      "startLabel": "Mulai belajar",
       "continueCta": "Lanjutkan",
       "startCta": "Mulai",
       "allDone": "Kamu sudah menyelesaikan semua pelajaran. Keren!",
@@ -373,14 +421,30 @@
       "streakKeep": "Selesaikan 1 pelajaran hari ini supaya streak-mu tidak putus.",
       "streakStart": "Selesaikan 1 pelajaran untuk memulai streak.",
       "accessUntil": "Akses penuh aktif sampai {date}.",
-      "accessFree": "Kamu memakai akses gratis: Tahap 1 terbuka.",
+      "accessFree": "Kamu memakai akses gratis: Tahap 1 dan Tahap 4 (HTML & CSS) terbuka.",
       "getAccess": "Buka semua tahap",
-      "browse": "Lihat kurikulum"
+      "browse": "Lihat kurikulum",
+      "lastStudied": "Terakhir belajar {when}",
+      "kpiDone": "Pelajaran selesai",
+      "ofTotal": "/ {total}",
+      "kpiWeek": "7 hari terakhir",
+      "weekChart": "Pelajaran selesai per hari, 7 hari terakhir",
+      "dayCount": "{day}: {count} pelajaran",
+      "kpiCheckpoints": "Uji kemampuan selesai",
+      "legendDone": "Selesai",
+      "legendCheckpoint": "Uji kemampuan",
+      "legendNext": "Berikutnya",
+      "legendTodo": "Belum",
+      "tick": {
+        "done": "selesai",
+        "next": "berikutnya",
+        "todo": "belum"
+      }
     }
   },
   "Lessons": {
     "title": "Kurikulum",
-    "body": "Semua pelajaran Pyground, berurutan dari dasar. Tahap 1 gratis.",
+    "body": "Semua pelajaran Pyground, berurutan dari dasar. Tahap 1 dan Tahap 4 gratis.",
     "stage": "Tahap {number}",
     "minutes": "{count} menit",
     "free": "Gratis",
@@ -389,7 +453,7 @@
     "back": "Semua pelajaran",
     "fallback": "Pelajaran ini belum diterjemahkan, jadi ditampilkan dalam Bahasa Indonesia.",
     "lockedTitle": "Pelajaran ini butuh akses penuh",
-    "lockedBody": "Tahap 1 gratis untuk semua. Untuk membuka pelajaran ini, masuk dan aktifkan akses 30 hari.",
+    "lockedBody": "Tahap 1 dan Tahap 4 gratis untuk semua. Untuk membuka pelajaran ini, masuk dan aktifkan akses 30 hari.",
     "signIn": "Masuk",
     "seePricing": "Lihat harga",
     "notFoundTitle": "Pelajaran tidak ditemukan",
@@ -405,8 +469,10 @@
     "completeFailed": "Progres belum tersimpan. Coba lagi.",
     "signInToTrack": "Masuk untuk menyimpan progres belajarmu",
     "doneLabel": "selesai",
-    "lockedBodySignedIn": "Tahap 1 gratis untuk semua. Untuk membuka pelajaran ini, aktifkan akses 30 hari.",
-    "getAccess": "Beli akses"
+    "lockedBodySignedIn": "Tahap 1 dan Tahap 4 gratis untuk semua. Untuk membuka pelajaran ini, aktifkan akses 30 hari.",
+    "getAccess": "Beli akses",
+    "upcoming": "Segera hadir",
+    "upcomingBody": "Tahap berikutnya sedang kami siapkan."
   },
   "Runner": {
     "run": "Jalankan",
@@ -425,7 +491,29 @@
     "limit": "Output terlalu panjang, jadi program dihentikan. Mungkin ada perulangan yang tidak pernah berhenti?",
     "stopped": "Program dihentikan.",
     "crash": "Python berhenti mendadak (mungkin rekursi terlalu dalam). Coba jalankan lagi.",
-    "offline": "Python gagal dimuat. Periksa koneksi internet, lalu coba lagi."
+    "offline": "Python gagal dimuat. Periksa koneksi internet, lalu coba lagi.",
+    "viewText": "Teks",
+    "viewPreview": "Tampilan",
+    "chart": "Grafik yang digambar programmu",
+    "previewPage": "Halaman {n} dari {total}",
+    "previewPrevious": "Sebelumnya",
+    "previewNext": "Berikutnya",
+    "previewFrame": "Tampilan halaman yang dicetak",
+    "previewNote": "Cuplikan halaman yang dicetak programmu, lengkap dengan CSS-mu. Tautan dan formulir tidak berfungsi di sini.",
+    "previewBrowseNote": "Aplikasimu masih berjalan di sini: tautan, formulir, dan kolom alamat meminta halaman berikutnya darinya.",
+    "previewAddress": "Alamat halaman",
+    "previewGo": "Buka",
+    "previewBack": "Kembali",
+    "previewLoading": "Memuat halaman…",
+    "previewExpired": "Aplikasi ini sudah berhenti (ada program lain yang dijalankan). Jalankan programmu lagi untuk lanjut menjelajah.",
+    "previewLog": "Log server",
+    "previewNotFound": "Aplikasimu tidak punya route untuk {path}. Periksa ejaannya (huruf besar-kecil berpengaruh), atau pilih route di bawah.",
+    "previewNotAllowed": "Route {path} ada, tapi hanya menerima {allow}, jadi permintaan {method} ditolak.",
+    "previewNotAllowedGet": "Kolom alamat selalu mengirim GET; route ini dibuka lewat formulir atau client.post(...) di kode.",
+    "previewBadRequest": "Aplikasimu menolak isian ini. Biasanya validasi di view-mu, atau ada isian yang dibaca dengan request.form[...] tapi tidak dikirim formulir.",
+    "previewServerError": "View-mu error saat menjawab. Traceback-nya ada di log server di bawah.",
+    "previewOtherError": "Aplikasimu menjawab dengan kode {code}.",
+    "previewRoutes": "Route di aplikasimu:"
   },
   "Quiz": {
     "progress": "{answered} dari {total} terjawab",
@@ -445,6 +533,8 @@
     "next": "Langkah berikutnya",
     "step": "{n}/{total}",
     "output": "Output",
+    "variables": "Variabel",
+    "page": "Tampilan di browser",
     "instructions": {
       "lines": [
         "Panaskan minyak.",
@@ -506,7 +596,7 @@
     "body": "Beli akses 30 hari untuk membuka semua tahap. Bukan langganan: tidak ada tagihan otomatis.",
     "statusActive": "Akses penuh aktif sampai {date}.",
     "statusExpired": "Akses penuhmu berakhir pada {date}.",
-    "statusFree": "Kamu memakai akses gratis: Tahap 1 terbuka.",
+    "statusFree": "Kamu memakai akses gratis: Tahap 1 dan Tahap 4 (HTML & CSS) terbuka.",
     "statusAdmin": "Akun admin: semua pelajaran terbuka.",
     "passName": "Akses 30 hari",
     "period": "/ 30 hari",
@@ -534,6 +624,267 @@
       "title": "Ada pembayaran yang belum selesai",
       "body": "{amount} untuk akses 30 hari. Selesaikan sebelum {date} WIB.",
       "continue": "Lanjutkan pembayaran"
+    },
+    "statAccess": "Akses",
+    "accessState": {
+      "active": "Aktif",
+      "free": "Gratis",
+      "expired": "Berakhir",
+      "admin": "Admin"
+    },
+    "statDaysLeft": "Sisa hari",
+    "daysLeft": "{count} hari",
+    "untilDate": "Sampai {date}",
+    "statPaid": "Total dibayar",
+    "paidCount": "{count} pembayaran lunas",
+    "code": {
+      "label": "Punya kode promo?",
+      "placeholder": "Masukkan kode promo",
+      "apply": "Pakai",
+      "checking": "Mengecek kode…",
+      "remove": "Hapus kode",
+      "applied": "Kode {code} terpasang",
+      "referral": "Diskon {percent}% untukmu sudah terpasang",
+      "listPrice": "Harga normal",
+      "newPrice": "Kamu bayar",
+      "saving": "Hemat {amount} ({percent}%)",
+      "errors": {
+        "CODE_INVALID": "Kode itu tidak berlaku. Cek lagi ejaannya.",
+        "CODE_EXPIRED": "Kode itu sudah kedaluwarsa.",
+        "CODE_OWN": "Kamu tidak bisa memakai kodemu sendiri.",
+        "CODE_FIRST_ONLY": "Kode promo hanya berlaku untuk pembelian pertama.",
+        "CODE_ATTRIBUTED": "Akunmu sudah mendapat promo lain, jadi kode ini tidak bisa dipakai.",
+        "RATE_LIMITED": "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.",
+        "UNKNOWN": "Kode belum bisa dicek. Coba lagi sebentar lagi."
+      }
+    }
+  },
+  "Marketer": {
+    "title": "Portal Mitra",
+    "brand": "Mitra",
+    "loading": "Memuat…",
+    "navLabel": "Menu mitra",
+    "nav": {
+      "overview": "Ringkasan",
+      "buyers": "Pembeli",
+      "payouts": "Pembayaran",
+      "kit": "Bahan promosi"
+    },
+    "signOut": "Keluar",
+    "studentSite": "Ke situs Pyground",
+    "kit": {
+      "title": "Bahan promosi",
+      "meta": "QR code, caption dan pesan WhatsApp yang sudah berisi link-mu. Salin, ubah sedikit kalau perlu, lalu bagikan.",
+      "qrTitle": "QR code link-mu",
+      "qrBody": "Cetak di poster atau tempel di slide presentasi. Yang memindai langsung masuk ke link-mu.",
+      "qrAlt": "QR code untuk {url}",
+      "downloadPng": "Unduh PNG",
+      "downloadSvg": "Unduh SVG",
+      "captionsTitle": "Caption siap pakai",
+      "captionsBody": "Untuk Instagram, TikTok atau status. Link-mu sudah terisi.",
+      "langLabel": "Bahasa caption",
+      "copy": "Salin",
+      "share": "Bagikan",
+      "captions": {
+        "instagram": {
+          "label": "Instagram, singkat",
+          "text": "Belajar Python dari nol, langsung dari HP. Tahap pertama gratis. Diskon {percent}% untuk pembelian pertama lewat link ini: {url}"
+        },
+        "tiktok": {
+          "label": "TikTok, singkat",
+          "text": "Mau bisa coding tapi cuma punya HP? Di Pyground kodenya jalan langsung di browser, tanpa install. Coba gratis: {url}"
+        },
+        "daily": {
+          "label": "Contoh sehari-hari",
+          "text": "Belajar Python pakai contoh yang dekat: warung, kos, ojek, nilai rapor. Materinya bahasa Indonesia dan bahasanya santai. Mulai gratis di {url}"
+        },
+        "progress": {
+          "label": "Progres dan streak",
+          "text": "Belajar sedikit tiap hari lebih gampang kalau progresnya kelihatan. Pyground menyimpan progres, nilai kuis dan streak harianmu. Mulai gratis: {url}"
+        },
+        "status": {
+          "label": "Status, panjang",
+          "text": "Lagi cari cara belajar Python yang tidak ribet? Aku rekomendasikan Pyground.\n\n- Materi bahasa Indonesia, mulai dari nol\n- Kode langsung jalan di HP atau browser, tanpa install\n- Tiap pelajaran ada contoh, kuis kecil dan latihan\n- Tahap pertama gratis, jadi bisa dicoba dulu\n\nKalau mau lanjut ke semua tahap, daftar lewat link ini dan dapat diskon {percent}% untuk pembelian pertama: {url}"
+        }
+      },
+      "waTitle": "Pesan WhatsApp",
+      "waBody": "Tiga pesan untuk orang yang berbeda. Buka di WhatsApp, pilih kontak, lalu kirim.",
+      "send": "Kirim lewat WhatsApp",
+      "wa": {
+        "friend": {
+          "label": "Ke teman",
+          "text": "Halo! Aku nemu tempat belajar Python yang enak buat pemula: Pyground. Bahasa Indonesia, bisa langsung praktik dari HP, dan tahap pertamanya gratis. Kalau daftar lewat link ini dapat diskon {percent}% untuk pembelian pertama: {url}"
+        },
+        "group": {
+          "label": "Ke grup kelas atau belajar",
+          "text": "Teman-teman, buat yang mau belajar Python (untuk tugas atau persiapan kuliah), coba Pyground. Materinya bahasa Indonesia, kodenya jalan langsung di browser tanpa install, dan Tahap 1 gratis. Link dengan diskon {percent}%: {url}"
+        },
+        "family": {
+          "label": "Ke orang tua atau saudara",
+          "text": "Halo, mau berbagi info. Pyground adalah kursus Python berbahasa Indonesia untuk pelajar dan mahasiswa. Belajarnya lewat HP atau laptop tanpa install apa pun, dan tahap pertamanya gratis untuk dicoba. Akses penuh bukan langganan, jadi tidak ada tagihan otomatis. Lewat link ini dapat diskon {percent}% untuk pembelian pertama: {url}"
+        }
+      },
+      "later": "Template story dan klip video menyusul."
+    },
+    "signIn": {
+      "title": "Masuk sebagai mitra",
+      "body": "Khusus mitra Pyground. Lihat kode harianmu, siapa saja yang membeli, dan komisimu.",
+      "submit": "Masuk",
+      "forgot": "Lupa kata sandi?",
+      "notMarketer": "Akun ini bukan akun mitra. Kalau kamu belajar di Pyground, masuk lewat halaman siswa.",
+      "studentSignIn": "Masuk sebagai siswa",
+      "asideTitle": "Bagikan kodemu, dapat komisi dari setiap penjualan.",
+      "asideBody": "Kode berganti tiap hari. Pembeli dapat potongan harga, kamu dapat komisi setelah mereka bayar."
+    },
+    "notMarketer": {
+      "title": "Akun ini bukan akun mitra",
+      "body": "Portal ini hanya untuk mitra Pyground. Kalau kamu belajar di Pyground, lanjutkan dari dashboard siswa.",
+      "dashboard": "Ke dashboard siswa"
+    },
+    "overview": {
+      "title": "Halo, {name}!",
+      "body": "Bagikan link-mu. Setiap siswa yang daftar lewat link atau kodemu lalu bayar memberi kamu komisi.",
+      "linkTitle": "Link kamu",
+      "linkHint": "Siapa pun yang daftar lewat link ini dalam 30 hari otomatis dapat diskon {percent}% dan tercatat sebagai pembelimu.",
+      "whatsapp": "Bagikan ke WhatsApp",
+      "waText": "Belajar Python dari nol di Pyground, langsung dari HP. Daftar lewat link ini dan dapat diskon {percent}%: {url}",
+      "permanentCode": "Kode tetap",
+      "permanentCodeHint": "Bisa diketik saat checkout kalau pembeli tidak lewat link.",
+      "codeTitle": "Kode promo harian",
+      "rotates": "Berganti {time} WIB. Kode kemarin masih berlaku sampai 06.00 WIB.",
+      "copyCode": "Salin kode",
+      "copyLink": "Salin tautan",
+      "copied": "Tersalin",
+      "copyFailed": "Gagal menyalin. Pilih teksnya lalu salin manual.",
+      "how": "Pembeli hemat {percent}% dan bayar {buyerPays} (harga normal {listPrice}). Kamu dapat {commission} per penjualan.",
+      "renewals": "Kalau pembelimu memperpanjang dalam 6 bulan, kamu juga dapat komisi 15–25% dari setiap perpanjangan.",
+      "inactiveTitle": "Akun mitramu sedang nonaktif",
+      "inactiveBody": "Sekarang kamu tidak punya kode untuk dibagikan. Riwayat pembeli dan komisimu tetap tersimpan di sini.",
+      "bankTitle": "Tambahkan rekening bank",
+      "bankBody": "Kami butuh rekeningmu untuk mentransfer komisi.",
+      "bankCta": "Isi rekening",
+      "stats": {
+        "payable": "Siap dibayar",
+        "payableHint": "Masa refund sudah lewat",
+        "pending": "Ditahan",
+        "pendingHint": "Masa refund belum lewat",
+        "paid": "Sudah dibayar",
+        "buyers": "Pembeli",
+        "buyersHint": "Siswa yang bayar lewat kodemu atau linkmu"
+      },
+      "tier": {
+        "title": "Tier kamu",
+        "names": {
+          "STARTER": "Starter",
+          "SILVER": "Silver",
+          "GOLD": "Gold"
+        },
+        "renewal": "Komisi perpanjangan {percent}%",
+        "active": "{count} siswa aktif",
+        "next": "{needed} siswa aktif lagi untuk {tier}",
+        "top": "Kamu sudah di tier tertinggi.",
+        "pinned": "Tier diatur oleh admin",
+        "how": "Tier dihitung ulang tiap hari dari siswa aktif yang membayar.",
+        "partners": "Tampilkan saya di halaman Partner Pyground",
+        "partnersHint": "Hanya untuk mitra Gold. Yang tampil: nama depan dan link-mu.",
+        "partnersFailed": "Belum tersimpan. Coba lagi.",
+        "partnersNotGold": "Halaman Partner hanya untuk mitra Gold."
+      },
+      "funnel": {
+        "title": "Dari kunjungan sampai bayar",
+        "periodLabel": "Periode",
+        "period": {
+          "7": "7 hari",
+          "30": "30 hari",
+          "90": "90 hari",
+          "all": "Semua"
+        },
+        "clicks": "Kunjungan link",
+        "signups": "Daftar",
+        "finishedStage1": "Selesai Tahap 1",
+        "firstPayments": "Bayar pertama",
+        "activeStudents": "Siswa aktif sekarang",
+        "refunds": "Refund",
+        "ofClicks": "{percent}% dari kunjungan",
+        "ofSignups": "{percent}% dari yang daftar"
+      },
+      "latest": "Pembeli terbaru",
+      "seeAll": "Lihat semua"
+    },
+    "buyers": {
+      "title": "Pembeli",
+      "meta": "{count} pesanan dengan kodemu. Pembeli hanya tampil dengan nama depan dan email yang disamarkan.",
+      "empty": "Belum ada yang memakai kodemu. Bagikan kode hari ini ke teman dan pengikutmu.",
+      "emptyCta": "Lihat kode hari ini",
+      "cols": {
+        "date": "Tanggal",
+        "buyer": "Pembeli",
+        "order": "Pesanan",
+        "amount": "Dibayar",
+        "commission": "Komisi"
+      },
+      "order": {
+        "PENDING": "Belum bayar",
+        "PAID": "Lunas",
+        "REFUNDED": "Dikembalikan"
+      },
+      "commission": {
+        "PENDING": "Ditahan",
+        "PAYABLE": "Siap dibayar",
+        "PAID": "Dibayar",
+        "VOID": "Batal"
+      },
+      "kind": {
+        "FIRST": "Pembelian pertama",
+        "RENEWAL": "Perpanjangan",
+        "BONUS": "Bonus"
+      },
+      "legendTitle": "Arti status komisi",
+      "legend": {
+        "PENDING": "Komisi ditahan 14 hari (masa refund), lalu siap dibayar.",
+        "PAYABLE": "Pembayaran lunas. Komisi ikut ditransfer di pembayaran berikutnya.",
+        "PAID": "Sudah ditransfer ke rekeningmu.",
+        "VOID": "Pesanan gagal, kedaluwarsa atau dikembalikan, jadi tidak ada komisi."
+      },
+      "prev": "Sebelumnya",
+      "next": "Berikutnya",
+      "summary": "Halaman {page} dari {pages} · {total} pesanan"
+    },
+    "payouts": {
+      "title": "Pembayaran",
+      "meta": "Tim Pyground mentransfer semua komisi yang siap dibayar sekaligus ke rekeningmu.",
+      "payable": "Siap dibayar sekarang: {amount}",
+      "due": "Dibayar tanggal 5: {net}",
+      "rollover": "Pembayaran tiap tanggal 5 untuk saldo minimal {minimum}. Saldomu dibawa ke bulan depan.",
+      "taxWithheld": "Dipotong pajak {percent}%: {tax}.",
+      "bankTitle": "Rekening bank",
+      "bankBody": "Komisi ditransfer ke rekening ini.",
+      "bankMissing": "Belum ada rekening. Isi dulu supaya komisimu bisa ditransfer.",
+      "bankName": "Nama bank",
+      "bankNameHint": "Misalnya BCA, BRI atau Mandiri.",
+      "accountNumber": "Nomor rekening",
+      "accountName": "Nama pemilik rekening",
+      "accountNameHint": "Sama persis dengan di buku tabungan.",
+      "nik": "NIK (opsional)",
+      "npwp": "NPWP (opsional)",
+      "taxIdsHint": "Disimpan terenkripsi. Dibutuhkan untuk pemotongan pajak komisi.",
+      "invalidNik": "NIK harus 16 angka.",
+      "invalidNpwp": "NPWP harus 15 atau 16 angka.",
+      "save": "Simpan rekening",
+      "saved": "Rekening tersimpan.",
+      "saveFailed": "Rekening belum tersimpan. Cek isiannya, lalu coba lagi.",
+      "bonusTitle": "Bonus",
+      "bonusEmpty": "Belum ada bonus. Kamu dapat Rp25.000 untuk penjualan lunas pertamamu, dan Rp100.000 kalau ada 10 pembayaran pertama dalam satu bulan kalender. Bonus ditahan dan dibayar sama seperti komisi.",
+      "historyTitle": "Riwayat pembayaran",
+      "empty": "Belum ada pembayaran. Begitu ada komisi yang siap dibayar, tim Pyground akan mentransfernya.",
+      "cols": {
+        "date": "Tanggal",
+        "amount": "Ditransfer",
+        "reference": "Referensi transfer",
+        "orders": "Pesanan"
+      },
+      "orders": "{count} pesanan",
+      "taxNote": "kotor {gross} · pajak {tax}"
     }
   },
   "PaymentResult": {
@@ -578,7 +929,54 @@
     "nav": {
       "overview": "Ringkasan",
       "users": "Pengguna",
-      "orders": "Pesanan"
+      "orders": "Pesanan",
+      "pricing": "Harga",
+      "marketers": "Marketer",
+      "program": "Program mitra",
+      "lessons": "Pelajaran"
+    },
+    "program": {
+      "meta": "Hasil dan biaya program mitra, retensi siswa, dan tanda yang perlu dicek.",
+      "openFlags": "{count} tanda perlu dicek",
+      "monthsTitle": "Per bulan",
+      "monthsAside": "6 bulan terakhir",
+      "month": "Bulan",
+      "referredRevenue": "Pendapatan referral",
+      "otherRevenue": "Pendapatan lain",
+      "discountCost": "Biaya diskon",
+      "commissionCost": "Biaya komisi",
+      "costPerPaidStudent": "Biaya per siswa bayar",
+      "retentionTitle": "Retensi dan nilai siswa",
+      "referred": "Referral",
+      "other": "Lainnya",
+      "payingStudents": "Siswa yang pernah bayar",
+      "month3": "Masih bayar di bulan ke-3",
+      "month6": "Masih bayar di bulan ke-6",
+      "ltv": "Pendapatan per siswa",
+      "retained": "{percent}% dari {cohort}",
+      "retentionNote": "Retensi dihitung dari siswa yang pembayaran pertamanya sudah 3 atau 6 bulan lalu. – berarti belum cukup data.",
+      "leaderboardTitle": "Mitra teratas",
+      "noLeaders": "Belum ada mitra dengan siswa aktif.",
+      "active": "{count} aktif",
+      "flagsTitle": "Tanda kecurangan",
+      "flagsAside": "Dicek otomatis",
+      "noFlags": "Tidak ada yang mencurigakan saat ini.",
+      "kinds": {
+        "SHARED_IP": "IP sama",
+        "REFUND_RATE": "Banyak refund",
+        "QUICK_REFUND": "Refund cepat"
+      },
+      "detail": {
+        "SHARED_IP": "{users} akun referral masuk dari IP yang sama ({ip}) dalam 90 hari.",
+        "REFUND_RATE": "{refunds} dari {payments} pembayaran pertama di-refund ({percent}%).",
+        "QUICK_REFUND": "Pesanan {order} di-refund {hours} jam setelah dibayar."
+      },
+      "commissionState": "komisi {amount}, {status}",
+      "note": "Catatan pengecekan",
+      "markReviewed": "Tandai sudah dicek",
+      "voidCommission": "Batalkan komisi",
+      "voidConfirm": "Batalkan komisi ini? Catatanmu disimpan sebagai alasannya.",
+      "reviewed": "Sudah dicek: {note} ({name}, {date})"
     },
     "open": "Buka admin",
     "range": "Periode",
@@ -621,7 +1019,6 @@
     "colMethod": "Metode",
     "colStatus": "Status",
     "colCreated": "Dibuat",
-    "verified": "terverifikasi",
     "unverified": "belum verifikasi",
     "admin": "Admin",
     "accessUntil": "s/d {date}",
@@ -643,6 +1040,268 @@
       "FAILED": "Gagal",
       "EXPIRED": "Kedaluwarsa",
       "REFUNDED": "Dikembalikan"
+    },
+    "pricing": {
+      "fromEnv": "Belum ada harga yang disimpan di sini, jadi checkout memakai nilai bawaan dari .env server (ditampilkan di bawah). Setelah disimpan, nilai inilah yang berlaku.",
+      "updated": "Terakhir diubah {date} WIB oleh {name}.",
+      "deletedAdmin": "admin yang sudah dihapus",
+      "price": "Harga pass 30 hari (Rp)",
+      "priceHint": "Rupiah bulat, minimal Rp1.000.",
+      "discount": "Diskon kode marketer (%)",
+      "discountHint": "Potongan harga untuk pembeli pertama yang memasukkan kode valid. 0–90.",
+      "commission": "Komisi pembayaran pertama (%)",
+      "commissionHint": "Dari pembayaran pertama siswa. Perpanjangan 6 bulan berikutnya: 15–25% sesuai tier marketer. 0–100.",
+      "save": "Simpan harga",
+      "saving": "Menyimpan…",
+      "saved": "Tersimpan. Checkout dan halaman harga sekarang memakai nilai baru.",
+      "failed": "Gagal menyimpan. Periksa nilainya lalu coba lagi.",
+      "confirm": "Ubah harga pass menjadi {price}? Checkout baru langsung memakai harga ini.",
+      "note": "Pesanan yang sudah dibuat tetap memakai harganya. Pesanan siswa yang belum dibayar dengan harga lama tidak dilanjutkan; mereka mendapat pesanan baru dengan harga baru.",
+      "envChip": "Nilai bawaan .env",
+      "summaryTitle": "Contoh satu penjualan dengan kode",
+      "listPrice": "Harga normal",
+      "codeDiscount": "Diskon kode",
+      "buyerPays": "Pembeli bayar",
+      "commissionRow": "Komisi marketer",
+      "afterCommission": "Pyground terima",
+      "invalid": "Periksa isian yang bergaris merah.",
+      "unsaved": "Ada perubahan yang belum disimpan.",
+      "reset": "Batalkan",
+      "range": "Isi angka bulat dari {min} sampai {max}.",
+      "was": "sebelumnya {value}",
+      "noCode": "Tanpa kode",
+      "noCodeNote": "Pembeli bayar harga normal, Pyground terima semuanya."
+    },
+    "marketers": {
+      "intro": "Tambahkan marketer dengan nama dan email-nya. Mereka mendapat email untuk membuat kata sandi, lalu masuk di portal mitra. Handle untuk link /r/HANDLE dan kode promonya dibuat acak, jadi bagi pembeli terlihat seperti kode promo biasa. Kode harian KODE-XXXXX berganti setiap hari pukul 00.00 WIB. Pembeli pertama yang memakainya hemat {discount}%, dan marketer mendapat {commission}% dari yang dibayar (atur di <pricing>Harga</pricing>).",
+      "email": "Email",
+      "add": "Tambah marketer",
+      "saving": "Menyimpan…",
+      "failed": "Gagal menyimpan. Coba lagi.",
+      "errors": {
+        "alreadyMarketer": "Pengguna ini sudah menjadi marketer.",
+        "nothingPayable": "Tidak ada komisi yang perlu dibayar lagi, mungkin admin lain sudah mencatatnya. Muat ulang halaman.",
+        "payableChanged": "Jumlah yang harus dibayar berubah sejak halaman dibuka. Muat ulang, cek jumlah barunya, lalu catat lagi.",
+        "belowMinimum": "Saldonya masih di bawah minimum pembayaran. Tunggu sampai mencapai minimum.",
+        "badName": "Isi nama depan. Nama lengkap maksimal 80 karakter."
+      },
+      "none": "Belum ada marketer.",
+      "rotates": "Berganti pukul {time} WIB",
+      "inactive": "Nonaktif",
+      "activate": "Aktifkan",
+      "deactivate": "Nonaktifkan",
+      "reset": "Reset kode",
+      "resetConfirm": "Kode tetap dan kode harian marketer ini diganti baru. Semua kode yang pernah dibagikan berhenti berlaku. Lanjutkan?",
+      "deactivateConfirm": "Kode mereka berhenti berlaku sampai kamu mengaktifkannya lagi. Lanjutkan?",
+      "newTitle": "Tambah marketer",
+      "activeCount": "{active} aktif dari {total}",
+      "copy": "Salin kode",
+      "copied": "Tersalin",
+      "owedTotal": "{amount} siap dibayar",
+      "colMarketer": "Marketer",
+      "noBankChip": "Belum ada rekening",
+      "tierTitle": "Tier",
+      "tierAuto": "Otomatis",
+      "tierPinned": "Diatur admin",
+      "tiers": {
+        "STARTER": "Starter",
+        "SILVER": "Silver",
+        "GOLD": "Gold"
+      },
+      "tierLine": "Komisi perpanjangan {percent}% · {active} siswa aktif",
+      "tierNext": "{needed} lagi untuk {tier}",
+      "tierNoteLine": "Alasan: {note}",
+      "tierField": "Atur tier",
+      "tierReason": "Alasan",
+      "tierReasonHint": "Tier yang diatur admin tidak dihitung ulang otomatis sampai dikembalikan.",
+      "tierPin": "Simpan tier",
+      "tierUnpin": "Kembalikan otomatis",
+      "tierSaved": "Tier tersimpan.",
+      "bonusesTitle": "Bonus",
+      "noBonuses": "Belum ada bonus. Bonus didapat dari penjualan pertama dan target penjualan bulanan.",
+      "funnelTitle": "Funnel referral",
+      "funnelPeriod": "30 hari terakhir",
+      "funnelRate": "{percent}% dari langkah sebelumnya",
+      "funnel": {
+        "clicks": "Kunjungan link",
+        "signups": "Daftar",
+        "finishedStage1": "Selesai Tahap 1",
+        "firstPayments": "Bayar pertama",
+        "activeStudents": "Siswa aktif sekarang",
+        "refunds": "Refund"
+      },
+      "taxLine": "Potong pajak {percent}%",
+      "transferNet": "Yang ditransfer",
+      "belowMinimum": "Di bawah minimum pembayaran {minimum}. Saldo ini dibawa ke bulan depan.",
+      "payoutDue": "Siap ditransfer",
+      "grossTax": "kotor {gross} · pajak {tax}",
+      "notGiven": "Belum diisi",
+      "since": "marketer sejak {date}",
+      "active": "Aktif",
+      "buyers": "Pembeli",
+      "pending": "Ditahan",
+      "pendingNote": "Masa refund belum lewat",
+      "payable": "Siap dibayar",
+      "payableNote": "Masa refund sudah lewat",
+      "paid": "Sudah dibayar",
+      "payoutTitle": "Bayar komisi",
+      "transferTo": "Transfer ke",
+      "accountName": "a.n. {name}",
+      "noBankPayout": "Marketer ini belum mengisi rekening. Minta rekeningnya dulu sebelum transfer.",
+      "reference": "Nomor referensi transfer",
+      "referenceHint": "Dari bukti transfer bank kamu, 3 sampai 100 karakter.",
+      "markPaid": "Tandai sudah dibayar",
+      "payoutSaved": "Pembayaran tercatat.",
+      "payoutConfirm": "Catat pembayaran {amount} ke marketer ini? Pastikan transfernya sudah kamu kirim.",
+      "reload": "Muat ulang",
+      "nothingOwed": "Tidak ada komisi yang perlu dibayar sekarang.",
+      "todayCode": "Kode hari ini",
+      "noCodeInactive": "Marketer nonaktif, jadi tidak ada kode yang berlaku.",
+      "bankTitle": "Rekening bank",
+      "bankName": "Bank",
+      "accountNumber": "Nomor rekening",
+      "accountHolder": "Atas nama",
+      "noBank": "Belum diisi. Marketer mengisinya sendiri di portal mitra.",
+      "buyersTitle": "Pembeli yang memakai kode",
+      "ordersCount": "{count} pesanan",
+      "noBuyers": "Belum ada yang memakai kode marketer ini.",
+      "renewal": "Perpanjangan",
+      "commission": {
+        "PENDING": "Ditahan",
+        "PAYABLE": "Siap dibayar",
+        "PAID": "Dibayar",
+        "VOID": "Batal"
+      },
+      "payoutsTitle": "Riwayat pembayaran",
+      "noPayouts": "Belum ada pembayaran ke marketer ini.",
+      "payoutOrders": "{count} pesanan",
+      "commissionShort": "Komisi",
+      "permanentCode": "Kode tetap",
+      "firstName": "Nama depan",
+      "lastName": "Nama belakang",
+      "formHint": "Kalau email ini sudah terdaftar sebagai siswa, akun itu yang dipakai dan mereka masuk dengan kata sandi yang sudah ada.",
+      "savedInvited": "Marketer ditambahkan. Email untuk membuat kata sandi sudah dikirim ke {email}.",
+      "savedExisting": "Marketer ditambahkan. Mereka masuk dengan kata sandi akun yang sudah ada.",
+      "savedNotSent": "Marketer ditambahkan, tapi emailnya belum terkirim. Kirim ulang dari halaman marketer.",
+      "noPassword": "Belum membuat kata sandi",
+      "resendInvite": "Kirim ulang email",
+      "resendSent": "Email terkirim.",
+      "resendFailed": "Email belum terkirim. Coba lagi.",
+      "stripTitle": "Penjualan lewat kodenya per hari",
+      "stripReferred": "Ada pembeli baru",
+      "readoutNew": "{count} pembeli baru",
+      "earningsTitle": "Penghasilan",
+      "search": "Cari nama, email, atau handle",
+      "noneFound": "Tidak ada marketer yang cocok dengan “{q}”."
+    },
+    "users": {
+      "filterLabel": "Saring pengguna",
+      "filter": {
+        "all": "Semua",
+        "active": "Akses aktif",
+        "none": "Tanpa akses",
+        "admin": "Admin",
+        "marketer": "Mitra"
+      },
+      "noneFiltered": "Tidak ada pengguna di filter ini.",
+      "colProgress": "Progres",
+      "lessonsDone": "{count} pelajaran",
+      "marketerBadge": "Marketer"
+    },
+    "user": {
+      "identity": "Data akun",
+      "verified": "Terverifikasi",
+      "role": "Peran",
+      "student": "Siswa",
+      "language": "Bahasa",
+      "lastActive": "Terakhir aktif",
+      "neverActive": "Belum pernah menyelesaikan pelajaran",
+      "marketer": "Marketer",
+      "adminAccess": "Admin selalu punya akses penuh.",
+      "grantHint": "Hari tambahan ditambahkan ke akhir akses, atau mulai hari ini kalau aksesnya sudah habis. Setiap perubahan tercatat dengan alasannya.",
+      "progress": "Progres per tahap",
+      "progressTotal": "{done} dari {total} pelajaran",
+      "stage": "Tahap {number}",
+      "ordersCount": "{count} pesanan",
+      "noOrders": "Belum ada pesanan.",
+      "noCode": "Tanpa kode",
+      "grants": "Riwayat akses manual",
+      "noGrants": "Belum pernah ada akses yang ditambah atau dicabut admin.",
+      "granted": "+{days} hari",
+      "revoked": "Dicabut ({days} hari tersisa)",
+      "grantBy": "{name} · {date}"
+    },
+    "usersMeta": "{count} akun, terbaru di atas. Buka baris untuk melihat detail dan mengatur akses.",
+    "ordersMeta": "{count} pesanan, terbaru di atas.",
+    "found": "{count} hasil untuk “{q}”.",
+    "noneFor": "Tidak ada yang cocok dengan “{q}”. Coba sebagian email atau nama.",
+    "noneFiltered": "Tidak ada pesanan dengan filter ini.",
+    "noOrders": "Belum ada pesanan. Pesanan muncul di sini begitu siswa membuka checkout.",
+    "colOrderId": "Nomor pesanan",
+    "allStages": "Semua",
+    "lessonsNote": "Sepanjang waktu. Bar menunjukkan jumlah selesai dibanding pelajaran terbanyak.",
+    "lessonCount": "{count} pelajaran",
+    "dialog": {
+      "confirm": "Lanjutkan",
+      "cancel": "Batal"
+    },
+    "shell": {
+      "nav": "Navigasi admin",
+      "menu": "Buka menu",
+      "close": "Tutup menu",
+      "backToApp": "Kembali ke aplikasi",
+      "signOut": "Keluar",
+      "groups": {
+        "sales": "Penjualan",
+        "partners": "Mitra",
+        "students": "Siswa"
+      },
+      "badgePayouts": "{count} komisi siap dibayar",
+      "badgeFlags": "{count} tanda belum ditinjau",
+      "badgeOrders": "{count} pembayaran bermasalah"
+    },
+    "home": {
+      "revenue": "Pendapatan {range}",
+      "up": "Naik {pct}% dari {days} hari sebelumnya",
+      "down": "Turun {pct}% dari {days} hari sebelumnya",
+      "flat": "Sama dengan {days} hari sebelumnya",
+      "noPrev": "Belum ada penjualan di {days} hari sebelumnya",
+      "paidOrders": "Pesanan lunas",
+      "viaCode": "{count} lewat kode promo",
+      "newUsers": "Pengguna baru",
+      "ofTotal": "dari {total} total",
+      "activePasses": "Akses aktif",
+      "allTime": "Total sepanjang waktu",
+      "strip": "Pendapatan per hari",
+      "stripHint": "Pilih satu hari untuk melihat angkanya.",
+      "legendReferred": "Ada penjualan lewat kode promo",
+      "readout": "{orders, plural, =0 {Tidak ada penjualan} other {# pesanan}}",
+      "readoutReferred": "{count} lewat kode promo",
+      "attention": "Perlu kamu",
+      "clear": "Semua beres. Tidak ada yang menunggu.",
+      "payout": "Bayar komisi {name}",
+      "flags": "{count, plural, other {# tanda kecurangan belum ditinjau}}",
+      "failed": "{count, plural, other {# pembayaran gagal minggu ini}}",
+      "stuck": "{count, plural, other {# pembayaran menggantung lebih dari 1 jam}}",
+      "salesTitle": "Pesanan terbaru",
+      "allOrders": "Semua pesanan",
+      "noOrders": "Belum ada pesanan.",
+      "partnersTitle": "Marketer",
+      "allMarketers": "Semua marketer",
+      "owed": "Komisi terutang",
+      "noMarketers": "Belum ada marketer.",
+      "buyers": "{count, plural, other {# pembeli}}",
+      "noBuyers": "Belum ada pembeli",
+      "noOwed": "Tidak ada komisi yang menunggu dibayar.",
+      "rangeForm": {
+        "legend": "Rentang tanggal",
+        "from": "Mulai",
+        "to": "Sampai",
+        "apply": "Terapkan",
+        "reset": "30 hari terakhir",
+        "prevMonth": "Bulan sebelumnya",
+        "nextMonth": "Bulan berikutnya"
+      }
     }
   },
   "Exercise": {
@@ -665,6 +1324,10 @@
     "solutionLockedApply": "Contoh jawaban terbuka setelah semua tes lulus. Kamu pasti bisa!",
     "solutionNote": "Ini salah satu cara. Jawabanmu boleh berbeda, asalkan semua tesnya lulus.",
     "reflect": "Pikirkan lagi",
+    "requirements": "Syarat yang dicek",
+    "planWeb": "Tidak ada langkah di sini. Rencanakan dulu sendiri: elemen apa saja yang dibutuhkan halaman ini, dan gaya apa yang harus diberikan?",
+    "solutionLockedApplyWeb": "Contoh jawaban terbuka setelah semua syarat terpenuhi. Kamu pasti bisa!",
+    "solutionNoteWeb": "Ini salah satu cara. Jawabanmu boleh berbeda, asalkan semua syaratnya terpenuhi.",
     "check": {
       "check": "Cek jawaban",
       "checking": "Mengecek jawaban…",
@@ -708,5 +1371,101 @@
       "title": "Akses",
       "manage": "Lihat akses dan riwayat pembayaran"
     }
+  },
+  "Web": {
+    "editor": "Editor {file}",
+    "reset": "Ulang",
+    "check": "Cek jawaban",
+    "preview": "Tampilan",
+    "frame": "Pratinjau halamanmu",
+    "width": "Lebar pratinjau",
+    "desktop": "Layar lebar",
+    "phone": "Layar ponsel",
+    "unlinked": "style.css belum dipakai halaman ini. Tambahkan <link rel=\"stylesheet\" href=\"style.css\"> di dalam <head>.",
+    "allPassed": "Semua {total} syarat terpenuhi. Mantap!",
+    "someFailed": "{passed} dari {total} syarat terpenuhi.",
+    "met": "Terpenuhi",
+    "unmet": "Belum terpenuhi"
+  },
+  "Roadmap": {
+    "title": "Roadmap belajar",
+    "body": "Urutan tahap di Pyground bukan kebetulan. Setiap tahap memberi bekal yang dipakai tahap sesudahnya, jadi kamu tidak pernah diminta memahami dua hal baru sekaligus.",
+    "loading": "Memuat roadmap…",
+    "why": "Kenapa ini dulu",
+    "after": "Setelah tahap ini",
+    "needs": "Pelajari dulu",
+    "needsNone": "Bisa langsung dimulai",
+    "unlocks": "Membuka",
+    "anyTime": "Tahap ini tidak memakai Python, jadi boleh dipelajari kapan saja. Yang penting, selesaikan sebelum Flask.",
+    "lessons": "{count} pelajaran",
+    "progress": "{done} dari {total} selesai",
+    "start": "Mulai tahap ini",
+    "resume": "Lanjutkan",
+    "done": "Selesai",
+    "locked": "Butuh akses penuh",
+    "seeRoadmap": "Kenapa urutannya begini? Lihat roadmap",
+    "stages": [
+      {
+        "why": "Setiap program, sekecil apa pun, tersusun dari variabel, input, string, dan percabangan. Ini kosakata dasarnya; semua tahap lain dibangun di atasnya.",
+        "after": "Kamu bisa menulis program pendek sendiri, misalnya kasir warung yang menghitung total belanja.",
+        "skills": ["Variabel & tipe data", "Input & operator", "String", "if / elif / else"]
+      },
+      {
+        "why": "Program sungguhan mengolah banyak data sekaligus. Perulangan, list, dan dictionary membuatnya mungkin, dan fungsi menjaga kodemu tetap rapi dan bisa dipakai ulang.",
+        "after": "Kamu bisa mengolah daftar data dan memecah program besar menjadi fungsi-fungsi kecil yang mudah diuji.",
+        "skills": ["Perulangan", "List & tuple", "Dictionary & set", "Fungsi", "Debugging"]
+      },
+      {
+        "why": "Flask dibangun dari class, decorator, modul, dan pip. Tanpa paham bahwa @app.route itu decorator dan model database itu class, kode Flask hanya bisa dihafal, bukan dimengerti.",
+        "after": "Kamu bisa membaca kode library sungguhan dan menyusun proyek dengan file, modul, dan tes.",
+        "skills": ["Penanganan error", "File", "Modul & pip", "OOP", "Decorator", "pytest"]
+      },
+      {
+        "why": "Setiap halaman yang dikirim Flask adalah HTML, dan tampilannya diatur CSS. Kalau kamu sudah bisa membuat halaman sendiri, template Jinja dan formulir di Flask tinggal soal mengisi data, bukan belajar dua bahasa baru sekaligus.",
+        "after": "Kamu bisa membuat halaman web yang rapi dan responsif, siap dijadikan template Flask.",
+        "skills": ["Struktur HTML", "Formulir", "Selector CSS", "Box model", "Flexbox & grid", "Responsif"]
+      },
+      {
+        "why": "Tim web hari ini jarang menulis CSS dari nol untuk setiap halaman. Mereka memakai Tailwind, memastikan halaman bisa dipakai semua orang, dan menyiapkannya untuk mesin pencari. Di sini HTML dan CSS-mu naik ke standar industri, sebelum dipakai di template Flask.",
+        "after": "Kamu bisa membangun halaman dengan Tailwind yang responsif, aksesibel, dan siap produksi, seperti yang dikerjakan tim web profesional.",
+        "skills": ["Tailwind CSS", "Utility class", "Komponen", "Aksesibilitas", "CSS modern", "SEO & meta"]
+      },
+      {
+        "why": "Di sini semuanya bertemu: Python berjalan di server, HTML dan CSS tampil di browser. Kamu membangun aplikasi web utuh, dari route pertama sampai online.",
+        "after": "Kamu punya aplikasi web lengkap dengan database, login, dan API, yang bisa diakses siapa saja di internet.",
+        "skills": ["Route", "Template Jinja2", "Formulir", "Database", "Login", "REST API", "Deploy"]
+      },
+      {
+        "why": "Analisis data memakai semua alat Python dari Tahap 3: fungsi untuk merapikan langkah, file untuk membaca data, dan cara berpikir tentang objek, karena tabel pandas adalah sebuah objek. Tanpa itu, kode pandas cuma deretan perintah yang dihafal.",
+        "after": "Kamu bisa membaca data sungguhan dari file CSV, membersihkannya, merangkumnya, dan menjelaskan temuanmu dengan grafik.",
+        "skills": ["pandas", "Membaca CSV", "Membersihkan data", "groupby", "Grafik matplotlib"]
+      }
+    ],
+    "tree": "Peta tahap belajar",
+    "pythonPath": "Jalur Python",
+    "webPath": "Jalur web",
+    "modules": "Modul di tahap ini",
+    "here": "Kamu di sini",
+    "select": "Pilih satu tahap di peta untuk melihat kenapa tahap itu penting dan apa isinya.",
+    "dataPath": "Jalur data"
+  },
+  "Referral": {
+    "metaTitle": "Undangan belajar Python",
+    "invitedBy": "Diajak oleh {name}",
+    "title": "Belajar Python bareng {name}",
+    "body": "Mulai dari nol, langsung praktik di browser. Materi dasar Python dan HTML & CSS gratis selamanya.",
+    "discount": "Hemat {percent}%",
+    "discountBody": "untuk pembelian akses pertamamu. Otomatis terpasang setelah kamu daftar lewat link ini.",
+    "cta": "Daftar gratis",
+    "haveAccount": "Sudah punya akun?",
+    "signIn": "Masuk",
+    "free": "Gratis daftar, tanpa kartu kredit."
+  },
+  "Partners": {
+    "title": "Partner Pyground",
+    "body": "Mitra Gold kami yang membantu banyak orang mulai belajar Python. Belajar lewat link mereka dan dapatkan potongan untuk pembelian pertamamu.",
+    "loading": "Memuat partner…",
+    "empty": "Belum ada partner yang tampil di sini.",
+    "cta": "Belajar bareng {name}"
   }
 }

@@ -7,6 +7,7 @@ import { CompleteButton } from "@/components/lesson/complete-button";
 import { LessonContent } from "@/components/lesson/lesson-content";
 import { PrevNext, StageNav, stageOf } from "@/components/lesson/lesson-nav";
 import { OutlinePill, PillLink } from "@/components/landing/ui";
+import { isCheckpoint } from "@/components/progress/tick";
 import { Link } from "@/i18n/navigation";
 import { getLesson, getLessonIndex, getProgress } from "@/lib/lessons";
 import { pageMeta } from "@/lib/seo";
@@ -102,12 +103,17 @@ async function Lesson({ params }: { params: Params }) {
   return withNav(
     <>
       <header className="grid gap-3">
-        <p className="text-[0.78rem] font-semibold tracking-[0.06em] text-muted-foreground uppercase">
-          {t("stage", { number: fm.stage })} · {fm.module}
-        </p>
-        <h1 className="text-[clamp(2rem,4.4vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.035em]">{fm.title}</h1>
-        <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
-          <Clock className="size-4" aria-hidden /> {t("minutes", { count: fm.estimatedMinutes })}
+        <h1 className="text-[clamp(2rem,4.4vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.035em]">
+          {/* Every checkpoint is called "Uji Kemampuan": name its module so the title says which one. */}
+          {isCheckpoint(slug) ? `${fm.title}: ${fm.module}` : fm.title}
+        </h1>
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.9rem] text-muted-foreground">
+          <span>
+            {t("stage", { number: fm.stage })} · {fm.module}
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Clock className="size-4" aria-hidden /> {t("minutes", { count: fm.estimatedMinutes })}
+          </span>
         </p>
         {fallbackLocale && (
           <p className="flex items-center gap-2 rounded-xl bg-muted px-3.5 py-2.5 text-[0.88rem]">

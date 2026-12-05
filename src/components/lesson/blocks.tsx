@@ -25,7 +25,7 @@ export function TerminalBlock({ command, output }: { command: string; output?: s
       <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2 font-sans text-[0.72rem] font-semibold tracking-[0.08em] text-ink-muted uppercase">
         <Terminal className="size-3.5" aria-hidden /> Terminal
       </div>
-      <pre className="overflow-x-auto px-4 py-3 leading-relaxed">
+      <pre className="px-4 py-3 leading-relaxed break-words whitespace-pre-wrap">
         <span className="text-ink-accent select-none">$ </span>
         {command}
         {output ? `\n${output}` : ""}

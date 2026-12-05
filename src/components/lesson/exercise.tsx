@@ -3,21 +3,10 @@
 import { Compass, Crosshair, Lightbulb, ListChecks, Lock, MessageCircleQuestion, Mountain } from "lucide-react";
 import { useState } from "react";
 import type { ExerciseTest } from "@/lib/python/grade";
+import type { WebCheck } from "@/lib/web/grade";
 import { cn, fill } from "@/lib/utils";
 import { Playground, type CheckLabels, type PlaygroundLabels } from "./playground";
-
-/** Steps, hints and the reflection are plain strings; `backticks` in them become inline code. */
-function Text({ children }: { children: string }) {
-  return children.split("`").map((part, i) =>
-    i % 2 ? (
-      <code key={i} className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.88em]">
-        {part}
-      </code>
-    ) : (
-      part
-    ),
-  );
-}
+import { Code as Text, WebPlayground, type WebLabels } from "./web-playground";
 
 export type ExerciseLabels = {
   guided: string;
@@ -39,6 +28,10 @@ export type ExerciseLabels = {
   solutionLockedApply: string;
   solutionNote: string;
   reflect: string;
+  requirements: string;
+  planWeb: string;
+  solutionLockedApplyWeb: string;
+  solutionNoteWeb: string;
   check: CheckLabels;
 };
 
@@ -47,13 +40,19 @@ export type ExerciseLabels = {
  * guided: steps + starter code, every test shown. challenge: the problem only, one example shown and the
  * rest hidden, so the learner has to think about other cases. The model answer unlocks after one check.
  * apply: like challenge with an empty editor and no hints, and the model answer only unlocks once every test passes.
+ * With `checks` instead of `tests` it is an HTML/CSS exercise: starter/solution are index.html, `files` may add
+ * style.css, and every requirement is listed up front (they describe the page, there is no hidden input to guess).
  */
 export function Exercise({
   type,
   title,
   steps,
   starter = "",
-  tests,
+  files,
+  solutionFiles,
+  htmlOutput,
+  tests = [],
+  checks,
   examples = type === "guided" ? tests.length : 1,
   hints = [],
   solution,
@@ -61,12 +60,20 @@ export function Exercise({
   children,
   labels,
   runnerLabels,
+  webLabels,
 }: {
   type: "guided" | "challenge" | "apply";
   title: string;
   steps?: string[];
   starter?: string;
-  tests: ExerciseTest[];
+  /** Extra files the learner writes next to main.py (e.g. templates), each in its own tab; usually empty. */
+  files?: Record<string, string>;
+  /** The model answer's extra files, shown with the solution. */
+  solutionFiles?: Record<string, string>;
+  /** Templates print HTML: indentation and blank lines in the output don't count. */
+  htmlOutput?: boolean;
+  tests?: ExerciseTest[];
+  checks?: WebCheck[];
   examples?: number;
   hints?: string[];
   solution: string;
@@ -74,6 +81,7 @@ export function Exercise({
   children?: React.ReactNode;
   labels: ExerciseLabels;
   runnerLabels: PlaygroundLabels;
+  webLabels: WebLabels;
 }) {
   const [hintsShown, setHintsShown] = useState(0);
   const [attempted, setAttempted] = useState(false);
@@ -84,7 +92,7 @@ export function Exercise({
   const label = labels[type];
   const Icon = guided ? Compass : apply ? Crosshair : Mountain;
   const unlocked = apply ? passed : attempted;
-  const locked = apply ? labels.solutionLockedApply : labels.solutionLocked;
+  const locked = apply ? (checks ? labels.solutionLockedApplyWeb : labels.solutionLockedApply) : labels.solutionLocked;
   const shown = tests.slice(0, examples);
   const hidden = tests.length - shown.length;
 
@@ -119,46 +127,77 @@ export function Exercise({
           </ol>
         </>
       ) : (
-        !guided && <p className="my-3 text-[0.92rem] text-muted-foreground italic">{labels.plan}</p>
+        !guided && (
+          <p className="my-3 text-[0.92rem] text-muted-foreground italic">{checks ? labels.planWeb : labels.plan}</p>
+        )
       )}
 
-      <p className="mt-4 mb-2 text-[0.9rem] font-semibold">{labels.examples}</p>
-      <div className="grid gap-2 sm:grid-cols-2">
-        {shown.map((t, i) => (
-          <div key={i} className="rounded-xl border bg-card px-3 py-2 text-[0.85rem]">
-            <p className="my-0 text-[0.75rem] font-semibold text-muted-foreground">
-              {fill(labels.example, { n: i + 1 })}
-            </p>
-            <p className="my-1 text-muted-foreground">
-              {labels.input}:{" "}
-              {t.input?.length ? (
-                <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-foreground">{t.input.join(" ⏎ ")}</code>
-              ) : (
-                labels.noInput
-              )}
-            </p>
-            <p className="my-0 text-muted-foreground">{labels.output}:</p>
-            <pre className="m-0 mt-1 overflow-x-auto font-mono text-[0.82rem] whitespace-pre">{t.output}</pre>
+      {checks ? (
+        <>
+          <p className="mt-4 mb-2 text-[0.9rem] font-semibold">{labels.requirements}</p>
+          <ul className="my-0 list-disc space-y-1 pl-6 leading-[1.7]">
+            {checks.map((c) => (
+              <li key={c.name}>
+                <Text>{c.name}</Text>
+              </li>
+            ))}
+          </ul>
+          <WebPlayground
+            html={starter}
+            css={files?.["style.css"]}
+            labels={webLabels}
+            checks={checks}
+            onChecked={(ok) => {
+              setAttempted(true);
+              if (ok) setPassed(true);
+            }}
+          />
+        </>
+      ) : (
+        <>
+          <p className="mt-4 mb-2 text-[0.9rem] font-semibold">{labels.examples}</p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {shown.map((t, i) => (
+              <div key={i} className="rounded-xl border bg-card px-3 py-2 text-[0.85rem]">
+                <p className="my-0 text-[0.75rem] font-semibold text-muted-foreground">
+                  {fill(labels.example, { n: i + 1 })}
+                </p>
+                <p className="my-1 text-muted-foreground">
+                  {labels.input}:{" "}
+                  {t.input?.length ? (
+                    <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-foreground">
+                      {t.input.join(" ⏎ ")}
+                    </code>
+                  ) : (
+                    labels.noInput
+                  )}
+                </p>
+                <p className="my-0 text-muted-foreground">{labels.output}:</p>
+                <pre className="m-0 mt-1 font-mono text-[0.82rem] break-words whitespace-pre-wrap">{t.output}</pre>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-      {hidden > 0 && (
-        <p className="mt-2 mb-0 text-[0.85rem] text-muted-foreground">{fill(labels.hidden, { count: hidden })}</p>
-      )}
+          {hidden > 0 && (
+            <p className="mt-2 mb-0 text-[0.85rem] text-muted-foreground">{fill(labels.hidden, { count: hidden })}</p>
+          )}
 
-      <Playground
-        initialCode={starter || " "}
-        labels={runnerLabels}
-        tests={tests}
-        checkLabels={labels.check}
-        onChecked={(ok) => {
-          setAttempted(true);
-          if (ok) setPassed(true);
-        }}
-      />
+          <Playground
+            initialCode={starter || " "}
+            files={files}
+            htmlOutput={htmlOutput}
+            labels={runnerLabels}
+            tests={tests}
+            checkLabels={labels.check}
+            onChecked={(ok) => {
+              setAttempted(true);
+              if (ok) setPassed(true);
+            }}
+          />
+        </>
+      )}
 
       {passed && reflect && (
-        <div className="mb-4 rounded-xl border-l-4 border-success bg-card px-4 py-3">
+        <div className="mb-4 rounded-xl border border-success/40 bg-success/5 px-4 py-3">
           <p className="my-0 flex items-center gap-1.5 font-semibold">
             <MessageCircleQuestion className="size-4 text-success" aria-hidden /> {labels.reflect}
           </p>
@@ -207,10 +246,17 @@ export function Exercise({
       </div>
       {showSolution && unlocked && (
         <div className="mt-3">
-          <pre className="m-0 overflow-x-auto rounded-xl border bg-card px-4 py-3 font-mono text-[0.85rem] leading-relaxed">
-            {solution.trim()}
-          </pre>
-          <p className="mt-2 mb-0 text-[0.85rem] text-muted-foreground">{labels.solutionNote}</p>
+          {Object.entries({ [checks ? "index.html" : "main.py"]: solution, ...solutionFiles }).map(([name, text]) => (
+            <div key={name} className="mb-2">
+              {solutionFiles && <p className="mt-0 mb-1 font-mono text-[0.78rem] text-muted-foreground">{name}</p>}
+              <pre className="m-0 rounded-xl border bg-card px-4 py-3 font-mono text-[0.85rem] leading-relaxed break-words whitespace-pre-wrap">
+                {text.trim()}
+              </pre>
+            </div>
+          ))}
+          <p className="mt-2 mb-0 text-[0.85rem] text-muted-foreground">
+            {checks ? labels.solutionNoteWeb : labels.solutionNote}
+          </p>
         </div>
       )}
     </section>

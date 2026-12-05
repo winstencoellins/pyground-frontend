@@ -5,10 +5,11 @@ import remarkGfm from "remark-gfm";
 import type { Locale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { Callout, FileTree, TerminalBlock } from "./blocks";
-import { AnimatedDiagram, type DiagramLabels } from "./diagrams";
+import { AnimatedDiagram, CodeTrace, type DiagramLabels, PageTrace, type PageStep, type TraceStep } from "./diagrams";
 import { Exercise, type ExerciseLabels } from "./exercise";
 import { Playground, type PlaygroundLabels } from "./playground";
 import { Quiz, type QuizLabels, type QuizQuestion } from "./quiz";
+import { WebPlayground, type WebLabels } from "./web-playground";
 
 type Props<T extends keyof React.JSX.IntrinsicElements> = React.ComponentProps<T>;
 
@@ -35,7 +36,10 @@ const components = {
     />
   ),
   pre: (p: Props<"pre">) => (
-    <pre {...p} className="my-6 overflow-x-auto rounded-2xl border bg-card px-4 py-3 font-mono leading-relaxed" />
+    <pre
+      {...p}
+      className="my-6 rounded-2xl border bg-card px-4 py-3 font-mono leading-relaxed break-words whitespace-pre-wrap"
+    />
   ),
   table: (p: Props<"table">) => (
     <div className="my-6 overflow-x-auto rounded-2xl border">
@@ -65,19 +69,25 @@ export async function LessonContent({ source, locale, slug }: { source: string; 
   const quizLabels: QuizLabels = messages.Quiz;
   const diagramLabels: DiagramLabels = messages.Diagrams;
   const exerciseLabels: ExerciseLabels = messages.Exercise;
+  const webLabels: WebLabels = messages.Web;
   return (
     <div className="text-[1.02rem] [overflow-wrap:anywhere] [&>*:first-child]:mt-0">
       <Content
         components={{
           ...components,
-          Playground: (p: { initialCode: string; expectError?: boolean }) => (
+          Playground: (p: { initialCode: string; files?: Record<string, string>; expectError?: boolean }) => (
             <Playground {...p} labels={runnerLabels} />
           ),
           Quiz: (p: { questions: QuizQuestion[] }) => <Quiz {...p} slug={slug} labels={quizLabels} />,
           AnimatedDiagram: (p: { name: string; caption?: string }) => <AnimatedDiagram {...p} labels={diagramLabels} />,
-          Exercise: (p: Omit<React.ComponentProps<typeof Exercise>, "labels" | "runnerLabels">) => (
-            <Exercise {...p} labels={exerciseLabels} runnerLabels={runnerLabels} />
+          CodeTrace: (p: { code: string; files?: Record<string, string>; steps: TraceStep[]; caption?: string }) => (
+            <CodeTrace {...p} labels={diagramLabels} />
           ),
+          Exercise: (p: Omit<React.ComponentProps<typeof Exercise>, "labels" | "runnerLabels" | "webLabels">) => (
+            <Exercise {...p} labels={exerciseLabels} runnerLabels={runnerLabels} webLabels={webLabels} />
+          ),
+          WebPlayground: (p: { html: string; css?: string }) => <WebPlayground {...p} labels={webLabels} />,
+          PageTrace: (p: { steps: PageStep[]; caption?: string }) => <PageTrace {...p} labels={diagramLabels} />,
         }}
       />
     </div>

@@ -4,6 +4,14 @@
     "description": "Interactive Python course for Indonesian beginners. Write and run code right in your browser, no installation needed."
   },
   "Common": {
+    "paymentMethods": {
+      "qris": "QRIS",
+      "gopay": "GoPay",
+      "shopeepay": "ShopeePay",
+      "bank_transfer": "Virtual Account",
+      "echannel": "Mandiri Bill",
+      "credit_card": "Credit card"
+    },
     "supportedBy": "Supported by {name}",
     "tagline": "Learn Python from scratch, right in your browser.",
     "themeToggle": "Switch light/dark mode",
@@ -11,7 +19,8 @@
     "languageNames": {
       "id": "Bahasa Indonesia",
       "en": "English"
-    }
+    },
+    "skipToContent": "Skip to content"
   },
   "Header": {
     "nav": {
@@ -26,11 +35,11 @@
   },
   "Hero": {
     "chipTag": "Free",
-    "chip": "Stage 1 for everyone",
+    "chip": "Python basics and HTML & CSS",
     "title": "Learn Python from scratch",
     "body": "Short lessons you can practise right away, in English or Indonesian. Write code, run it, and see the result on the same page.",
     "cta": "Start learning free",
-    "points": ["First 14 lessons free", "Nothing to install, works on your phone"],
+    "points": ["29 free lessons", "Nothing to install, works on your phone"],
     "progressLabel": "Stage 1 progress",
     "streak": "{days}-day streak",
     "statement": "Your code runs. Nothing to install."
@@ -114,8 +123,8 @@
   },
   "Stages": {
     "tag": "Curriculum",
-    "label": "Four stages",
-    "title": "From your first print to building for the web",
+    "label": "Seven stages, three more on the way",
+    "title": "From your first print to the web and data analysis",
     "body": "Lessons build on each other, so you always know what comes next.",
     "stage": "Stage {number}",
     "status": {
@@ -132,17 +141,47 @@
       {
         "title": "Beginner Core",
         "summary": "Loops, lists, dictionaries, functions, and debugging.",
-        "meta": "19 lessons · ~5 hours"
+        "meta": "21 lessons + 5 skill checks · ~7 hours"
       },
       {
         "title": "Intermediate",
         "summary": "Files, OOP, decorators, generators, type hints, and pytest.",
-        "meta": "27 lessons · ~8 hours"
+        "meta": "30 lessons + 11 skill checks · ~13 hours"
+      },
+      {
+        "title": "HTML & CSS",
+        "summary": "Page structure, forms, selectors, the box model, flexbox, grid, and responsive design.",
+        "meta": "15 lessons + 5 skill checks · ~6 hours"
+      },
+      {
+        "title": "Advanced HTML & CSS",
+        "summary": "Tailwind CSS, components, accessibility, modern CSS, and production-ready HTML.",
+        "meta": "22 lessons + 6 skill checks · ~12 hours"
       },
       {
         "title": "Web with Flask",
         "summary": "Routing, templates, forms, databases, login, and deployment.",
-        "meta": "First lesson available now"
+        "meta": "20 lessons + 7 skill checks · ~10 hours"
+      },
+      {
+        "title": "Data Analysis",
+        "summary": "pandas, cleaning data, groupby, matplotlib charts, time data, and a warung sales project.",
+        "meta": "15 lessons + 5 skill checks · ~8 hours"
+      },
+      {
+        "title": "SQL",
+        "summary": "SELECT, filtering, JOINs, GROUP BY, subqueries, and table design with SQLite.",
+        "meta": "In the works"
+      },
+      {
+        "title": "Data Engineering",
+        "summary": "ETL pipelines, reading CSVs and APIs, data validation, scheduling, and a simple data warehouse.",
+        "meta": "In the works"
+      },
+      {
+        "title": "FastAPI",
+        "summary": "Endpoints, Pydantic models, validation, databases, authentication, and automatic API docs.",
+        "meta": "In the works"
       }
     ]
   },
@@ -163,11 +202,11 @@
     "projects": "Cashier · Grade Book · Expense Tracker",
     "stats": [
       {
-        "value": "61",
+        "value": "115",
         "label": "interactive lessons"
       },
       {
-        "value": "15+ hrs",
+        "value": "49 hrs",
         "label": "of material"
       },
       {
@@ -188,7 +227,8 @@
       "period": "forever",
       "body": "To try how learning on Pyground works.",
       "features": [
-        "All of Stage 1 (14 lessons + 5 skill checks)",
+        "All of Stage 1: Foundations (14 lessons + 5 skill checks)",
+        "All of Stage 4: HTML & CSS (15 lessons + 5 skill checks)",
         "Playground and quizzes",
         "Progress and streaks saved"
       ],
@@ -200,7 +240,7 @@
       "period": "/ 30 days",
       "body": "Every stage, every project.",
       "features": [
-        "All 61 lessons, plus new ones",
+        "All lessons in every stage, plus new ones",
         "Every project and quiz",
         "Extend early, unused days carry over",
         "Email reminder before access ends"
@@ -232,7 +272,7 @@
       },
       {
         "q": "What happens to my progress when access ends?",
-        "a": "Your progress stays saved. Stage 1 stays open, and the other lessons unlock again as soon as you extend."
+        "a": "Your progress stays saved. Stages 1 and 4 stay open, and the other lessons unlock again as soon as you extend."
       },
       {
         "q": "Is there an English version?",
@@ -244,7 +284,7 @@
     "tag": "Start",
     "label": "Today",
     "title": "Ready to write your first line of Python?",
-    "body": "The first 14 lessons are free. Sign up with just your email.",
+    "body": "29 free lessons: Python basics plus HTML & CSS. Sign up with just your email.",
     "primary": "Start free",
     "secondary": "See the curriculum",
     "ran": "main.py · 0.2 s",
@@ -323,7 +363,16 @@
       "signIn": "Sign in",
       "invalidTitle": "This link doesn't work",
       "invalidBody": "This link has expired or was already used. Request a new one from the forgot-password page.",
-      "requestNew": "Request a new link"
+      "requestNew": "Request a new link",
+      "invite": {
+        "title": "Create your partner password",
+        "body": "Then sign in to the partner portal with this email and password.",
+        "submit": "Create password",
+        "doneTitle": "Password created",
+        "doneBody": "Sign in to the partner portal with your email and new password.",
+        "signIn": "Sign in to the partner portal",
+        "invalidBody": "This link has expired or was already used. Ask the Pyground team to resend the email, or request a new link below."
+      }
     },
     "errors": {
       "INVALID_EMAIL_OR_PASSWORD": "Wrong email or password.",
@@ -348,6 +397,7 @@
     "nav": {
       "dashboard": "Dashboard",
       "curriculum": "Curriculum",
+      "roadmap": "Roadmap",
       "billing": "Access",
       "profile": "Profile"
     },
@@ -356,8 +406,6 @@
     "dashboard": {
       "title": "Dashboard",
       "greeting": "Hi, {name}!",
-      "continueLabel": "Continue learning",
-      "startLabel": "Start learning",
       "continueCta": "Continue",
       "startCta": "Start",
       "allDone": "You've finished every lesson. Amazing!",
@@ -373,14 +421,30 @@
       "streakKeep": "Finish 1 lesson today to keep your streak going.",
       "streakStart": "Finish 1 lesson to start a streak.",
       "accessUntil": "Full access is active until {date}.",
-      "accessFree": "You're on free access: Stage 1 is open.",
+      "accessFree": "You're on free access: Stages 1 and 4 (HTML & CSS) are open.",
       "getAccess": "Unlock all stages",
-      "browse": "Browse the curriculum"
+      "browse": "Browse the curriculum",
+      "lastStudied": "Last studied {when}",
+      "kpiDone": "Lessons done",
+      "ofTotal": "/ {total}",
+      "kpiWeek": "Last 7 days",
+      "weekChart": "Lessons finished per day, last 7 days",
+      "dayCount": "{day}: {count, plural, one {# lesson} other {# lessons}}",
+      "kpiCheckpoints": "Checkpoints done",
+      "legendDone": "Done",
+      "legendCheckpoint": "Checkpoint",
+      "legendNext": "Next",
+      "legendTodo": "Not yet",
+      "tick": {
+        "done": "done",
+        "next": "next",
+        "todo": "not yet"
+      }
     }
   },
   "Lessons": {
     "title": "Curriculum",
-    "body": "Every Pyground lesson, in order from the basics. Stage 1 is free.",
+    "body": "Every Pyground lesson, in order from the basics. Stages 1 and 4 are free.",
     "stage": "Stage {number}",
     "minutes": "{count} min",
     "free": "Free",
@@ -389,7 +453,7 @@
     "back": "All lessons",
     "fallback": "This lesson isn't translated yet, so it's shown in Indonesian.",
     "lockedTitle": "This lesson needs full access",
-    "lockedBody": "Stage 1 is free for everyone. To open this lesson, sign in and get 30-day access.",
+    "lockedBody": "Stages 1 and 4 are free for everyone. To open this lesson, sign in and get 30-day access.",
     "signIn": "Sign in",
     "seePricing": "See pricing",
     "notFoundTitle": "Lesson not found",
@@ -405,8 +469,10 @@
     "completeFailed": "Progress wasn't saved. Try again.",
     "signInToTrack": "Sign in to save your progress",
     "doneLabel": "done",
-    "lockedBodySignedIn": "Stage 1 is free for everyone. To open this lesson, get 30-day access.",
-    "getAccess": "Get access"
+    "lockedBodySignedIn": "Stages 1 and 4 are free for everyone. To open this lesson, get 30-day access.",
+    "getAccess": "Get access",
+    "upcoming": "Coming soon",
+    "upcomingBody": "We are building the next stages."
   },
   "Runner": {
     "run": "Run",
@@ -425,7 +491,29 @@
     "limit": "Too much output, so the program was stopped. Is there a loop that never ends?",
     "stopped": "Program stopped.",
     "crash": "Python stopped unexpectedly (maybe recursion went too deep). Try running it again.",
-    "offline": "Python couldn't load. Check your internet connection and try again."
+    "offline": "Python couldn't load. Check your internet connection and try again.",
+    "viewText": "Text",
+    "viewPreview": "Preview",
+    "chart": "Chart drawn by your program",
+    "previewPage": "Page {n} of {total}",
+    "previewPrevious": "Previous",
+    "previewNext": "Next",
+    "previewFrame": "Preview of the printed page",
+    "previewNote": "A snapshot of the page your program printed, with your CSS. Links and forms don't work here.",
+    "previewBrowseNote": "Your app is still running here: links, forms and the address bar ask it for the next page.",
+    "previewAddress": "Page address",
+    "previewGo": "Go",
+    "previewBack": "Back",
+    "previewLoading": "Loading the page…",
+    "previewExpired": "This app has stopped (another program ran since). Run your program again to keep browsing.",
+    "previewLog": "Server log",
+    "previewNotFound": "Your app has no route for {path}. Check the spelling (case matters), or pick a route below.",
+    "previewNotAllowed": "The route {path} exists but only accepts {allow}, so the {method} request was refused.",
+    "previewNotAllowedGet": "The address bar always sends GET; this route is reached through a form, or client.post(...) in your code.",
+    "previewBadRequest": "Your app refused this input. Usually that is validation in your view, or a field read with request.form[...] that the form didn't send.",
+    "previewServerError": "Your view raised an error while answering. Its traceback is in the server log below.",
+    "previewOtherError": "Your app answered with status {code}.",
+    "previewRoutes": "Routes in your app:"
   },
   "Quiz": {
     "progress": "{answered} of {total} answered",
@@ -445,6 +533,8 @@
     "next": "Next step",
     "step": "{n}/{total}",
     "output": "Output",
+    "variables": "Variables",
+    "page": "What the browser shows",
     "instructions": {
       "lines": [
         "Heat the oil.",
@@ -506,7 +596,7 @@
     "body": "Buy 30-day access to unlock every stage. Not a subscription: nothing is charged automatically.",
     "statusActive": "Full access is active until {date}.",
     "statusExpired": "Your full access ended on {date}.",
-    "statusFree": "You're on free access: Stage 1 is open.",
+    "statusFree": "You're on free access: Stages 1 and 4 (HTML & CSS) are open.",
     "statusAdmin": "Admin account: every lesson is open.",
     "passName": "30-day access",
     "period": "/ 30 days",
@@ -534,6 +624,267 @@
       "title": "You have an unfinished payment",
       "body": "{amount} for 30 days of access. Finish before {date} (WIB).",
       "continue": "Continue payment"
+    },
+    "statAccess": "Access",
+    "accessState": {
+      "active": "Active",
+      "free": "Free",
+      "expired": "Ended",
+      "admin": "Admin"
+    },
+    "statDaysLeft": "Days left",
+    "daysLeft": "{count, plural, one {# day} other {# days}}",
+    "untilDate": "Until {date}",
+    "statPaid": "Total paid",
+    "paidCount": "{count, plural, one {# paid order} other {# paid orders}}",
+    "code": {
+      "label": "Have a promo code?",
+      "placeholder": "Enter a promo code",
+      "apply": "Apply",
+      "checking": "Checking code…",
+      "remove": "Remove code",
+      "applied": "Code {code} applied",
+      "referral": "Your {percent}% discount is applied",
+      "listPrice": "Regular price",
+      "newPrice": "You pay",
+      "saving": "You save {amount} ({percent}%)",
+      "errors": {
+        "CODE_INVALID": "That code isn't valid. Check the spelling.",
+        "CODE_EXPIRED": "That code has expired.",
+        "CODE_OWN": "You can't use your own code.",
+        "CODE_FIRST_ONLY": "Promo codes only work on a first purchase.",
+        "CODE_ATTRIBUTED": "Your account already has another promo, so this code can't be used.",
+        "RATE_LIMITED": "Too many tries. Wait a moment, then try again.",
+        "UNKNOWN": "We couldn't check the code. Try again in a moment."
+      }
+    }
+  },
+  "Marketer": {
+    "title": "Partner Portal",
+    "brand": "Partners",
+    "loading": "Loading…",
+    "navLabel": "Partner menu",
+    "nav": {
+      "overview": "Overview",
+      "buyers": "Buyers",
+      "payouts": "Payouts",
+      "kit": "Promo kit"
+    },
+    "kit": {
+      "title": "Promo kit",
+      "meta": "A QR code, captions and WhatsApp messages with your link filled in. Copy, tweak if you like, then share.",
+      "qrTitle": "QR code for your link",
+      "qrBody": "Print it on a poster or put it on a slide. Anyone who scans it lands on your link.",
+      "qrAlt": "QR code for {url}",
+      "downloadPng": "Download PNG",
+      "downloadSvg": "Download SVG",
+      "captionsTitle": "Ready-made captions",
+      "captionsBody": "For Instagram, TikTok or a status. Your link is already in them.",
+      "langLabel": "Caption language",
+      "copy": "Copy",
+      "share": "Share",
+      "captions": {
+        "instagram": {
+          "label": "Instagram, short",
+          "text": "Learn Python from zero, right on your phone. The first stage is free. Get {percent}% off your first purchase through this link: {url}"
+        },
+        "tiktok": {
+          "label": "TikTok, short",
+          "text": "Want to code but only have a phone? On Pyground your code runs right in the browser, nothing to install. Try it free: {url}"
+        },
+        "daily": {
+          "label": "Everyday examples",
+          "text": "Learn Python with examples from everyday life: the corner shop, your boarding house, ride-hailing, report cards. Lessons are in Indonesian and easy to follow. Start free at {url}"
+        },
+        "progress": {
+          "label": "Progress and streaks",
+          "text": "A little every day is easier when you can see your progress. Pyground keeps your progress, quiz scores and daily streak. Start free: {url}"
+        },
+        "status": {
+          "label": "Status, long",
+          "text": "Looking for an easy way to learn Python? I recommend Pyground.\n\n- Lessons in Indonesian, starting from zero\n- Code runs right on your phone or in the browser, nothing to install\n- Every lesson has examples, a short quiz and exercises\n- The first stage is free, so you can try it first\n\nIf you want all the stages, sign up through this link for {percent}% off your first purchase: {url}"
+        }
+      },
+      "waTitle": "WhatsApp messages",
+      "waBody": "Three messages for different people. Open in WhatsApp, pick a contact, then send.",
+      "send": "Send on WhatsApp",
+      "wa": {
+        "friend": {
+          "label": "To a friend",
+          "text": "Hi! I found a great place to learn Python as a beginner: Pyground. It's in Indonesian, you can practise right on your phone, and the first stage is free. Sign up through this link for {percent}% off your first purchase: {url}"
+        },
+        "group": {
+          "label": "To a class or study group",
+          "text": "Hi all, if you want to learn Python (for an assignment or to get ready for university), try Pyground. Lessons are in Indonesian, code runs right in the browser with nothing to install, and Stage 1 is free. Link with {percent}% off: {url}"
+        },
+        "family": {
+          "label": "To a parent or relative",
+          "text": "Hi, sharing something useful. Pyground is a Python course in Indonesian for high school and university students. It works on a phone or laptop with nothing to install, and the first stage is free to try. Full access isn't a subscription, so there are no automatic charges. Through this link you get {percent}% off the first purchase: {url}"
+        }
+      },
+      "later": "Story templates and video clips are coming later."
+    },
+    "signOut": "Sign out",
+    "studentSite": "Go to Pyground",
+    "signIn": {
+      "title": "Partner sign in",
+      "body": "For Pyground partners only. See your daily code, who bought with it, and your commission.",
+      "submit": "Sign in",
+      "forgot": "Forgot password?",
+      "notMarketer": "This isn't a partner account. If you study on Pyground, sign in on the student page.",
+      "studentSignIn": "Student sign in",
+      "asideTitle": "Share your code, earn on every sale.",
+      "asideBody": "Your code changes every day. Buyers get a discount, you get a commission once they pay."
+    },
+    "notMarketer": {
+      "title": "This isn't a partner account",
+      "body": "This portal is for Pyground partners only. If you study on Pyground, continue from the student dashboard.",
+      "dashboard": "Go to student dashboard"
+    },
+    "overview": {
+      "title": "Hi, {name}!",
+      "body": "Share your link. Every student who signs up through your link or code and pays earns you a commission.",
+      "linkTitle": "Your link",
+      "linkHint": "Anyone who signs up through this link within 30 days gets {percent}% off automatically and counts as your buyer.",
+      "whatsapp": "Share on WhatsApp",
+      "waText": "Learn Python from zero on Pyground, right on your phone. Sign up through this link for {percent}% off: {url}",
+      "permanentCode": "Permanent code",
+      "permanentCodeHint": "Buyers can type it at checkout if they didn't come through the link.",
+      "codeTitle": "Daily promo code",
+      "rotates": "Changes at {time} WIB. Yesterday's code still works until 06:00 WIB.",
+      "copyCode": "Copy code",
+      "copyLink": "Copy link",
+      "copied": "Copied",
+      "copyFailed": "Couldn't copy. Select the text and copy it by hand.",
+      "how": "Buyers save {percent}% and pay {buyerPays} (regular price {listPrice}). You earn {commission} per sale.",
+      "renewals": "If your buyers renew within 6 months, you also earn 15–25% of every renewal.",
+      "inactiveTitle": "Your partner account is inactive",
+      "inactiveBody": "You have no code to share right now. Your buyers and commission history stay here.",
+      "bankTitle": "Add your bank account",
+      "bankBody": "We need your account to transfer your commission.",
+      "bankCta": "Add account",
+      "stats": {
+        "payable": "Owed to you",
+        "payableHint": "Refund window has passed",
+        "pending": "Held",
+        "pendingHint": "Refund window still open",
+        "paid": "Paid out",
+        "buyers": "Buyers",
+        "buyersHint": "Students who paid through your code or link"
+      },
+      "tier": {
+        "title": "Your tier",
+        "names": {
+          "STARTER": "Starter",
+          "SILVER": "Silver",
+          "GOLD": "Gold"
+        },
+        "renewal": "Renewal commission {percent}%",
+        "active": "{count, plural, one {# active student} other {# active students}}",
+        "next": "{needed, plural, one {# more active student} other {# more active students}} for {tier}",
+        "top": "You're on the top tier.",
+        "pinned": "Tier set by an admin",
+        "how": "Your tier is recalculated daily from active paying students.",
+        "partners": "Show me on the Pyground Partners page",
+        "partnersHint": "Gold partners only. What shows: your first name and your link.",
+        "partnersFailed": "Not saved. Try again.",
+        "partnersNotGold": "The Partners page is for Gold partners only."
+      },
+      "funnel": {
+        "title": "From visit to payment",
+        "periodLabel": "Period",
+        "period": {
+          "7": "7 days",
+          "30": "30 days",
+          "90": "90 days",
+          "all": "All time"
+        },
+        "clicks": "Link visits",
+        "signups": "Sign-ups",
+        "finishedStage1": "Finished Stage 1",
+        "firstPayments": "First payments",
+        "activeStudents": "Active students now",
+        "refunds": "Refunds",
+        "ofClicks": "{percent}% of visits",
+        "ofSignups": "{percent}% of sign-ups"
+      },
+      "latest": "Latest buyers",
+      "seeAll": "See all"
+    },
+    "buyers": {
+      "title": "Buyers",
+      "meta": "{count, plural, one {# order} other {# orders}} with your code. Buyers show with their first name and a masked email only.",
+      "empty": "Nobody has used your code yet. Share today's code with your friends and followers.",
+      "emptyCta": "See today's code",
+      "cols": {
+        "date": "Date",
+        "buyer": "Buyer",
+        "order": "Order",
+        "amount": "Paid",
+        "commission": "Commission"
+      },
+      "order": {
+        "PENDING": "Not paid",
+        "PAID": "Paid",
+        "REFUNDED": "Refunded"
+      },
+      "commission": {
+        "PENDING": "Held",
+        "PAYABLE": "Owed",
+        "PAID": "Paid out",
+        "VOID": "Void"
+      },
+      "kind": {
+        "FIRST": "First purchase",
+        "RENEWAL": "Renewal",
+        "BONUS": "Bonus"
+      },
+      "legendTitle": "What the commission statuses mean",
+      "legend": {
+        "PENDING": "Commission is held 14 days (refund window), then it's owed to you.",
+        "PAYABLE": "Paid in full. The commission goes out with your next payout.",
+        "PAID": "Transferred to your bank account.",
+        "VOID": "The order failed, expired or was refunded, so there's no commission."
+      },
+      "prev": "Previous",
+      "next": "Next",
+      "summary": "Page {page} of {pages} · {total} orders"
+    },
+    "payouts": {
+      "title": "Payouts",
+      "meta": "The Pyground team transfers all owed commission to your bank account in one go.",
+      "payable": "Owed to you now: {amount}",
+      "due": "Paid on the 5th: {net}",
+      "rollover": "Payouts go out on the 5th for balances of at least {minimum}. Yours rolls over.",
+      "taxWithheld": "{percent}% tax withheld: {tax}.",
+      "bankTitle": "Bank account",
+      "bankBody": "Your commission is transferred to this account.",
+      "bankMissing": "No bank account yet. Add one so we can transfer your commission.",
+      "bankName": "Bank name",
+      "bankNameHint": "For example BCA, BRI or Mandiri.",
+      "accountNumber": "Account number",
+      "accountName": "Account holder name",
+      "accountNameHint": "Exactly as it appears on your bank book.",
+      "nik": "NIK (optional)",
+      "npwp": "NPWP (optional)",
+      "taxIdsHint": "Stored encrypted. Needed for tax withholding on commission.",
+      "invalidNik": "NIK must be 16 digits.",
+      "invalidNpwp": "NPWP must be 15 or 16 digits.",
+      "save": "Save account",
+      "saved": "Bank account saved.",
+      "saveFailed": "Couldn't save. Check the fields, then try again.",
+      "bonusTitle": "Bonuses",
+      "bonusEmpty": "No bonuses yet. You get Rp25,000 for your first paid sale, and Rp100,000 when 10 first payments land in one calendar month. Bonuses are held and paid out just like commission.",
+      "historyTitle": "Payout history",
+      "empty": "No payouts yet. Once you have owed commission, the Pyground team will transfer it.",
+      "cols": {
+        "date": "Date",
+        "amount": "Transferred",
+        "reference": "Transfer reference",
+        "orders": "Orders"
+      },
+      "orders": "{count, plural, one {# order} other {# orders}}",
+      "taxNote": "gross {gross} · tax {tax}"
     }
   },
   "PaymentResult": {
@@ -578,7 +929,54 @@
     "nav": {
       "overview": "Overview",
       "users": "Users",
-      "orders": "Orders"
+      "orders": "Orders",
+      "pricing": "Pricing",
+      "marketers": "Marketers",
+      "program": "Partner program",
+      "lessons": "Lessons"
+    },
+    "program": {
+      "meta": "What the partner program brings in and costs, student retention, and flags to check.",
+      "openFlags": "{count, plural, one {# flag} other {# flags}} to check",
+      "monthsTitle": "By month",
+      "monthsAside": "Last 6 months",
+      "month": "Month",
+      "referredRevenue": "Referred revenue",
+      "otherRevenue": "Other revenue",
+      "discountCost": "Discount cost",
+      "commissionCost": "Commission cost",
+      "costPerPaidStudent": "Cost per paid student",
+      "retentionTitle": "Retention and student value",
+      "referred": "Referred",
+      "other": "Other",
+      "payingStudents": "Students who ever paid",
+      "month3": "Still paying at month 3",
+      "month6": "Still paying at month 6",
+      "ltv": "Revenue per student",
+      "retained": "{percent}% of {cohort}",
+      "retentionNote": "Retention counts students whose first payment was at least 3 or 6 months ago. – means not enough data yet.",
+      "leaderboardTitle": "Top partners",
+      "noLeaders": "No partners with active students yet.",
+      "active": "{count} active",
+      "flagsTitle": "Fraud flags",
+      "flagsAside": "Checked automatically",
+      "noFlags": "Nothing suspicious right now.",
+      "kinds": {
+        "SHARED_IP": "Same IP",
+        "REFUND_RATE": "Many refunds",
+        "QUICK_REFUND": "Quick refund"
+      },
+      "detail": {
+        "SHARED_IP": "{users} referred accounts signed in from the same IP ({ip}) within 90 days.",
+        "REFUND_RATE": "{refunds} of {payments} first payments were refunded ({percent}%).",
+        "QUICK_REFUND": "Order {order} was refunded {hours} hours after payment."
+      },
+      "commissionState": "commission {amount}, {status}",
+      "note": "Review note",
+      "markReviewed": "Mark reviewed",
+      "voidCommission": "Void commission",
+      "voidConfirm": "Void this commission? Your note is saved as the reason.",
+      "reviewed": "Reviewed: {note} ({name}, {date})"
     },
     "open": "Open admin",
     "range": "Range",
@@ -621,7 +1019,6 @@
     "colMethod": "Method",
     "colStatus": "Status",
     "colCreated": "Created",
-    "verified": "verified",
     "unverified": "unverified",
     "admin": "Admin",
     "accessUntil": "until {date}",
@@ -643,6 +1040,268 @@
       "FAILED": "Failed",
       "EXPIRED": "Expired",
       "REFUNDED": "Refunded"
+    },
+    "pricing": {
+      "fromEnv": "No price has been saved here yet, so checkout uses the server's .env defaults (shown below). Saving makes these the prices in force.",
+      "updated": "Last changed {date} WIB by {name}.",
+      "deletedAdmin": "a deleted admin",
+      "price": "30-day pass price (Rp)",
+      "priceHint": "Whole Rupiah, at least Rp1,000.",
+      "discount": "Marketer code discount (%)",
+      "discountHint": "Off the price, for a first-time buyer who enters a valid code. 0–90.",
+      "commission": "First-payment commission (%)",
+      "commissionHint": "Of the student's first payment. Renewals in the next 6 months: 15–25% by marketer tier. 0–100.",
+      "save": "Save pricing",
+      "saving": "Saving…",
+      "saved": "Saved. Checkout and the pricing pages use the new values now.",
+      "failed": "Couldn't save. Check the values and try again.",
+      "confirm": "Change the pass price to {price}? New checkouts charge it right away.",
+      "note": "Orders already created keep the price they were made with. A student's unpaid order at an old price isn't resumed; they get a new one at the new price.",
+      "envChip": ".env defaults",
+      "summaryTitle": "One sale with a code, worked out",
+      "listPrice": "List price",
+      "codeDiscount": "Code discount",
+      "buyerPays": "Buyer pays",
+      "commissionRow": "Marketer commission",
+      "afterCommission": "Pyground keeps",
+      "invalid": "Check the fields outlined in red.",
+      "unsaved": "You have unsaved changes.",
+      "reset": "Discard",
+      "range": "Enter a whole number from {min} to {max}.",
+      "was": "was {value}",
+      "noCode": "Without a code",
+      "noCodeNote": "The buyer pays the list price and Pyground keeps all of it."
+    },
+    "marketers": {
+      "intro": "Add a marketer with their name and email. They get an email to create a password, then sign in to the partner portal. Their handle (for the /r/HANDLE link) and promo code are random, so to buyers it looks like an ordinary promo code. The daily code CODE-XXXXX changes every day at 00:00 WIB. A first-time buyer who uses one saves {discount}%, and the marketer earns {commission}% of what they pay (set both under <pricing>Pricing</pricing>).",
+      "email": "Email",
+      "add": "Add marketer",
+      "saving": "Saving…",
+      "failed": "Couldn't save. Try again.",
+      "errors": {
+        "alreadyMarketer": "This user is already a marketer.",
+        "nothingPayable": "Nothing is owed anymore; another admin may have recorded it. Reload the page.",
+        "payableChanged": "The amount owed changed since this page loaded. Reload, check the new amount, then record it again.",
+        "belowMinimum": "The balance is still under the payout minimum. Wait until it reaches it.",
+        "badName": "Enter a first name. The full name can be up to 80 characters."
+      },
+      "none": "No marketers yet.",
+      "rotates": "Changes at {time} WIB",
+      "inactive": "Inactive",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "reset": "Reset code",
+      "resetConfirm": "This marketer's permanent and daily codes are replaced. Every code they shared stops working. Continue?",
+      "deactivateConfirm": "Their codes stop working until you activate them again. Continue?",
+      "newTitle": "Add a marketer",
+      "activeCount": "{active} of {total} active",
+      "copy": "Copy code",
+      "copied": "Copied",
+      "owedTotal": "{amount} owed now",
+      "colMarketer": "Marketer",
+      "noBankChip": "No bank account",
+      "tierTitle": "Tier",
+      "tierAuto": "Automatic",
+      "tierPinned": "Set by an admin",
+      "tiers": {
+        "STARTER": "Starter",
+        "SILVER": "Silver",
+        "GOLD": "Gold"
+      },
+      "tierLine": "{percent}% renewal commission · {active} active students",
+      "tierNext": "{needed} more for {tier}",
+      "tierNoteLine": "Reason: {note}",
+      "tierField": "Set tier",
+      "tierReason": "Reason",
+      "tierReasonHint": "A tier set by an admin isn't recalculated automatically until it's handed back.",
+      "tierPin": "Save tier",
+      "tierUnpin": "Back to automatic",
+      "tierSaved": "Tier saved.",
+      "bonusesTitle": "Bonuses",
+      "noBonuses": "No bonuses yet. Bonuses come from the first sale and the monthly sales target.",
+      "funnelTitle": "Referral funnel",
+      "funnelPeriod": "Last 30 days",
+      "funnelRate": "{percent}% of the step before",
+      "funnel": {
+        "clicks": "Link visits",
+        "signups": "Sign-ups",
+        "finishedStage1": "Finished Stage 1",
+        "firstPayments": "First payments",
+        "activeStudents": "Active students now",
+        "refunds": "Refunds"
+      },
+      "taxLine": "Tax withheld {percent}%",
+      "transferNet": "To transfer",
+      "belowMinimum": "Under the {minimum} payout minimum. This balance rolls over to next month.",
+      "payoutDue": "Due for payout",
+      "grossTax": "gross {gross} · tax {tax}",
+      "notGiven": "Not provided",
+      "since": "marketer since {date}",
+      "active": "Active",
+      "buyers": "Buyers",
+      "pending": "Held",
+      "pendingNote": "Refund window still open",
+      "payable": "Owed now",
+      "payableNote": "Refund window has passed",
+      "paid": "Paid out",
+      "payoutTitle": "Pay commission",
+      "transferTo": "Transfer to",
+      "accountName": "in the name of {name}",
+      "noBankPayout": "This marketer hasn't added a bank account yet. Ask for it before you transfer.",
+      "reference": "Transfer reference number",
+      "referenceHint": "From your bank's transfer receipt, 3 to 100 characters.",
+      "markPaid": "Mark as paid",
+      "payoutSaved": "Payout recorded.",
+      "payoutConfirm": "Record a payout of {amount} to this marketer? Make sure you've sent the transfer.",
+      "reload": "Reload",
+      "nothingOwed": "Nothing is owed right now.",
+      "todayCode": "Today's code",
+      "noCodeInactive": "This marketer is inactive, so no code works.",
+      "bankTitle": "Bank account",
+      "bankName": "Bank",
+      "accountNumber": "Account number",
+      "accountHolder": "Account holder",
+      "noBank": "Not provided yet. Marketers add it themselves in the partner portal.",
+      "buyersTitle": "Buyers who used the code",
+      "ordersCount": "{count, plural, one {# order} other {# orders}}",
+      "noBuyers": "Nobody has used this marketer's code yet.",
+      "renewal": "Renewal",
+      "commission": {
+        "PENDING": "Held",
+        "PAYABLE": "Owed",
+        "PAID": "Paid",
+        "VOID": "Void"
+      },
+      "payoutsTitle": "Payout history",
+      "noPayouts": "No payouts to this marketer yet.",
+      "payoutOrders": "{count, plural, one {# order} other {# orders}}",
+      "commissionShort": "Commission",
+      "permanentCode": "Permanent code",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "formHint": "If this email already belongs to a student, that account is used and they sign in with their existing password.",
+      "savedInvited": "Marketer added. A create-password email was sent to {email}.",
+      "savedExisting": "Marketer added. They sign in with their existing password.",
+      "savedNotSent": "Marketer added, but the email wasn't sent. Resend it from the marketer's page.",
+      "noPassword": "Hasn't created a password yet",
+      "resendInvite": "Resend email",
+      "resendSent": "Email sent.",
+      "resendFailed": "The email wasn't sent. Try again.",
+      "stripTitle": "Sales with their code, per day",
+      "stripReferred": "A new buyer",
+      "readoutNew": "{count, plural, one {# new buyer} other {# new buyers}}",
+      "earningsTitle": "Earnings",
+      "search": "Search name, email or handle",
+      "noneFound": "No marketer matches “{q}”."
+    },
+    "users": {
+      "filterLabel": "Filter users",
+      "filter": {
+        "all": "All",
+        "active": "Active access",
+        "none": "No access",
+        "admin": "Admins",
+        "marketer": "Partners"
+      },
+      "noneFiltered": "No users match this filter.",
+      "colProgress": "Progress",
+      "lessonsDone": "{count, plural, one {# lesson} other {# lessons}}",
+      "marketerBadge": "Marketer"
+    },
+    "user": {
+      "identity": "Account",
+      "verified": "Verified",
+      "role": "Role",
+      "student": "Student",
+      "language": "Language",
+      "lastActive": "Last active",
+      "neverActive": "Hasn't finished a lesson yet",
+      "marketer": "Marketer",
+      "adminAccess": "Admins always have full access.",
+      "grantHint": "Extra days go on top of the current end of access, or start today if it has ended. Every change is logged with its reason.",
+      "progress": "Progress by stage",
+      "progressTotal": "{done} of {total} lessons",
+      "stage": "Stage {number}",
+      "ordersCount": "{count, plural, one {# order} other {# orders}}",
+      "noOrders": "No orders yet.",
+      "noCode": "No code",
+      "grants": "Manual access history",
+      "noGrants": "No admin has granted or revoked access yet.",
+      "granted": "+{days, plural, one {# day} other {# days}}",
+      "revoked": "Revoked ({days, plural, one {# day} other {# days}} left)",
+      "grantBy": "{name} · {date}"
+    },
+    "usersMeta": "{count} accounts, newest first. Open a row for details and access.",
+    "ordersMeta": "{count} orders, newest first.",
+    "found": "{count} results for “{q}”.",
+    "noneFor": "Nothing matches “{q}”. Try part of an email or name.",
+    "noneFiltered": "No orders match these filters.",
+    "noOrders": "No orders yet. They show up here as soon as a student opens checkout.",
+    "colOrderId": "Order number",
+    "allStages": "All",
+    "lessonsNote": "All time. Bars compare completions with the most-finished lesson.",
+    "lessonCount": "{count} lessons",
+    "dialog": {
+      "confirm": "Continue",
+      "cancel": "Cancel"
+    },
+    "shell": {
+      "nav": "Admin navigation",
+      "menu": "Open menu",
+      "close": "Close menu",
+      "backToApp": "Back to the app",
+      "signOut": "Sign out",
+      "groups": {
+        "sales": "Sales",
+        "partners": "Partners",
+        "students": "Students"
+      },
+      "badgePayouts": "{count} commissions ready to pay",
+      "badgeFlags": "{count} flags not reviewed",
+      "badgeOrders": "{count} payments need a look"
+    },
+    "home": {
+      "revenue": "Revenue, {range}",
+      "up": "Up {pct}% on the {days} days before",
+      "down": "Down {pct}% on the {days} days before",
+      "flat": "Same as the {days} days before",
+      "noPrev": "No sales in the {days} days before",
+      "paidOrders": "Paid orders",
+      "viaCode": "{count} with a promo code",
+      "newUsers": "New users",
+      "ofTotal": "of {total} total",
+      "activePasses": "Active passes",
+      "allTime": "Total all time",
+      "strip": "Revenue per day",
+      "stripHint": "Pick a day to see its figures.",
+      "legendReferred": "Sold with a promo code",
+      "readout": "{orders, plural, =0 {No sales} one {# order} other {# orders}}",
+      "readoutReferred": "{count} with a promo code",
+      "attention": "Needs you",
+      "clear": "All clear. Nothing is waiting.",
+      "payout": "Pay {name}'s commission",
+      "flags": "{count, plural, one {# fraud flag not reviewed} other {# fraud flags not reviewed}}",
+      "failed": "{count, plural, one {# failed payment this week} other {# failed payments this week}}",
+      "stuck": "{count, plural, one {# payment pending over an hour} other {# payments pending over an hour}}",
+      "salesTitle": "Latest orders",
+      "allOrders": "All orders",
+      "noOrders": "No orders yet.",
+      "partnersTitle": "Marketers",
+      "allMarketers": "All marketers",
+      "owed": "Commission owed",
+      "noMarketers": "No marketers yet.",
+      "buyers": "{count, plural, one {# buyer} other {# buyers}}",
+      "noBuyers": "No buyers yet",
+      "noOwed": "No commission is waiting to be paid.",
+      "rangeForm": {
+        "legend": "Date range",
+        "from": "From",
+        "to": "To",
+        "apply": "Apply",
+        "reset": "Last 30 days",
+        "prevMonth": "Previous month",
+        "nextMonth": "Next month"
+      }
     }
   },
   "Exercise": {
@@ -665,6 +1324,10 @@
     "solutionLockedApply": "The sample answer unlocks once every test passes. You can do this!",
     "solutionNote": "This is one way to do it. Yours can differ, as long as every test passes.",
     "reflect": "Think about it",
+    "requirements": "What gets checked",
+    "planWeb": "No steps here. Plan it yourself first: which elements does this page need, and which styles should they get?",
+    "solutionLockedApplyWeb": "The sample answer unlocks once every requirement is met. You can do this!",
+    "solutionNoteWeb": "This is one way to do it. Yours can differ, as long as every requirement is met.",
     "check": {
       "check": "Check answer",
       "checking": "Checking your answer…",
@@ -708,5 +1371,101 @@
       "title": "Access",
       "manage": "See your access and payment history"
     }
+  },
+  "Web": {
+    "editor": "{file} editor",
+    "reset": "Reset",
+    "check": "Check answer",
+    "preview": "Preview",
+    "frame": "Preview of your page",
+    "width": "Preview width",
+    "desktop": "Wide screen",
+    "phone": "Phone screen",
+    "unlinked": "This page doesn't use style.css yet. Add <link rel=\"stylesheet\" href=\"style.css\"> inside <head>.",
+    "allPassed": "All {total} requirements met. Nice work!",
+    "someFailed": "{passed} of {total} requirements met.",
+    "met": "Met",
+    "unmet": "Not met yet"
+  },
+  "Roadmap": {
+    "title": "Learning roadmap",
+    "body": "The order of the stages in Pyground is on purpose. Each stage gives you something the next one uses, so you're never asked to understand two new things at once.",
+    "loading": "Loading the roadmap…",
+    "why": "Why this comes first",
+    "after": "After this stage",
+    "needs": "Learn first",
+    "needsNone": "Start right away",
+    "unlocks": "Unlocks",
+    "anyTime": "This stage uses no Python, so you can take it any time. Just finish it before Flask.",
+    "lessons": "{count} lessons",
+    "progress": "{done} of {total} done",
+    "start": "Start this stage",
+    "resume": "Continue",
+    "done": "Done",
+    "locked": "Needs full access",
+    "seeRoadmap": "Why this order? See the roadmap",
+    "stages": [
+      {
+        "why": "Every program, however small, is built from variables, input, strings, and conditions. This is the basic vocabulary; every other stage builds on it.",
+        "after": "You can write short programs on your own, like a shop till that adds up a bill.",
+        "skills": ["Variables & data types", "Input & operators", "Strings", "if / elif / else"]
+      },
+      {
+        "why": "Real programs handle lots of data at once. Loops, lists, and dictionaries make that possible, and functions keep your code tidy and reusable.",
+        "after": "You can work through lists of data and split a big program into small functions that are easy to test.",
+        "skills": ["Loops", "Lists & tuples", "Dictionaries & sets", "Functions", "Debugging"]
+      },
+      {
+        "why": "Flask is built from classes, decorators, modules, and pip. Without knowing that @app.route is a decorator and a database model is a class, Flask code can only be memorised, not understood.",
+        "after": "You can read real library code and organise a project with files, modules, and tests.",
+        "skills": ["Error handling", "Files", "Modules & pip", "OOP", "Decorators", "pytest"]
+      },
+      {
+        "why": "Every page Flask sends is HTML, and CSS decides how it looks. Once you can build a page yourself, Jinja templates and Flask forms are just about filling in data, not learning two new languages at once.",
+        "after": "You can build tidy, responsive web pages, ready to become Flask templates.",
+        "skills": ["HTML structure", "Forms", "CSS selectors", "Box model", "Flexbox & grid", "Responsive"]
+      },
+      {
+        "why": "Web teams today rarely write CSS from scratch for every page. They use Tailwind, make sure pages work for everyone, and get them ready for search engines. Here your HTML and CSS reach industry standard, before they go into Flask templates.",
+        "after": "You can build responsive, accessible, production-ready pages with Tailwind, the way professional web teams do.",
+        "skills": ["Tailwind CSS", "Utility classes", "Components", "Accessibility", "Modern CSS", "SEO & meta"]
+      },
+      {
+        "why": "This is where it all meets: Python runs on the server, HTML and CSS show in the browser. You build a complete web app, from the first route to going live.",
+        "after": "You have a complete web app with a database, login, and an API that anyone on the internet can use.",
+        "skills": ["Routes", "Jinja2 templates", "Forms", "Databases", "Login", "REST APIs", "Deploy"]
+      },
+      {
+        "why": "Data analysis uses every Python tool from Stage 3: functions to keep the steps tidy, files to read data, and thinking in objects, because a pandas table is an object. Without that, pandas code is just a list of memorised commands.",
+        "after": "You can read real data from CSV files, clean it, summarise it, and explain what you found with charts.",
+        "skills": ["pandas", "Reading CSV", "Cleaning data", "groupby", "matplotlib charts"]
+      }
+    ],
+    "tree": "Map of the learning stages",
+    "pythonPath": "Python path",
+    "webPath": "Web path",
+    "modules": "Modules in this stage",
+    "here": "You are here",
+    "select": "Pick a stage on the map to see why it matters and what's in it.",
+    "dataPath": "Data path"
+  },
+  "Referral": {
+    "metaTitle": "An invite to learn Python",
+    "invitedBy": "Invited by {name}",
+    "title": "Learn Python with {name}",
+    "body": "Start from zero and practise right in your browser. The Python basics and HTML & CSS lessons are free forever.",
+    "discount": "Save {percent}%",
+    "discountBody": "on your first access purchase. Applied automatically once you sign up through this link.",
+    "cta": "Sign up free",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "free": "Free to sign up, no credit card."
+  },
+  "Partners": {
+    "title": "Pyground Partners",
+    "body": "Our Gold partners who help many people start learning Python. Learn through their link and get a discount on your first purchase.",
+    "loading": "Loading partners…",
+    "empty": "No partners are listed here yet.",
+    "cta": "Learn with {name}"
   }
 }

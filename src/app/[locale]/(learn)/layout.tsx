@@ -7,7 +7,9 @@ export default async function LearnLayout({ children, params }: LayoutProps<"/[l
   return (
     <>
       <AppHeader />
-      <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 py-10 sm:px-6">{children}</main>
+      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[1200px] flex-1 px-4 py-10 outline-none sm:px-6">
+        {children}
+      </main>
     </>
   );
 }

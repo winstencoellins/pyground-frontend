@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/profile"
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-5 rounded-[24px] border bg-card p-6 sm:p-8">
-      <h2 className="text-[1.15rem] font-semibold tracking-[-0.01em]">{title}</h2>
+    <section className="grid gap-4 rounded-[22px] border bg-card p-5 sm:p-6">
+      <h2 className="text-[1.1rem] font-semibold tracking-[-0.01em]">{title}</h2>
       {children}
     </section>
   );
@@ -55,8 +55,8 @@ export default async function ProfilePage({ params }: PageProps<"/[locale]/profi
 
   return (
     <NextIntlClientProvider messages={clientMessages}>
-      <div className="grid max-w-[720px] grid-cols-[minmax(0,1fr)] gap-6">
-        <header className="mb-2 flex items-center gap-4">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
+        <header className="mb-3 flex items-center gap-4">
           <span
             aria-hidden
             className="grid size-14 shrink-0 place-items-center rounded-full bg-primary text-[1.3rem] font-semibold text-primary-foreground"
@@ -64,42 +64,44 @@ export default async function ProfilePage({ params }: PageProps<"/[locale]/profi
             {me.name.trim().charAt(0).toUpperCase()}
           </span>
           <div className="grid min-w-0 gap-1">
-            <h1 className="text-[clamp(1.8rem,4vw,2.4rem)] leading-tight font-semibold tracking-[-0.035em]">
-              {t("title")}
-            </h1>
+            <h1 className="text-[2rem] leading-tight font-semibold tracking-[-0.03em]">{t("title")}</h1>
             <p className="text-muted-foreground">{t("body")}</p>
           </div>
         </header>
 
-        <Card title={t("account.title")}>
-          <NameForm name={me.name} email={me.email} />
-        </Card>
-
-        <Card title={t("language.title")}>
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="max-w-[36em] text-[0.92rem] text-muted-foreground">{t("language.body")}</p>
-            <Suspense fallback={<div className="h-9 w-[76px] rounded-full border" />}>
-              <LocaleSwitcher
-                label={common("language")}
-                names={{ id: common("languageNames.id"), en: common("languageNames.en") }}
-              />
-            </Suspense>
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
+            <Card title={t("account.title")}>
+              <NameForm name={me.name} email={me.email} />
+            </Card>
+            <Card title={t("password.title")}>
+              <PasswordForm />
+            </Card>
           </div>
-        </Card>
 
-        <Card title={t("password.title")}>
-          <PasswordForm />
-        </Card>
-
-        <Card title={t("access.title")}>
-          <p className="text-[0.95rem]">{access}</p>
-          <Link
-            href="/billing"
-            className="inline-flex w-fit items-center gap-1.5 text-[0.92rem] font-semibold text-primary-text"
-          >
-            {t("access.manage")} <ArrowRight className="size-4" aria-hidden />
-          </Link>
-        </Card>
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-5 max-lg:-order-1">
+            <Card title={t("access.title")}>
+              <p className="text-[0.95rem]">{access}</p>
+              <Link
+                href="/billing"
+                className="inline-flex w-fit items-center gap-1.5 text-[0.92rem] font-semibold text-primary-text underline-offset-4 hover:underline"
+              >
+                {t("access.manage")} <ArrowRight className="size-4" aria-hidden />
+              </Link>
+            </Card>
+            <Card title={t("language.title")}>
+              <p className="text-[0.92rem] text-muted-foreground">{t("language.body")}</p>
+              <div className="w-fit">
+                <Suspense fallback={<div className="h-9 w-[76px] rounded-full border" />}>
+                  <LocaleSwitcher
+                    label={common("language")}
+                    names={{ id: common("languageNames.id"), en: common("languageNames.en") }}
+                  />
+                </Suspense>
+              </div>
+            </Card>
+          </div>
+        </div>
       </div>
     </NextIntlClientProvider>
   );
