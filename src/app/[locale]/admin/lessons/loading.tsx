@@ -1,6 +1,8 @@
-import { useTranslations } from "next-intl";
+"use client";
+
 import { LessonsSkeleton } from "@/components/admin/skeletons";
+import { useLoadingLabel } from "@/lib/loading-label";
 
 export default function Loading() {
-  return <LessonsSkeleton label={useTranslations("App")("loading")} />;
+  return <LessonsSkeleton label={useLoadingLabel()} />;
 }

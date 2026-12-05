@@ -1,0 +1,15 @@
+{
+  "name": "@winstencoellins/pyground-api-types",
+  "version": "0.12.0",
+  "private": true,
+  "description": "Copy of pyground-backend's type-only Eden contract, so this repo builds on its own (Railway clones it alone). Refresh with `bun run types:sync` when the API changes.",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    }
+  },
+  "peerDependencies": {
+    "elysia": "^1.4.0"
+  }
+}

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
-import { AdminSidebar, type NavCounts, type NavGroup } from "@/components/admin/admin-sidebar";
+import { AdminSidebar, type NavCounts, type NavGroup, SidebarFrame } from "@/components/admin/admin-sidebar";
 import { RouteSkeleton } from "@/components/admin/route-skeleton";
+import { PageSkeleton } from "@/components/admin/skeletons";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ConfirmProvider } from "@/components/ui/confirm-dialog";
@@ -82,18 +83,29 @@ export default async function AdminLayout({ children, params }: LayoutProps<"/[l
       >
         {common("skipToContent")}
       </a>
-      {/* The badges need the session and the API, so the frame renders first and they stream in. */}
-      <Suspense fallback={<AdminSidebar groups={groups} counts={{}} user={null} labels={labels} controls={controls} />}>
-        <Sidebar locale={locale} groups={groups} labels={labels} controls={controls} />
+      {/* The badges need the session and the API, so the frame renders first and they stream in. The outer
+          fallbacks here and below don't read the URL: [id] pages only know it per request. */}
+      <Suspense
+        fallback={
+          <SidebarFrame groups={groups} counts={{}} user={null} labels={labels} controls={controls} pathname={null} />
+        }
+      >
+        <Suspense
+          fallback={<AdminSidebar groups={groups} counts={{}} user={null} labels={labels} controls={controls} />}
+        >
+          <Sidebar locale={locale} groups={groups} labels={labels} controls={controls} />
+        </Suspense>
       </Suspense>
       <main id="main" tabIndex={-1} className="min-w-0 outline-none">
         <div className="mx-auto grid w-full max-w-[1180px] grid-cols-[minmax(0,1fr)] content-start gap-6 px-4 pt-6 pb-16 sm:px-6 lg:px-10 lg:pt-9">
-          <Suspense fallback={<RouteSkeleton label={app("loading")} />}>
-            <AdminGate locale={locale}>
-              <ConfirmProvider labels={{ confirm: t("dialog.confirm"), cancel: t("dialog.cancel") }}>
-                {children}
-              </ConfirmProvider>
-            </AdminGate>
+          <Suspense fallback={<PageSkeleton label={app("loading")} />}>
+            <Suspense fallback={<RouteSkeleton label={app("loading")} />}>
+              <AdminGate locale={locale}>
+                <ConfirmProvider labels={{ confirm: t("dialog.confirm"), cancel: t("dialog.cancel") }}>
+                  {children}
+                </ConfirmProvider>
+              </AdminGate>
+            </Suspense>
           </Suspense>
         </div>
       </main>

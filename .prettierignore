@@ -2,3 +2,4 @@ bun.lock
 .next
 next-env.d.ts
 .impeccable
+api-types

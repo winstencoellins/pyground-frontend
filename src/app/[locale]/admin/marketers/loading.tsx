@@ -1,6 +1,8 @@
-import { useTranslations } from "next-intl";
+"use client";
+
 import { MarketersSkeleton } from "@/components/admin/skeletons";
+import { useLoadingLabel } from "@/lib/loading-label";
 
 export default function Loading() {
-  return <MarketersSkeleton label={useTranslations("App")("loading")} />;
+  return <MarketersSkeleton label={useLoadingLabel()} />;
 }

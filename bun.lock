@@ -38,7 +38,7 @@
         "@types/qrcode": "^1.5.6",
         "@types/react": "^19",
         "@types/react-dom": "^19",
-        "@winstencoellins/pyground-api-types": "file:../pyground-backend/types-package",
+        "@winstencoellins/pyground-api-types": "file:./api-types",
         "elysia": "1.4.32",
         "eslint": "^9",
         "eslint-config-next": "16.4.6",
@@ -660,7 +660,7 @@
 
     "@unrs/resolver-binding-win32-x64-msvc": ["@unrs/resolver-binding-win32-x64-msvc@1.13.0", "", { "os": "win32", "cpu": "x64" }, "sha512-DpLMlAqlrk4zBVK3DiDjwKD0oq7pZNy+8BiIBRuByqb6dm5jsdoLMhIiyh/xR7+WejaW/1Ui+XgbgMNa4+zWJg=="],
 
-    "@winstencoellins/pyground-api-types": ["@winstencoellins/pyground-api-types@file:../pyground-backend/types-package", { "peerDependencies": { "elysia": "^1.4.0" } }],
+    "@winstencoellins/pyground-api-types": ["@winstencoellins/pyground-api-types@file:api-types", { "peerDependencies": { "elysia": "^1.4.0" } }],
 
     "acorn": ["acorn@8.19.0", "", { "bin": { "acorn": "bin/acorn" } }, "sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw=="],
 

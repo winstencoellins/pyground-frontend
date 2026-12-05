@@ -43,20 +43,29 @@ const isCurrent = (key: AdminSection, pathname: string) =>
  * The admin workspace's frame: a band-coloured sidebar on laptops, a band top bar with a menu sheet on phones.
  * `controls` (language, theme) come from the server so their own data loading stays theirs.
  */
-export function AdminSidebar({
+export function AdminSidebar(props: Omit<React.ComponentProps<typeof SidebarFrame>, "pathname">) {
+  return <SidebarFrame {...props} pathname={usePathname()} />;
+}
+
+/**
+ * The frame itself. `pathname: null` (no item marked current) is for the static placeholder: on pages with a
+ * dynamic segment ([id]) the URL is only known per request, so the prerendered shell can't read it.
+ */
+export function SidebarFrame({
   groups,
   counts,
   user,
   labels,
   controls,
+  pathname,
 }: {
   groups: NavGroup[];
   counts: NavCounts;
   user: string | null;
   labels: Labels;
   controls: React.ReactNode;
+  pathname: string | null;
 }) {
-  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const waiting = Object.values(counts).reduce((n, c) => n + (c?.count ?? 0), 0);
 
@@ -69,7 +78,7 @@ export function AdminSidebar({
             <ul className="grid gap-0.5">
               {g.items.map(({ key, label }) => {
                 const Icon = ICONS[key];
-                const here = isCurrent(key, pathname);
+                const here = pathname !== null && isCurrent(key, pathname);
                 const c = counts[key];
                 return (
                   <li key={key}>
