@@ -80,7 +80,20 @@
   },
   "Topics": {
     "label": "Yang akan kamu kuasai",
-    "items": ["Python 3", "Percabangan", "Fungsi", "OOP", "File & JSON", "pytest", "Flask"]
+    "items": [
+      "Python 3",
+      "if-else & loop",
+      "List & dictionary",
+      "Fungsi",
+      "Penanganan error",
+      "File & JSON",
+      "OOP",
+      "pytest",
+      "HTML & CSS",
+      "Tailwind CSS",
+      "Flask & REST API",
+      "pandas & grafik"
+    ]
   },
   "Why": {
     "tag": "Kenapa",

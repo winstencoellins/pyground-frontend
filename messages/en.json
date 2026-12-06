@@ -80,7 +80,20 @@
   },
   "Topics": {
     "label": "What you'll master",
-    "items": ["Python 3", "Conditionals", "Functions", "OOP", "Files & JSON", "pytest", "Flask"]
+    "items": [
+      "Python 3",
+      "Conditionals & loops",
+      "Lists & dictionaries",
+      "Functions",
+      "Error handling",
+      "Files & JSON",
+      "OOP",
+      "pytest",
+      "HTML & CSS",
+      "Tailwind CSS",
+      "Flask & REST APIs",
+      "pandas & charts"
+    ]
   },
   "Why": {
     "tag": "Why",

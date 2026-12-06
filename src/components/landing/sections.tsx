@@ -1,7 +1,7 @@
 import { Check, Flame, Languages, ListChecks, Play, Terminal } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Suspense } from "react";
-import { brand } from "@/config/brand";
+import { Logo } from "@/components/logo";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { landingOnly } from "@/config/routes";
@@ -98,16 +98,19 @@ export function TopicStrip() {
         <p id="topics-h" className="text-[0.72rem] font-semibold tracking-[0.1em] text-muted-foreground uppercase">
           {t("label")}
         </p>
-        <ul className="grid w-full max-w-[860px] grid-cols-2 overflow-hidden rounded-2xl border bg-card sm:grid-cols-4 md:grid-cols-7">
+        {/* 12 topics fill rows of 2/3/4/6 evenly; the 1px gap over a border-colored list draws the cell lines.
+            Only the cell's content reveals, so the cells stay solid while it animates in. */}
+        <ul className="grid w-full max-w-[1100px] grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
           {(t.raw("items") as string[]).map((item, i) => (
-            <li
-              key={item}
-              // Half steps: seven chips at full steps would push the last one's reveal past its range.
-              style={order(i / 2)}
-              className="motion-reveal flex items-center justify-center gap-2 border-r border-b px-3 py-3.5 text-[0.85rem] font-semibold whitespace-nowrap md:border-b-0 md:last:border-r-0"
-            >
-              <Terminal className="size-3.5 shrink-0 text-primary-text" aria-hidden />
-              {item}
+            <li key={item} className="grid place-items-center bg-card px-3 py-3.5">
+              <span
+                // Third steps: twelve chips at full steps would push the last ones' reveal past its range.
+                style={order(i / 3)}
+                className="motion-reveal flex items-center gap-2 text-center text-[0.85rem] font-semibold text-balance sm:whitespace-nowrap"
+              >
+                <Terminal className="size-3.5 shrink-0 text-primary-text" aria-hidden />
+                {item}
+              </span>
             </li>
           ))}
         </ul>
@@ -654,12 +657,7 @@ export function SiteFooter() {
     <footer className="pt-10 pb-12">
       <Container className="grid gap-10 border-t pt-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="grid content-start gap-2">
-          <p className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-            <span className="grid size-8 place-items-center rounded-[10px] bg-primary font-mono text-[0.75rem] text-primary-foreground">
-              py
-            </span>
-            {brand.name}
-          </p>
+          <Logo className="h-7 w-auto" />
           <p className="text-sm text-muted-foreground">{common("tagline")}</p>
         </div>
         {cols.map((c) => (
