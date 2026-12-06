@@ -4,11 +4,14 @@ import { AppNav, NavLinks } from "@/components/app/app-nav";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Logo } from "@/components/logo";
+import { MobileMenu, MenuSettings } from "@/components/mobile-menu";
 import { Link } from "@/i18n/navigation";
 import { getMarketer } from "@/lib/marketer";
 import { SignOutButton } from "./sign-out-button";
 
-const phoneNav = "-mx-4 overflow-x-auto px-4 [scrollbar-width:none]";
+// Links share the row's width; narrower phones scroll it sideways.
+const phoneNav =
+  "-mx-4 overflow-x-auto px-4 text-[0.85rem] [scrollbar-width:none] [&>a]:flex-auto [&>a]:px-1.5 [&>a]:text-center";
 
 /** The portal's own header: no student nav, no lesson links. */
 export function PortalHeader() {
@@ -20,6 +23,15 @@ export function PortalHeader() {
     { href: "/marketer/payouts", label: t("nav.payouts") },
     { href: "/marketer/kit", label: t("nav.kit") },
   ];
+  const locale = (
+    <Suspense fallback={<div className="h-9 w-[76px] rounded-full border" />}>
+      <LocaleSwitcher
+        label={common("language")}
+        names={{ id: common("languageNames.id"), en: common("languageNames.en") }}
+      />
+    </Suspense>
+  );
+  const theme = <ThemeToggle label={common("themeToggle")} />;
   return (
     <>
       <a
@@ -37,29 +49,39 @@ export function PortalHeader() {
                 {t("brand")}
               </span>
             </Link>
-            <Suspense fallback={<NavLinks label={t("navLabel")} items={items} className="hidden md:flex" />}>
+            <Suspense fallback={<NavLinks label={t("navLabel")} items={items} className="hidden lg:flex" />}>
               <IfMarketer>
-                <Suspense fallback={<NavLinks label={t("navLabel")} items={items} className="hidden md:flex" />}>
-                  <AppNav label={t("navLabel")} items={items} className="hidden md:flex" />
+                <Suspense fallback={<NavLinks label={t("navLabel")} items={items} className="hidden lg:flex" />}>
+                  <AppNav label={t("navLabel")} items={items} className="hidden lg:flex" />
                 </Suspense>
               </IfMarketer>
             </Suspense>
           </div>
-          <div className="flex items-center gap-2">
-            <Suspense fallback={<div className="h-9 w-[76px] rounded-full border" />}>
-              <LocaleSwitcher
-                label={common("language")}
-                names={{ id: common("languageNames.id"), en: common("languageNames.en") }}
-              />
-            </Suspense>
-            <ThemeToggle label={common("themeToggle")} />
-            <Suspense fallback={<div aria-hidden className="h-10 w-10 sm:w-[9.5rem]" />}>
+          {/* Below lg: language, theme and sign out move into the menu, so the logo and badge have room. */}
+          <div className="flex items-center gap-2 max-lg:hidden">
+            {locale}
+            {theme}
+            <Suspense fallback={<div aria-hidden className="h-10 w-[9.5rem]" />}>
               <Account signOut={t("signOut")} question={common("signOutConfirm")} />
             </Suspense>
           </div>
+          <MobileMenu
+            labels={{ open: common("menu.open"), close: common("menu.close"), title: common("menu.title") }}
+            className="lg:hidden"
+          >
+            <Suspense fallback={null}>
+              <Account signOut={t("signOut")} question={common("signOutConfirm")} inMenu />
+            </Suspense>
+            <MenuSettings
+              items={[
+                { label: common("language"), control: locale },
+                { label: common("menu.theme"), control: theme },
+              ]}
+            />
+          </MobileMenu>
         </div>
       </header>
-      <div className="border-b px-4 py-1.5 md:hidden">
+      <div className="border-b px-4 py-1.5 lg:hidden">
         <Suspense fallback={<NavLinks label={t("navLabel")} items={items} className={phoneNav} />}>
           <IfMarketer>
             <Suspense fallback={<NavLinks label={t("navLabel")} items={items} className={phoneNav} />}>
@@ -78,9 +100,10 @@ async function IfMarketer({ children }: { children: React.ReactNode }) {
 }
 
 /** Who is signed in, and the way out. Nothing without a session (the page redirects to sign-in). */
-async function Account({ signOut, question }: { signOut: string; question: string }) {
+async function Account({ signOut, question, inMenu = false }: { signOut: string; question: string; inMenu?: boolean }) {
   const { data, status } = await getMarketer();
   if (status === 401) return null;
+  if (inMenu) return <SignOutButton label={signOut} question={question} inMenu />;
   return (
     <div className="flex items-center gap-2">
       {data && (

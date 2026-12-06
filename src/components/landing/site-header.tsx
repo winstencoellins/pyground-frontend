@@ -1,8 +1,9 @@
 import { useTranslations } from "next-intl";
-import { HeaderAuth } from "@/components/header-auth";
+import { HeaderAuth, MenuAuth } from "@/components/header-auth";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Logo } from "@/components/logo";
+import { MobileMenu, MenuSettings } from "@/components/mobile-menu";
 import { landingOnly } from "@/config/routes";
 import { Link } from "@/i18n/navigation";
 import { Container } from "./ui";
@@ -18,6 +19,20 @@ export function SiteHeader() {
   const t = useTranslations("Header");
   const common = useTranslations("Common");
   const account = useTranslations("Account");
+  const authLabels = {
+    signIn: t("signIn"),
+    start: t("start"),
+    signOut: account("signOut"),
+    signOutConfirm: common("signOutConfirm"),
+    dashboard: account("dashboard"),
+  };
+  const locale = (
+    <LocaleSwitcher
+      label={common("language")}
+      names={{ id: common("languageNames.id"), en: common("languageNames.en") }}
+    />
+  );
+  const theme = <ThemeToggle label={common("themeToggle")} />;
   return (
     <>
       <a
@@ -41,26 +56,37 @@ export function SiteHeader() {
               </a>
             ))}
           </nav>
-          <div className="flex items-center justify-end gap-1.5 sm:gap-2">
-            <LocaleSwitcher
-              label={common("language")}
-              names={{ id: common("languageNames.id"), en: common("languageNames.en") }}
-            />
-            {/* Phones, signed out: make room for "Masuk"; the theme still follows the system or the saved choice. */}
-            <div className="max-sm:group-has-data-signed-out:hidden">
-              <ThemeToggle label={common("themeToggle")} />
+          {/* Below lg the section links are hidden, so language, theme and the secondary account action move into
+            the menu with them; the bar keeps the logo, the main action and the menu button. */}
+          <div className="flex items-center justify-end gap-2">
+            <div className="flex items-center gap-2 max-lg:hidden">
+              {locale}
+              {theme}
             </div>
-            {!landingOnly && (
-              <HeaderAuth
-                labels={{
-                  signIn: t("signIn"),
-                  start: t("start"),
-                  signOut: account("signOut"),
-                  signOutConfirm: common("signOutConfirm"),
-                  dashboard: account("dashboard"),
-                }}
+            {!landingOnly && <HeaderAuth labels={authLabels} secondaryClassName="max-lg:hidden" />}
+            <MobileMenu
+              labels={{ open: common("menu.open"), close: common("menu.close"), title: common("menu.title") }}
+              className="lg:hidden"
+            >
+              <nav aria-label={t("navLabel")} className="grid">
+                {anchors.map(([key, href]) => (
+                  <a
+                    key={key}
+                    href={href}
+                    className="rounded-xl px-1 py-3 text-[1.05rem] font-semibold outline-none hover:text-primary-text focus-visible:ring-4 focus-visible:ring-ring/50"
+                  >
+                    {t(`nav.${key}`)}
+                  </a>
+                ))}
+              </nav>
+              {!landingOnly && <MenuAuth labels={authLabels} />}
+              <MenuSettings
+                items={[
+                  { label: common("language"), control: locale },
+                  { label: common("menu.theme"), control: theme },
+                ]}
               />
-            )}
+            </MobileMenu>
           </div>
         </Container>
       </header>
