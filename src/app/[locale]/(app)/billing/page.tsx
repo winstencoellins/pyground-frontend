@@ -1,8 +1,7 @@
-import { Check, CreditCard, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, CreditCard, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
-import { CheckoutButton } from "@/components/billing/checkout-button";
 import { PassPrice } from "@/components/landing/pass-price";
 import { Link } from "@/i18n/navigation";
 import { serverApi } from "@/lib/api-server";
@@ -27,7 +26,7 @@ const statusStyle = {
 
 export default async function BillingPage({ params, searchParams }: PageProps<"/[locale]/billing">) {
   const locale = (await params).locale as Locale;
-  // A share link like /billing?code=K7Q2MX-7K3QX prefills (and checks) the promo code.
+  // A share link like /billing?code=K7Q2MX-7K3QX is passed on to /checkout, which prefills (and checks) it.
   const { code } = await searchParams;
   const [t, tp, method, format, me, orders] = await Promise.all([
     getTranslations({ locale, namespace: "Billing" }),
@@ -52,7 +51,7 @@ export default async function BillingPage({ params, searchParams }: PageProps<"/
   const daysLeft = active ? Math.ceil((accessUntil.getTime() - new Date().getTime()) / 86_400_000) : 0;
   const list = orders.data ?? [];
   const paid = list.filter((o) => o.status === "PAID");
-  // An order whose Snap page can still be paid (newest first, so the latest one).
+  // An order whose DOKU payment page can still be paid (newest first, so the latest one).
   const open = list.find((o) => o.status === "PENDING" && o.paymentUrl);
   const rupiah = (n: number) => `Rp${n.toLocaleString(locale === "id" ? "id-ID" : "en-US")}`;
   const badge = (o: (typeof list)[number]) =>
@@ -169,34 +168,12 @@ export default async function BillingPage({ params, searchParams }: PageProps<"/
           {active && <p className="text-[0.88rem] text-band-muted">{t("extendNote")}</p>}
         </div>
         {me?.role !== "ADMIN" && (
-          <CheckoutButton
-            onBand
-            label={active ? t("extend") : t("buy")}
-            labels={{ redirecting: t("redirecting"), failed: t("checkoutFailed") }}
-            locale={locale}
-            initialCode={typeof code === "string" ? code.slice(0, 40) : undefined}
-            code={{
-              label: t("code.label"),
-              placeholder: t("code.placeholder"),
-              apply: t("code.apply"),
-              checking: t("code.checking"),
-              remove: t("code.remove"),
-              applied: t.raw("code.applied") as string,
-              referral: t.raw("code.referral") as string,
-              listPrice: t("code.listPrice"),
-              newPrice: t("code.newPrice"),
-              saving: t.raw("code.saving") as string,
-              errors: {
-                CODE_INVALID: t("code.errors.CODE_INVALID"),
-                CODE_EXPIRED: t("code.errors.CODE_EXPIRED"),
-                CODE_OWN: t("code.errors.CODE_OWN"),
-                CODE_FIRST_ONLY: t("code.errors.CODE_FIRST_ONLY"),
-                CODE_ATTRIBUTED: t("code.errors.CODE_ATTRIBUTED"),
-                RATE_LIMITED: t("code.errors.RATE_LIMITED"),
-                UNKNOWN: t("code.errors.UNKNOWN"),
-              },
-            }}
-          />
+          <Link
+            href={typeof code === "string" ? `/checkout?code=${encodeURIComponent(code.slice(0, 40))}` : "/checkout"}
+            className="inline-flex h-12 w-fit items-center gap-2 rounded-full bg-band-foreground px-6 text-[0.95rem] font-semibold text-band outline-none hover:bg-band-foreground/90 focus-visible:ring-4 focus-visible:ring-band-foreground/50"
+          >
+            {active ? t("extend") : t("buy")} <ArrowRight className="size-4" aria-hidden />
+          </Link>
         )}
       </section>
       <p className="-mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.85rem] text-muted-foreground">

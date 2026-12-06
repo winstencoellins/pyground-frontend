@@ -5,14 +5,17 @@
   },
   "Common": {
     "paymentMethods": {
-      "qris": "QRIS",
-      "gopay": "GoPay",
-      "shopeepay": "ShopeePay",
-      "bank_transfer": "Virtual Account",
-      "echannel": "Mandiri Bill",
-      "credit_card": "Kartu kredit"
+      "QRIS": "QRIS",
+      "VIRTUAL_ACCOUNT_BCA": "BCA Virtual Account",
+      "VIRTUAL_ACCOUNT_BANK_MANDIRI": "Mandiri Virtual Account",
+      "VIRTUAL_ACCOUNT_BRI": "BRI Virtual Account",
+      "VIRTUAL_ACCOUNT_BNI": "BNI Virtual Account",
+      "VIRTUAL_ACCOUNT_BANK_PERMATA": "Permata Virtual Account",
+      "EMONEY_SHOPEE_PAY": "ShopeePay",
+      "EMONEY_OVO": "OVO",
+      "EMONEY_DANA": "DANA",
+      "CREDIT_CARD": "Kartu kredit"
     },
-    "supportedBy": "Didukung oleh {name}",
     "tagline": "Belajar Python dari nol, langsung di browser.",
     "themeToggle": "Ganti mode terang/gelap",
     "language": "Bahasa",
@@ -220,7 +223,7 @@
     "label": "Tanpa langganan otomatis",
     "title": "Mulai gratis, bayar kalau sudah yakin",
     "body": "Beli akses 30 hari dan perpanjang sendiri kalau masih mau belajar.",
-    "methods": "QRIS · GoPay · ShopeePay · Transfer bank · Kartu kredit",
+    "methods": "QRIS · Virtual account · ShopeePay · OVO · DANA · Kartu kredit",
     "free": {
       "name": "Gratis",
       "price": "Rp0",
@@ -605,7 +608,7 @@
     "extendNote": "Sisa hari tidak hangus: 30 hari ditambahkan ke tanggal akhir aksesmu.",
     "redirecting": "Membuka halaman pembayaran…",
     "checkoutFailed": "Halaman pembayaran gagal dibuka. Coba lagi sebentar lagi.",
-    "processedBy": "Pembayaran diproses oleh Trixync melalui Midtrans.",
+    "processedBy": "Pembayaran diproses dengan aman melalui DOKU.",
     "ordersTitle": "Riwayat pembayaran",
     "noOrders": "Belum ada pembayaran.",
     "colDate": "Tanggal",
@@ -841,7 +844,7 @@
       },
       "legendTitle": "Arti status komisi",
       "legend": {
-        "PENDING": "Komisi ditahan 14 hari (masa refund), lalu siap dibayar.",
+        "PENDING": "Komisi ditahan 7 hari (masa refund), lalu siap dibayar.",
         "PAYABLE": "Pembayaran lunas. Komisi ikut ditransfer di pembayaran berikutnya.",
         "PAID": "Sudah ditransfer ke rekeningmu.",
         "VOID": "Pesanan gagal, kedaluwarsa atau dikembalikan, jadi tidak ada komisi."
@@ -898,7 +901,7 @@
     },
     "PENDING": {
       "title": "Menunggu pembayaran",
-      "body": "Selesaikan pembayaran sesuai instruksi di halaman Midtrans (misalnya QRIS atau virtual account). Halaman ini diperbarui otomatis setelah pembayaran diterima."
+      "body": "Selesaikan pembayaran sesuai instruksi di halaman DOKU (misalnya QRIS atau virtual account). Halaman ini diperbarui otomatis setelah pembayaran diterima."
     },
     "FAILED": {
       "title": "Pembayaran tidak berhasil",
@@ -1192,7 +1195,8 @@
       "readoutNew": "{count} pembeli baru",
       "earningsTitle": "Penghasilan",
       "search": "Cari nama, email, atau handle",
-      "noneFound": "Tidak ada marketer yang cocok dengan “{q}”."
+      "noneFound": "Tidak ada marketer yang cocok dengan “{q}”.",
+      "exportCsv": "Unduh daftar payout (CSV)"
     },
     "users": {
       "filterLabel": "Saring pengguna",
@@ -1467,5 +1471,22 @@
     "loading": "Memuat partner…",
     "empty": "Belum ada partner yang tampil di sini.",
     "cta": "Belajar bareng {name}"
+  },
+  "Checkout": {
+    "title": "Pembayaran",
+    "body": "Pilih cara bayar. Pembayaran diselesaikan di halaman aman DOKU.",
+    "back": "Kembali ke akses & pembayaran",
+    "summary": "Ringkasan pesanan",
+    "total": "Total",
+    "note": "Sekali bayar. Tidak ada tagihan otomatis.",
+    "methodTitle": "Metode pembayaran",
+    "groups": {
+      "qris": "QRIS",
+      "va": "Virtual account",
+      "ewallet": "E-wallet",
+      "card": "Kartu"
+    },
+    "qrisHint": "Pindai dengan aplikasi bank atau e-wallet apa pun",
+    "pay": "Lanjut ke pembayaran"
   }
 }

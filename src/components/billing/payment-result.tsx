@@ -15,7 +15,7 @@ const delay = (n: number) => (n < 15 ? 4_000 : 15_000);
 const MAX_TRIES = 50;
 
 /**
- * Asks the API to confirm the order with Midtrans (POST /sync) instead of trusting the query string Snap appends
+ * Asks the API to confirm the order with DOKU (POST /sync) instead of trusting anything DOKU appends
  * on return. Access turns on here even if the webhook is late.
  */
 export function PaymentResult({ orderId, locale, labels }: { orderId: string; locale: string; labels: Labels }) {
@@ -23,7 +23,7 @@ export function PaymentResult({ orderId, locale, labels }: { orderId: string; lo
   const [accessUntil, setAccessUntil] = useState<string | null>(null);
   const [gaveUp, setGaveUp] = useState(false);
   const [round, setRound] = useState(0); // "Check again" starts a new round of polling
-  // The Snap page to finish paying, while the order is PENDING and its payment window is open.
+  // The DOKU payment page to finish paying, while the order is PENDING and its payment window is open.
   const [pay, setPay] = useState<{ url: string; until: string } | null>(null);
 
   useEffect(() => {

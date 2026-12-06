@@ -12,10 +12,7 @@ export const alt = "Pyground";
 export default async function OpengraphImage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
   const locale = hasLocale(routing.locales, raw) ? raw : "id";
-  const [hero, common] = await Promise.all([
-    getTranslations({ locale, namespace: "Hero" }),
-    getTranslations({ locale, namespace: "Common" }),
-  ]);
+  const hero = await getTranslations({ locale, namespace: "Hero" });
   return new ImageResponse(
     (
       <div
@@ -55,7 +52,7 @@ export default async function OpengraphImage({ params }: { params: Promise<{ loc
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 26, color: "#b5d6cf" }}>
           <div style={{ width: 40, height: 6, borderRadius: 3, background: "#a3e635" }} />
-          {common("supportedBy", { name: brand.supportedBy })}
+          pyground.id
         </div>
       </div>
     ),

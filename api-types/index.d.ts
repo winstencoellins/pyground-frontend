@@ -882,13 +882,13 @@ declare const routes: Elysia<"", {
                 post: {
                     body: {
                         code?: string | undefined;
-                    } | null;
+                        method: "QRIS" | "VIRTUAL_ACCOUNT_BCA" | "VIRTUAL_ACCOUNT_BANK_MANDIRI" | "VIRTUAL_ACCOUNT_BRI" | "VIRTUAL_ACCOUNT_BNI" | "VIRTUAL_ACCOUNT_BANK_PERMATA" | "EMONEY_SHOPEE_PAY" | "EMONEY_OVO" | "EMONEY_DANA" | "CREDIT_CARD";
+                    };
                     params: {};
                     query: {};
                     headers: {};
                     response: {
                         200: {
-                            snapToken: string;
                             redirectUrl: string;
                             orderId: string;
                         };
@@ -1012,15 +1012,10 @@ declare const routes: Elysia<"", {
 } & {
     api: {
         payments: {
-            midtrans: {
+            doku: {
                 notification: {
                     post: {
-                        body: {
-                            status_code: string;
-                            order_id: string;
-                            gross_amount: string;
-                            signature_key: string;
-                        };
+                        body: string;
                         params: {};
                         query: {};
                         headers: {};
@@ -1187,7 +1182,7 @@ declare const routes: Elysia<"", {
                                 amount: number;
                                 status: "PENDING" | "PAID" | "FAILED" | "EXPIRED" | "REFUNDED";
                                 paymentType: string | null;
-                                midtransTransactionId: string | null;
+                                providerTransactionId: string | null;
                                 createdAt: Date;
                                 paidAt: Date | null;
                                 user: {
@@ -1422,6 +1417,24 @@ declare const routes: Elysia<"", {
                             openFlags: number;
                             failedPayments: number;
                             stuckPayments: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+} & {
+    api: {
+        admin: {
+            marketers: {
+                "payouts.csv": {
+                    get: {
+                        body: {};
+                        params: {};
+                        query: {};
+                        headers: {};
+                        response: {
+                            200: Response;
                         };
                     };
                 };
@@ -3367,13 +3380,13 @@ export declare const app: Elysia<"", {
                 post: {
                     body: {
                         code?: string | undefined;
-                    } | null;
+                        method: "QRIS" | "VIRTUAL_ACCOUNT_BCA" | "VIRTUAL_ACCOUNT_BANK_MANDIRI" | "VIRTUAL_ACCOUNT_BRI" | "VIRTUAL_ACCOUNT_BNI" | "VIRTUAL_ACCOUNT_BANK_PERMATA" | "EMONEY_SHOPEE_PAY" | "EMONEY_OVO" | "EMONEY_DANA" | "CREDIT_CARD";
+                    };
                     params: {};
                     query: {};
                     headers: {};
                     response: {
                         200: {
-                            snapToken: string;
                             redirectUrl: string;
                             orderId: string;
                         };
@@ -3497,15 +3510,10 @@ export declare const app: Elysia<"", {
 } & {
     api: {
         payments: {
-            midtrans: {
+            doku: {
                 notification: {
                     post: {
-                        body: {
-                            status_code: string;
-                            order_id: string;
-                            gross_amount: string;
-                            signature_key: string;
-                        };
+                        body: string;
                         params: {};
                         query: {};
                         headers: {};
@@ -3672,7 +3680,7 @@ export declare const app: Elysia<"", {
                                 amount: number;
                                 status: "PENDING" | "PAID" | "FAILED" | "EXPIRED" | "REFUNDED";
                                 paymentType: string | null;
-                                midtransTransactionId: string | null;
+                                providerTransactionId: string | null;
                                 createdAt: Date;
                                 paidAt: Date | null;
                                 user: {
@@ -3907,6 +3915,24 @@ export declare const app: Elysia<"", {
                             openFlags: number;
                             failedPayments: number;
                             stuckPayments: number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+} & {
+    api: {
+        admin: {
+            marketers: {
+                "payouts.csv": {
+                    get: {
+                        body: {};
+                        params: {};
+                        query: {};
+                        headers: {};
+                        response: {
+                            200: Response;
                         };
                     };
                 };

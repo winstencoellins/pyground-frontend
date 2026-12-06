@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowRight, Loader2, X } from "lucide-react";
+import { ArrowRight, CreditCard, Landmark, Loader2, QrCode, Wallet, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { api } from "@/lib/api";
+import type { METHOD_GROUPS, PaymentMethod } from "@/lib/payment-method";
 import { cn } from "@/lib/utils";
 
 const CODE_ERRORS = ["CODE_INVALID", "CODE_EXPIRED", "CODE_OWN", "CODE_FIRST_ONLY", "CODE_ATTRIBUTED"] as const;
@@ -42,22 +43,31 @@ function codeError(error: { status: number; value: unknown } | null): CodeError 
   return CODE_ERRORS.find((c) => c === code) ?? null;
 }
 
+export type MethodLabels = {
+  legend: string;
+  qrisHint: string;
+  groups: Record<keyof typeof METHOD_GROUPS, string>;
+  /** Each group's methods with their display names, in METHOD_GROUPS order. */
+  options: Record<keyof typeof METHOD_GROUPS, { id: PaymentMethod; name: string }[]>;
+};
+
+const GROUP_ICON = { qris: QrCode, va: Landmark, ewallet: Wallet, card: CreditCard } as const;
+
 /**
- * Creates an order, then sends the learner to Midtrans' hosted Snap page (it returns to /payment/result).
- * With `code`, a "partner code?" field sits above the button; `initialCode` (from ?code=) is checked on load.
+ * The checkout form: promo code, payment method, then creates the order and sends the learner to DOKU's page
+ * for that one method (it returns to /payment/result). `initialCode` (from ?code=) is checked on load.
  */
 export function CheckoutButton({
   label,
   labels,
-  onBand = false,
+  methods,
   code,
   initialCode,
   locale = "id",
 }: {
   label: string;
   labels: { redirecting: string; failed: string };
-  /** On the dark teal band: a light pill, and the error in the band's own text colour. */
-  onBand?: boolean;
+  methods: MethodLabels;
   code?: CodeLabels;
   initialCode?: string;
   /** For the rupiah amounts, formatted like the billing page ("Rp49.000"). */
@@ -68,6 +78,7 @@ export function CheckoutButton({
   const [applied, setApplied] = useState<Applied | null>(null);
   const [error, setError] = useState<CodeError | null>(null);
   const [checking, setChecking] = useState(false);
+  const [method, setMethod] = useState<PaymentMethod>("QRIS");
   const inputId = useId();
   const autoChecked = useRef(false);
   const money = (n: number) => `Rp${n.toLocaleString(locale === "en" ? "en-US" : "id-ID")}`;
@@ -100,7 +111,7 @@ export function CheckoutButton({
   async function checkout() {
     setState("going");
     const res = await api.api.payments.checkout
-      .post(applied ? { code: applied.code } : undefined)
+      .post({ method, ...(applied && { code: applied.code }) })
       .catch(() => ({ data: null, error: null }));
     if (res.data) return window.location.assign(res.data.redirectUrl);
     // The code stopped working since it was applied (e.g. it rotated): say why, and stay here.
@@ -113,9 +124,9 @@ export function CheckoutButton({
     setState("failed");
   }
 
-  const muted = onBand ? "text-band-muted" : "text-muted-foreground";
+  const muted = "text-muted-foreground";
   return (
-    <div className="grid w-full justify-items-start gap-4 md:w-[20rem]">
+    <div className="grid w-full gap-6">
       {code && (
         <div className="grid w-full gap-2">
           {applied ? (
@@ -177,22 +188,12 @@ export function CheckoutButton({
                   maxLength={40}
                   aria-invalid={error ? true : undefined}
                   aria-describedby={error ? `${inputId}-error` : undefined}
-                  className={cn(
-                    "h-11 min-w-0 flex-1 rounded-[16.8px] border px-3.5 font-mono text-[16px] uppercase outline-none placeholder:normal-case focus-visible:ring-3 sm:text-[0.92rem]",
-                    onBand
-                      ? "border-band-foreground/30 bg-band-foreground/10 placeholder:text-band-muted focus-visible:border-band-foreground focus-visible:ring-band-foreground/40"
-                      : "bg-card focus-visible:border-ring focus-visible:ring-ring/50",
-                  )}
+                  className="h-11 min-w-0 flex-1 rounded-[16.8px] border bg-card px-3.5 font-mono text-[16px] uppercase outline-none placeholder:normal-case focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-[0.92rem]"
                 />
                 <button
                   type="submit"
                   disabled={checking || !input.trim()}
-                  className={cn(
-                    "inline-flex h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-[0.9rem] font-semibold outline-none focus-visible:ring-4 disabled:opacity-60",
-                    onBand
-                      ? "border-band-foreground/40 hover:border-band-foreground focus-visible:ring-band-foreground/50"
-                      : "bg-card hover:border-foreground/40 focus-visible:ring-ring/50",
-                  )}
+                  className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full border bg-card px-4 text-[0.9rem] font-semibold outline-none hover:border-foreground/40 focus-visible:ring-4 focus-visible:ring-ring/50 disabled:opacity-60"
                 >
                   {checking && <Loader2 className="size-4 animate-spin" aria-hidden />}
                   {code.apply}
@@ -205,17 +206,48 @@ export function CheckoutButton({
           </p>
         </div>
       )}
+      <fieldset className="grid gap-4">
+        <legend className="mb-3 text-[1.05rem] font-semibold">{methods.legend}</legend>
+        {(Object.keys(methods.options) as (keyof typeof METHOD_GROUPS)[]).map((group) => {
+          const Icon = GROUP_ICON[group];
+          return (
+            <div key={group} className="grid gap-2">
+              <p className={cn("flex items-center gap-1.5 text-[0.85rem] font-semibold", muted)}>
+                <Icon className="size-4" aria-hidden /> {methods.groups[group]}
+              </p>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {methods.options[group].map((m) => (
+                  <label
+                    key={m.id}
+                    className="flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border bg-card px-4 py-2.5 text-[0.92rem] font-semibold has-checked:border-primary has-checked:bg-primary/5 has-focus-visible:ring-4 has-focus-visible:ring-ring/50"
+                  >
+                    <input
+                      type="radio"
+                      name="method"
+                      value={m.id}
+                      checked={method === m.id}
+                      onChange={() => setMethod(m.id)}
+                      className="size-4 accent-primary"
+                    />
+                    <span className="grid">
+                      {m.name}
+                      {m.id === "QRIS" && (
+                        <span className={cn("text-[0.8rem] font-normal", muted)}>{methods.qrisHint}</span>
+                      )}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </fieldset>
       <div className="grid justify-items-start gap-2">
         <button
           type="button"
           onClick={checkout}
           disabled={state === "going" || checking}
-          className={cn(
-            "inline-flex h-12 items-center gap-2 rounded-full px-6 text-[0.95rem] font-semibold outline-none focus-visible:ring-4 disabled:opacity-70",
-            onBand
-              ? "bg-band-foreground text-band hover:bg-band-foreground/90 focus-visible:ring-band-foreground/50"
-              : "bg-primary text-primary-foreground focus-visible:ring-ring/50",
-          )}
+          className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-[0.95rem] font-semibold text-primary-foreground outline-none focus-visible:ring-4 focus-visible:ring-ring/50 disabled:opacity-70"
         >
           {state === "going" ? labels.redirecting : label}
           {state === "going" ? (
@@ -224,10 +256,7 @@ export function CheckoutButton({
             <ArrowRight className="size-4" aria-hidden />
           )}
         </button>
-        <p
-          aria-live="polite"
-          className={cn("m-0 text-[0.88rem]", onBand ? "text-band-foreground" : "text-destructive")}
-        >
+        <p aria-live="polite" className="m-0 text-[0.88rem] text-destructive">
           {state === "failed" && labels.failed}
         </p>
       </div>

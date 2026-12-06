@@ -11,7 +11,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "bun test src",
-    "types:sync": "cd ../pyground-backend && bun run types:build && cp types-package/dist/index.d.ts ../pyground-frontend/api-types/index.d.ts"
+    "types:sync": "cd ../pyground-backend && bun run types:build && cp types-package/dist/index.d.ts ../pyground-frontend/api-types/index.d.ts && cd ../pyground-frontend && bun install"
   },
   "dependencies": {
     "@codemirror/autocomplete": "6.20.4",

@@ -43,6 +43,19 @@ export default async function AdminMarketers({ params, searchParams }: PageProps
             <>
               {q ? admin("found", { count: total, q }) : t("activeCount", { active, total: allCount })}
               {owed > 0 && <> · {t("owedTotal", { amount: rupiah(owed) })}</>}
+              {owed > 0 ? (
+                <>
+                  {" · "}
+                  {/* A plain link: the browser downloads the file with the admin's own session. */}
+                  <a
+                    href="/api/admin/marketers/payouts.csv"
+                    download
+                    className="font-semibold text-primary underline-offset-4 hover:underline"
+                  >
+                    {t("exportCsv")}
+                  </a>
+                </>
+              ) : null}
             </>
           )
         }

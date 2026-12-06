@@ -5,14 +5,17 @@
   },
   "Common": {
     "paymentMethods": {
-      "qris": "QRIS",
-      "gopay": "GoPay",
-      "shopeepay": "ShopeePay",
-      "bank_transfer": "Virtual Account",
-      "echannel": "Mandiri Bill",
-      "credit_card": "Credit card"
+      "QRIS": "QRIS",
+      "VIRTUAL_ACCOUNT_BCA": "BCA Virtual Account",
+      "VIRTUAL_ACCOUNT_BANK_MANDIRI": "Mandiri Virtual Account",
+      "VIRTUAL_ACCOUNT_BRI": "BRI Virtual Account",
+      "VIRTUAL_ACCOUNT_BNI": "BNI Virtual Account",
+      "VIRTUAL_ACCOUNT_BANK_PERMATA": "Permata Virtual Account",
+      "EMONEY_SHOPEE_PAY": "ShopeePay",
+      "EMONEY_OVO": "OVO",
+      "EMONEY_DANA": "DANA",
+      "CREDIT_CARD": "Credit card"
     },
-    "supportedBy": "Supported by {name}",
     "tagline": "Learn Python from scratch, right in your browser.",
     "themeToggle": "Switch light/dark mode",
     "language": "Language",
@@ -220,7 +223,7 @@
     "label": "No auto-renewal",
     "title": "Start free, pay when you're sure",
     "body": "Buy 30 days of access and extend it yourself if you want to keep learning.",
-    "methods": "QRIS · GoPay · ShopeePay · Bank transfer · Credit card",
+    "methods": "QRIS · Virtual account · ShopeePay · OVO · DANA · Credit card",
     "free": {
       "name": "Free",
       "price": "Rp0",
@@ -605,7 +608,7 @@
     "extendNote": "Remaining days aren't lost: 30 days are added to your access end date.",
     "redirecting": "Opening the payment page…",
     "checkoutFailed": "The payment page couldn't be opened. Please try again shortly.",
-    "processedBy": "Payments are processed by Trixync through Midtrans.",
+    "processedBy": "Payments are processed securely through DOKU.",
     "ordersTitle": "Payment history",
     "noOrders": "No payments yet.",
     "colDate": "Date",
@@ -841,7 +844,7 @@
       },
       "legendTitle": "What the commission statuses mean",
       "legend": {
-        "PENDING": "Commission is held 14 days (refund window), then it's owed to you.",
+        "PENDING": "Commission is held 7 days (refund window), then it's owed to you.",
         "PAYABLE": "Paid in full. The commission goes out with your next payout.",
         "PAID": "Transferred to your bank account.",
         "VOID": "The order failed, expired or was refunded, so there's no commission."
@@ -898,7 +901,7 @@
     },
     "PENDING": {
       "title": "Waiting for payment",
-      "body": "Finish paying with the instructions on the Midtrans page (for example QRIS or a virtual account). This page updates automatically once the payment arrives."
+      "body": "Finish paying with the instructions on the DOKU page (for example QRIS or a virtual account). This page updates automatically once the payment arrives."
     },
     "FAILED": {
       "title": "Payment didn't go through",
@@ -1192,7 +1195,8 @@
       "readoutNew": "{count, plural, one {# new buyer} other {# new buyers}}",
       "earningsTitle": "Earnings",
       "search": "Search name, email or handle",
-      "noneFound": "No marketer matches “{q}”."
+      "noneFound": "No marketer matches “{q}”.",
+      "exportCsv": "Download payout list (CSV)"
     },
     "users": {
       "filterLabel": "Filter users",
@@ -1467,5 +1471,22 @@
     "loading": "Loading partners…",
     "empty": "No partners are listed here yet.",
     "cta": "Learn with {name}"
+  },
+  "Checkout": {
+    "title": "Checkout",
+    "body": "Choose how you'd like to pay. You'll finish paying on DOKU's secure page.",
+    "back": "Back to access & payments",
+    "summary": "Order summary",
+    "total": "Total",
+    "note": "One-time payment. Nothing is charged automatically.",
+    "methodTitle": "Payment method",
+    "groups": {
+      "qris": "QRIS",
+      "va": "Virtual account",
+      "ewallet": "E-wallet",
+      "card": "Card"
+    },
+    "qrisHint": "Scan with any bank or e-wallet app",
+    "pay": "Continue to payment"
   }
 }

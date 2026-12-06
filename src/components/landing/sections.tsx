@@ -19,9 +19,8 @@ type Item = { title: string; body: string };
 
 export function Hero() {
   const t = useTranslations("Hero");
-  const common = useTranslations("Common");
   const ticker = useTranslations("Ticker");
-  const points = [...(t.raw("points") as string[]), common("supportedBy", { name: brand.supportedBy })];
+  const points = t.raw("points") as string[];
 
   return (
     <section className="relative overflow-x-clip pt-12 pb-16 lg:pt-16">
@@ -662,7 +661,6 @@ export function SiteFooter() {
             {brand.name}
           </p>
           <p className="text-sm text-muted-foreground">{common("tagline")}</p>
-          <p className="text-sm text-muted-foreground">{common("supportedBy", { name: brand.supportedBy })}</p>
         </div>
         {cols.map((c) => (
           <nav key={c.title} aria-label={c.title} className="grid content-start gap-2.5 text-sm">

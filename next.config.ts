@@ -14,7 +14,7 @@ const PYODIDE_CDN = "https://cdn.jsdelivr.net/pyodide/";
  * Page CSP. Static, not nonce-based: nonces would force every page to render per request and disable the
  * prerendered shells (PPR). Next's bootstrap is inline, so scripts need 'unsafe-inline'; what the policy still
  * guarantees: scripts only from this origin + jsDelivr (Pyodide), no plugins, no framing, no foreign <base> or
- * form posts. 'wasm-unsafe-eval' lets Pyodide compile WebAssembly (no 'unsafe-eval' needed). Midtrans Snap is a full-page redirect, so it
+ * form posts. 'wasm-unsafe-eval' lets Pyodide compile WebAssembly (no 'unsafe-eval' needed). DOKU Checkout is a full-page redirect, so it
  * needs nothing here. The API (/api/*) sends its own `default-src 'none'`.
  */
 const csp = [

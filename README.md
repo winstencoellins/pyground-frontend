@@ -1,6 +1,6 @@
 # pyground-frontend
 
-Web app for **Pyground**, an interactive Python course for Indonesian beginners, supported by Trixync.
+Web app for **Pyground**, an interactive Python course for Indonesian beginners.
 Next.js 16 (App Router), TypeScript, Tailwind CSS 4, shadcn/ui, bun. The API lives in
 [pyground-backend](https://github.com/winstencoellins/pyground-backend).
 

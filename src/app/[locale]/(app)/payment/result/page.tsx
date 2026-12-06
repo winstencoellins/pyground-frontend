@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/payment/
   return { title: t("title"), robots: { index: false } };
 }
 
-/** Where Midtrans Snap sends the learner back: /payment/result?orderId=… (the proxy adds the locale). */
+/** Where DOKU Checkout sends the learner back: /payment/result?orderId=… (the proxy adds the locale). */
 export default async function PaymentResultPage({ params, searchParams }: PageProps<"/[locale]/payment/result">) {
   const locale = (await params).locale as Locale;
   const [{ orderId }, messages] = await Promise.all([searchParams, getMessages({ locale })]);

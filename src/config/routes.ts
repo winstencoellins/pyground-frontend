@@ -2,7 +2,15 @@
  * Pages that need a signed-in user (paths without the locale prefix). Lessons are not here on purpose:
  * free lessons are public, and the API decides which lessons need a pass.
  */
-export const PROTECTED_PREFIXES = ["/dashboard", "/billing", "/payment", "/account", "/admin", "/marketer"] as const;
+export const PROTECTED_PREFIXES = [
+  "/dashboard",
+  "/billing",
+  "/checkout",
+  "/payment",
+  "/account",
+  "/admin",
+  "/marketer",
+] as const;
 
 /** The marketer portal has its own sign-in page, which must stay reachable without a session. */
 export const MARKETER_SIGN_IN = "/marketer/sign-in";
