@@ -4,6 +4,7 @@
     "description": "Interactive Python course for Indonesian beginners. Write and run code right in your browser, no installation needed."
   },
   "Common": {
+    "menu": { "open": "Open menu", "close": "Close menu", "title": "Menu", "theme": "Dark mode" },
     "paymentMethods": {
       "QRIS": "QRIS",
       "VIRTUAL_ACCOUNT_BCA": "BCA Virtual Account",
@@ -145,7 +146,7 @@
   },
   "Stages": {
     "tag": "Curriculum",
-    "label": "Seven stages, three more on the way",
+    "label": "Seven stages, six more on the way",
     "title": "From your first print to the web and data analysis",
     "body": "Lessons build on each other, so you always know what comes next.",
     "stage": "Stage {number}",
@@ -203,6 +204,21 @@
       {
         "title": "FastAPI",
         "summary": "Endpoints, Pydantic models, validation, databases, authentication, and automatic API docs.",
+        "meta": "In the works"
+      },
+      {
+        "title": "Data Structures & Algorithms",
+        "summary": "Big-O, stacks, queues, linked lists, trees, graphs, sorting, searching, and recursion: the basics of coding interviews.",
+        "meta": "In the works"
+      },
+      {
+        "title": "Git & GitHub",
+        "summary": "Commits, branches, merging, pull requests, and a portfolio on GitHub that you can show employers.",
+        "meta": "In the works"
+      },
+      {
+        "title": "Docker",
+        "summary": "Images, containers, Dockerfiles, docker compose, and shipping your Flask app the same way on any computer.",
         "meta": "In the works"
       }
     ]

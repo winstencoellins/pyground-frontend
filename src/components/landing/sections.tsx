@@ -352,6 +352,64 @@ function Shape({ kind }: { kind: StageShape }) {
         <span style={{ color: "var(--primary)" }}>{"}"}</span>
       </div>
     );
+  if (kind === "branch")
+    // A commit graph with a feature branch merged back: the Git & GitHub stage.
+    return (
+      <svg viewBox="0 0 120 80" className={cn(base, "w-32")} aria-hidden>
+        <g fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="text-muted-foreground/40">
+          <line x1="12" y1="56" x2="108" y2="56" />
+          <path d="M36 56 C36 28 48 24 60 24 L72 24 C84 24 84 52 84 56" />
+        </g>
+        <circle cx="12" cy="56" r="8" fill="color-mix(in srgb, var(--primary) 40%, #fff)" />
+        <circle cx="36" cy="56" r="8" fill="color-mix(in srgb, var(--primary) 70%, #fff)" />
+        <circle cx="60" cy="24" r="8" fill="var(--highlight)" />
+        <circle cx="84" cy="56" r="8" fill="var(--primary)" />
+        <circle cx="108" cy="56" r="8" fill="var(--primary)" />
+      </svg>
+    );
+  if (kind === "container")
+    // Stacked containers: the Docker stage.
+    return (
+      <div className={cn(base, "grid w-28 gap-1.5")}>
+        {[
+          ["var(--highlight)", "var(--primary)"],
+          ["color-mix(in srgb, var(--primary) 70%, #fff)", "color-mix(in srgb, var(--primary) 40%, #fff)"],
+          ["var(--primary)", "color-mix(in srgb, var(--primary) 55%, #fff)"],
+        ].map(([a, b], i) => (
+          <div key={i} className="flex gap-1.5" style={{ marginLeft: i === 0 ? "28%" : 0 }}>
+            <span
+              className="h-6 flex-1 rounded-md shadow-[inset_0_1px_2px_rgb(255_255_255/0.6)]"
+              style={{ background: a }}
+            />
+            {i > 0 && (
+              <span
+                className="h-6 flex-1 rounded-md shadow-[inset_0_1px_2px_rgb(255_255_255/0.6)]"
+                style={{ background: b }}
+              />
+            )}
+          </div>
+        ))}
+      </div>
+    );
+  if (kind === "tree")
+    // A binary tree: the data structures & algorithms stage.
+    return (
+      <svg viewBox="0 0 112 88" className={cn(base, "w-28")} aria-hidden>
+        <g stroke="currentColor" strokeWidth="2.5" className="text-muted-foreground/40">
+          <line x1="56" y1="14" x2="28" y2="44" />
+          <line x1="56" y1="14" x2="84" y2="44" />
+          <line x1="28" y1="44" x2="14" y2="74" />
+          <line x1="28" y1="44" x2="42" y2="74" />
+          <line x1="84" y1="44" x2="98" y2="74" />
+        </g>
+        <circle cx="56" cy="14" r="11" fill="var(--primary)" />
+        <circle cx="28" cy="44" r="10" fill="color-mix(in srgb, var(--primary) 70%, #fff)" />
+        <circle cx="84" cy="44" r="10" fill="color-mix(in srgb, var(--primary) 70%, #fff)" />
+        <circle cx="14" cy="74" r="9" fill="color-mix(in srgb, var(--primary) 40%, #fff)" />
+        <circle cx="42" cy="74" r="9" fill="var(--highlight)" />
+        <circle cx="98" cy="74" r="9" fill="color-mix(in srgb, var(--primary) 40%, #fff)" />
+      </svg>
+    );
   return (
     <div
       className={cn(base, "h-24 w-28")}
@@ -370,64 +428,115 @@ const statusClass: Record<StageStatus, string> = {
   soon: "border border-dashed text-muted-foreground",
 };
 
+type StageItem = { title: string; summary: string; meta: string };
+
 export function Stages() {
   const t = useTranslations("Stages");
-  const items = t.raw("items") as { title: string; summary: string; meta: string }[];
+  const items = (t.raw("items") as StageItem[]).map((s, i) => ({ ...s, i, v: stageVisuals[i]! }));
+  const open = items.filter((s) => s.v.status !== "soon");
+  const soon = items.filter((s) => s.v.status === "soon");
+  // Flex rows instead of a grid, so a part-filled last row is centered rather than leaving a hole.
+  const row = "mt-12 flex flex-wrap items-start justify-center gap-4";
   return (
     <section id="kurikulum" className="scroll-mt-20 py-16">
       <Container>
         <SectionTitle tag={t("tag")} label={t("label")} title={t("title")}>
           {t("body")}
         </SectionTitle>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-start">
-          {items.map((s, i) => {
-            const v = stageVisuals[i]!;
-            const soon = v.status === "soon";
-            return (
-              <article
-                key={s.title}
-                className={cn(
-                  "motion-reveal grid gap-4 rounded-[20px] border p-5",
-                  soon
-                    ? "border-dashed"
-                    : "bg-card transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_40px_-28px_rgb(10_31_28/0.45)]",
-                )}
-                style={order(i)}
-              >
-                <div className="grid gap-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[0.7rem] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
-                      {t("stage", { number: i + 1 })}
-                    </span>
-                    <span
-                      className={cn(
-                        "rounded-full px-2.5 py-0.5 text-[0.7rem] font-semibold whitespace-nowrap",
-                        statusClass[v.status],
-                      )}
-                    >
-                      {t(`status.${v.status}`)}
-                    </span>
-                  </div>
-                  <h3 className="text-[1.15rem] font-semibold tracking-tight">{s.title}</h3>
-                  <p className="text-[0.85rem] leading-relaxed text-muted-foreground">{s.summary}</p>
-                </div>
-                <div
-                  className={cn(
-                    "grid aspect-[4/3] place-items-center rounded-2xl bg-muted bg-[radial-gradient(circle_at_50%_35%,var(--card),var(--muted))]",
-                    soon && "opacity-70 grayscale-[35%]",
-                  )}
-                >
-                  <div className="motion-float" style={order(i)}>
-                    <Shape kind={v.shape} />
-                  </div>
-                </div>
-                <p className="text-[0.82rem] text-muted-foreground tabular-nums">{s.meta}</p>
-              </article>
-            );
-          })}
+        <div className={row}>
+          {open.map((s, n) => (
+            <StageCard
+              key={s.title}
+              {...s}
+              step={n}
+              t={t}
+              className="w-full sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]"
+            />
+          ))}
         </div>
+        {soon.length > 0 && (
+          <>
+            <h3 className="mt-14 text-center text-[0.72rem] font-semibold tracking-[0.1em] text-muted-foreground uppercase">
+              {t("status.soon")}
+            </h3>
+            {/* Rows of three: the six upcoming stages fill two rows. */}
+            <div className={cn(row, "mt-5")}>
+              {soon.map((s, n) => (
+                <StageCard
+                  key={s.title}
+                  {...s}
+                  step={n}
+                  t={t}
+                  className="w-full sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
+                />
+              ))}
+            </div>
+          </>
+        )}
       </Container>
     </section>
+  );
+}
+
+function StageCard({
+  title,
+  summary,
+  meta,
+  i,
+  step,
+  v,
+  t,
+  className,
+}: StageItem & {
+  i: number;
+  /** Position in its own group, for the reveal stagger. */
+  step: number;
+  v: (typeof stageVisuals)[number];
+  t: ReturnType<typeof useTranslations<"Stages">>;
+  className: string;
+}) {
+  const s = { title, summary, meta };
+  const soon = v.status === "soon";
+  return (
+    <article
+      className={cn(
+        className,
+        "motion-reveal grid gap-4 rounded-[20px] border p-5",
+        soon
+          ? "border-dashed"
+          : "bg-card transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_40px_-28px_rgb(10_31_28/0.45)]",
+      )}
+      style={order(step)}
+    >
+      <div className="grid gap-1">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[0.7rem] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+            {t("stage", { number: i + 1 })}
+          </span>
+          <span
+            className={cn(
+              "rounded-full px-2.5 py-0.5 text-[0.7rem] font-semibold whitespace-nowrap",
+              statusClass[v.status],
+            )}
+          >
+            {t(`status.${v.status}`)}
+          </span>
+        </div>
+        <h3 className="text-[1.15rem] font-semibold tracking-tight">{s.title}</h3>
+        <p className="text-[0.85rem] leading-relaxed text-muted-foreground">{s.summary}</p>
+      </div>
+      <div
+        className={cn(
+          "grid aspect-[4/3] place-items-center rounded-2xl bg-muted bg-[radial-gradient(circle_at_50%_35%,var(--card),var(--muted))]",
+          soon && "opacity-70 grayscale-[35%]",
+        )}
+      >
+        <div className="motion-float" style={order(i)}>
+          <Shape kind={v.shape} />
+        </div>
+      </div>
+      <p className="text-[0.82rem] text-muted-foreground tabular-nums">{s.meta}</p>
+    </article>
   );
 }
 

@@ -4,6 +4,7 @@
     "description": "Kursus Python interaktif berbahasa Indonesia untuk pemula. Tulis dan jalankan kode langsung di browser, tanpa instalasi."
   },
   "Common": {
+    "menu": { "open": "Buka menu", "close": "Tutup menu", "title": "Menu", "theme": "Mode gelap" },
     "paymentMethods": {
       "QRIS": "QRIS",
       "VIRTUAL_ACCOUNT_BCA": "BCA Virtual Account",
@@ -145,7 +146,7 @@
   },
   "Stages": {
     "tag": "Kurikulum",
-    "label": "Tujuh tahap, tiga lagi menyusul",
+    "label": "Tujuh tahap, enam lagi menyusul",
     "title": "Dari print pertama sampai web dan analisis data",
     "body": "Materi tersusun berurutan. Kamu tahu persis apa yang dipelajari selanjutnya.",
     "stage": "Tahap {number}",
@@ -203,6 +204,21 @@
       {
         "title": "FastAPI",
         "summary": "Endpoint, model Pydantic, validasi, database, autentikasi, dan dokumentasi API otomatis.",
+        "meta": "Sedang disiapkan"
+      },
+      {
+        "title": "Struktur Data & Algoritma",
+        "summary": "Big-O, stack, queue, linked list, tree, graph, sorting, searching, dan rekursi: bekal dasar interview coding.",
+        "meta": "Sedang disiapkan"
+      },
+      {
+        "title": "Git & GitHub",
+        "summary": "Commit, branch, merge, pull request, dan portofolio di GitHub yang bisa kamu tunjukkan ke perusahaan.",
+        "meta": "Sedang disiapkan"
+      },
+      {
+        "title": "Docker",
+        "summary": "Image, container, Dockerfile, docker compose, dan menjalankan aplikasi Flask-mu dengan cara yang sama di komputer mana pun.",
         "meta": "Sedang disiapkan"
       }
     ]
@@ -690,7 +706,7 @@
       "overview": "Ringkasan",
       "buyers": "Pembeli",
       "payouts": "Pembayaran",
-      "kit": "Bahan promosi"
+      "kit": "Promosi"
     },
     "signOut": "Keluar",
     "studentSite": "Ke situs Pyground",

@@ -165,7 +165,7 @@ async function LessonList({ locale }: { locale: Locale }) {
             </h2>
             <p className="text-[0.9rem] text-muted-foreground">{t("upcomingBody")}</p>
           </div>
-          <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[repeat(3,minmax(0,1fr))]">
+          <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[repeat(2,minmax(0,1fr))] lg:grid-cols-[repeat(3,minmax(0,1fr))]">
             {upcoming.map((s) => (
               <li key={s.number} className="grid content-start gap-1.5 rounded-[20px] border border-dashed p-5">
                 <span className="flex items-center justify-between gap-2 text-[0.8rem] text-muted-foreground">

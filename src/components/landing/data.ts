@@ -12,6 +12,9 @@ export const stageVisuals = [
   { status: "soon", shape: "table" },
   { status: "soon", shape: "pipeline" },
   { status: "soon", shape: "api" },
+  { status: "soon", shape: "tree" },
+  { status: "soon", shape: "branch" },
+  { status: "soon", shape: "container" },
 ] as const;
 
 export type StageStatus = (typeof stageVisuals)[number]["status"];
