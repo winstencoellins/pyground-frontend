@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useConfirm } from "@/components/ui/confirm-dialog";
 import { useRouter } from "@/i18n/navigation";
 import { api } from "@/lib/api";
+import { FormMessage } from "@/components/auth/fields";
 
 const field =
   "h-10 min-w-0 flex-1 rounded-[16.8px] border bg-card px-3.5 text-[16px] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-[0.9rem]";
@@ -76,9 +77,7 @@ export function FlagActions({
           </button>
         )}
       </div>
-      <p aria-live="polite" className="text-[0.85rem] text-destructive empty:sr-only">
-        {failed ? labels.failed : ""}
-      </p>
+      {failed && <FormMessage tone="error">{labels.failed}</FormMessage>}
     </form>
   );
 }

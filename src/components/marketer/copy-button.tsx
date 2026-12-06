@@ -3,8 +3,9 @@
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { FormMessage } from "@/components/auth/fields";
 
-/** Copies `text`; the result is announced in a live region next to the button. */
+/** Copies `text`; success shows on the button, a failure as a toast. */
 export function CopyButton({
   text,
   label,
@@ -38,9 +39,7 @@ export function CopyButton({
         {state === "copied" ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
         {state === "copied" ? labels.copied : label}
       </button>
-      <span aria-live="polite" className="text-[0.85rem]">
-        {state === "failed" && labels.failed}
-      </span>
+      {state === "failed" && <FormMessage tone="error">{labels.failed}</FormMessage>}
     </span>
   );
 }

@@ -67,7 +67,9 @@ export function NameForm({ name, email }: { name: string; email: string }) {
       />
       <TextField label={t("email")} hint={t("emailHint")} value={email} readOnly type="email" />
       {result && (
-        <FormMessage tone={result.ok ? "info" : "error"}>{result.ok ? t("saved") : errors(result.error)}</FormMessage>
+        <FormMessage tone={result.ok ? "success" : "error"}>
+          {result.ok ? t("saved") : errors(result.error)}
+        </FormMessage>
       )}
       <SaveButton pending={pending}>{t("save")}</SaveButton>
     </form>
@@ -124,7 +126,7 @@ export function PasswordForm() {
         {t("signOutOthers")}
       </label>
       {result && (
-        <FormMessage tone={result.ok ? "info" : "error"}>
+        <FormMessage tone={result.ok ? "success" : "error"}>
           {result.ok ? t("saved") : auth(`errors.${result.error}`)}
         </FormMessage>
       )}

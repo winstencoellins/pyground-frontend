@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { FormMessage } from "@/components/auth/fields";
 
 /** PUT /api/marketer/partners. Gold only, but someone already listed can always switch it off. */
 export function PartnersSwitch({
@@ -43,9 +44,7 @@ export function PartnersSwitch({
         <p id={`${id}-hint`} className="text-[0.82rem] text-muted-foreground">
           {labels.hint}
         </p>
-        <p aria-live="polite" className="text-[0.82rem] text-destructive">
-          {failed && labels[failed]}
-        </p>
+        {failed && <FormMessage tone="error">{labels[failed]}</FormMessage>}
       </div>
       <button
         id={id}

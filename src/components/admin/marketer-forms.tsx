@@ -5,21 +5,15 @@ import { useState } from "react";
 import { useConfirm } from "@/components/ui/confirm-dialog";
 import { useRouter } from "@/i18n/navigation";
 import { api } from "@/lib/api";
+import { FormMessage } from "@/components/auth/fields";
 
 type State = "idle" | "saving" | "saved" | "failed";
 const field =
   "h-11 w-full rounded-[16.8px] border bg-card px-3.5 text-[16px] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-[0.95rem]";
 
 function Status({ state, saved, error }: { state: State; saved: string; error: string }) {
-  return (
-    <span
-      aria-live="polite"
-      // Empty: out of the layout (no stray gap) but still a live region, so the message is announced.
-      className={`text-[0.85rem] empty:sr-only ${state === "failed" ? "text-destructive" : "text-success"}`}
-    >
-      {state === "saved" ? saved : state === "failed" ? error : ""}
-    </span>
-  );
+  if (state === "saved") return <FormMessage tone="success">{saved}</FormMessage>;
+  return state === "failed" ? <FormMessage tone="error">{error}</FormMessage> : null;
 }
 
 /**
@@ -108,12 +102,9 @@ export function NewMarketerForm({
         </button>
       </div>
       <p className="text-[0.8rem] text-muted-foreground">{labels.hint}</p>
-      <span
-        aria-live="polite"
-        className={`text-[0.85rem] empty:sr-only ${state === "failed" ? "text-destructive" : "text-success"}`}
-      >
-        {state === "saved" || state === "failed" ? message : ""}
-      </span>
+      {(state === "saved" || state === "failed") && (
+        <FormMessage tone={state === "saved" ? "success" : "error"}>{message}</FormMessage>
+      )}
     </form>
   );
 }

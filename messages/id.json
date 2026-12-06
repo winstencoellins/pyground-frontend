@@ -11,6 +11,7 @@
       "VIRTUAL_ACCOUNT_BRI": "BRI Virtual Account",
       "VIRTUAL_ACCOUNT_BNI": "BNI Virtual Account",
       "VIRTUAL_ACCOUNT_BANK_PERMATA": "Permata Virtual Account",
+      "VIRTUAL_ACCOUNT_DOKU": "DOKU Virtual Account",
       "EMONEY_SHOPEE_PAY": "ShopeePay",
       "EMONEY_OVO": "OVO",
       "EMONEY_DANA": "DANA",
@@ -23,7 +24,12 @@
       "id": "Bahasa Indonesia",
       "en": "English"
     },
-    "skipToContent": "Lewati ke konten"
+    "skipToContent": "Lewati ke konten",
+    "dialog": {
+      "confirm": "Lanjutkan",
+      "cancel": "Batal"
+    },
+    "signOutConfirm": "Keluar dari Pyground?"
   },
   "Header": {
     "nav": {
@@ -1245,10 +1251,6 @@
     "allStages": "Semua",
     "lessonsNote": "Sepanjang waktu. Bar menunjukkan jumlah selesai dibanding pelajaran terbanyak.",
     "lessonCount": "{count} pelajaran",
-    "dialog": {
-      "confirm": "Lanjutkan",
-      "cancel": "Batal"
-    },
     "shell": {
       "nav": "Navigasi admin",
       "menu": "Buka menu",
@@ -1481,12 +1483,23 @@
     "note": "Sekali bayar. Tidak ada tagihan otomatis.",
     "methodTitle": "Metode pembayaran",
     "groups": {
-      "qris": "QRIS",
-      "va": "Virtual account",
-      "ewallet": "E-wallet",
-      "card": "Kartu"
+      "va": "Virtual account"
     },
-    "qrisHint": "Pindai dengan aplikasi bank atau e-wallet apa pun",
+    "dokuHint": "Bank kamu tidak ada di daftar? Bayar lewat transfer dari bank mana pun.",
     "pay": "Lanjut ke pembayaran"
+  },
+  "ErrorPage": {
+    "home": "Kembali ke beranda",
+    "notFound": {
+      "title": "Halaman ini tersesat",
+      "body": "Tautannya mungkin rusak, atau halamannya sudah dipindah. Yuk, kembali belajar.",
+      "dashboard": "Ke dashboard"
+    },
+    "crash": {
+      "title": "Terjadi kesalahan",
+      "body": "Ada yang rusak di sisi kami, bukan di kamu. Coba lagi, dan kalau masih terjadi, kabari kami.",
+      "retry": "Coba lagi",
+      "reference": "Kode referensi"
+    }
   }
 }

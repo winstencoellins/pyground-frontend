@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { Dialog } from "radix-ui";
 import { useState } from "react";
+import { Logo } from "@/components/logo";
+import { useConfirm } from "@/components/ui/confirm-dialog";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { signOut } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
@@ -33,7 +35,15 @@ export type AdminSection = keyof typeof ICONS;
 export type NavGroup = { label: string | null; items: { key: AdminSection; label: string }[] };
 /** Per section: how many things wait there, and how a screen reader says it ("2 pembayaran menunggu"). */
 export type NavCounts = Partial<Record<AdminSection, { count: number; label: string }>>;
-type Labels = { brand: string; nav: string; menu: string; close: string; backToApp: string; signOut: string };
+type Labels = {
+  brand: string;
+  nav: string;
+  menu: string;
+  close: string;
+  backToApp: string;
+  signOut: string;
+  signOutConfirm: string;
+};
 
 const hrefOf = (key: AdminSection) => (key === "overview" ? "/admin" : `/admin/${key}`);
 const isCurrent = (key: AdminSection, pathname: string) =>
@@ -133,7 +143,7 @@ export function SidebarFrame({
             {(user ?? "?").trim().charAt(0).toUpperCase()}
           </span>
           <span className="min-w-0 flex-1 truncate text-[0.88rem] font-medium">{user}</span>
-          <SignOut label={labels.signOut} />
+          <SignOut label={labels.signOut} question={labels.signOutConfirm} />
         </div>
       </div>
     </>
@@ -193,22 +203,22 @@ function Brand({ label }: { label: string }) {
       href="/admin"
       className="flex items-center gap-2.5 rounded-full px-1 text-[1rem] font-semibold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-highlight/40"
     >
-      <span className="grid size-8 place-items-center rounded-full bg-band-foreground font-mono text-[0.72rem] font-semibold text-band">
-        py
-      </span>
+      <Logo className="h-6 w-auto" />
       {label}
     </Link>
   );
 }
 
-function SignOut({ label }: { label: string }) {
+function SignOut({ label, question }: { label: string; question: string }) {
   const router = useRouter();
+  const confirm = useConfirm();
   return (
     <button
       type="button"
       aria-label={label}
       title={label}
       onClick={async () => {
+        if (!(await confirm({ message: question, action: label }))) return;
         await signOut();
         router.replace("/sign-in");
         router.refresh();

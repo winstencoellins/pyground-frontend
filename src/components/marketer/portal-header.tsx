@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { AppNav, NavLinks } from "@/components/app/app-nav";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { brand } from "@/config/brand";
+import { Logo } from "@/components/logo";
 import { Link } from "@/i18n/navigation";
 import { getMarketer } from "@/lib/marketer";
 import { SignOutButton } from "./sign-out-button";
@@ -31,11 +31,8 @@ export function PortalHeader() {
       <header className="sticky top-0 z-20 border-b bg-background/85 backdrop-blur">
         <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-6">
-            <Link href="/marketer" className="flex items-center gap-2.5 text-[1.05rem] font-semibold tracking-tight">
-              <span className="grid size-8 place-items-center rounded-full bg-foreground font-mono text-[0.72rem] font-semibold text-background">
-                py
-              </span>
-              <span className="sr-only sm:not-sr-only">{brand.name}</span>
+            <Link href="/marketer" className="flex items-center gap-2.5">
+              <Logo className="h-7 w-auto" />
               <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[0.78rem] font-semibold text-primary-text">
                 {t("brand")}
               </span>
@@ -57,7 +54,7 @@ export function PortalHeader() {
             </Suspense>
             <ThemeToggle label={common("themeToggle")} />
             <Suspense fallback={<div aria-hidden className="h-10 w-10 sm:w-[9.5rem]" />}>
-              <Account signOut={t("signOut")} />
+              <Account signOut={t("signOut")} question={common("signOutConfirm")} />
             </Suspense>
           </div>
         </div>
@@ -81,7 +78,7 @@ async function IfMarketer({ children }: { children: React.ReactNode }) {
 }
 
 /** Who is signed in, and the way out. Nothing without a session (the page redirects to sign-in). */
-async function Account({ signOut }: { signOut: string }) {
+async function Account({ signOut, question }: { signOut: string; question: string }) {
   const { data, status } = await getMarketer();
   if (status === 401) return null;
   return (
@@ -91,7 +88,7 @@ async function Account({ signOut }: { signOut: string }) {
           {data.name}
         </span>
       )}
-      <SignOutButton label={signOut} />
+      <SignOutButton label={signOut} question={question} />
     </div>
   );
 }

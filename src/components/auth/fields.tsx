@@ -1,7 +1,8 @@
 "use client";
 
 import { Eye, EyeOff } from "lucide-react";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
@@ -90,17 +91,14 @@ export function SubmitButton({ pending, children }: { pending: boolean; children
   );
 }
 
-/** Form-level message. role="alert" so screen readers announce errors as they appear. */
-export function FormMessage({ tone, children }: { tone: "error" | "info"; children: React.ReactNode }) {
-  return (
-    <p
-      role={tone === "error" ? "alert" : "status"}
-      className={cn(
-        "rounded-xl border px-3.5 py-3 text-[0.88rem] leading-relaxed",
-        tone === "error" ? "border-destructive/30 bg-destructive/5 text-destructive" : "bg-muted text-foreground",
-      )}
-    >
-      {children}
-    </p>
-  );
+/**
+ * Form-level message, shown as a toast (top center, see ui/toaster) instead of under the form. Renders nothing.
+ * Mount it when the message appears; the message text is the toast id, so re-renders (and Strict Mode) don't stack copies.
+ */
+export function FormMessage({ tone, children }: { tone: "error" | "info" | "success"; children: string }) {
+  useEffect(() => {
+    const show = tone === "error" ? toast.error : tone === "success" ? toast.success : toast;
+    show(children, { id: children });
+  }, [tone, children]);
+  return null;
 }

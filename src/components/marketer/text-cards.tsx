@@ -4,6 +4,7 @@ import { Share2 } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { CopyButton } from "./copy-button";
+import { FormMessage } from "@/components/auth/fields";
 
 type Item = { key: string; label: string; text: string };
 type Labels = { copy: string; share: string; copied: string; failed: string };
@@ -67,7 +68,7 @@ export function CaptionCards({
 }
 
 function ShareButton({ text, labels }: { text: string; labels: Labels }) {
-  const [note, setNote] = useState<string | null>(null);
+  const [note, setNote] = useState<boolean | null>(null);
   async function share() {
     if (navigator.share) {
       // AbortError = the user closed the sheet: nothing to report.
@@ -78,7 +79,7 @@ function ShareButton({ text, labels }: { text: string; labels: Labels }) {
       () => true,
       () => false,
     );
-    setNote(ok ? labels.copied : labels.failed);
+    setNote(!!ok);
     setTimeout(() => setNote(null), 2500);
   }
   return (
@@ -93,9 +94,9 @@ function ShareButton({ text, labels }: { text: string; labels: Labels }) {
       >
         <Share2 className="size-4" aria-hidden /> {labels.share}
       </button>
-      <span aria-live="polite" className="text-[0.85rem]">
-        {note}
-      </span>
+      {note !== null && (
+        <FormMessage tone={note ? "success" : "error"}>{note ? labels.copied : labels.failed}</FormMessage>
+      )}
     </span>
   );
 }

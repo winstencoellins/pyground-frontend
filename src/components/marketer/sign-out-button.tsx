@@ -1,17 +1,20 @@
 "use client";
 
 import { LogOut } from "lucide-react";
+import { useConfirm } from "@/components/ui/confirm-dialog";
 import { useRouter } from "@/i18n/navigation";
 import { signOut } from "@/lib/auth-client";
 
 /** Outline sign-out pill; marketers land back on their own sign-in page. */
-export function SignOutButton({ label }: { label: string }) {
+export function SignOutButton({ label, question }: { label: string; question: string }) {
   const router = useRouter();
+  const confirm = useConfirm();
   return (
     <button
       type="button"
       aria-label={label}
       onClick={async () => {
+        if (!(await confirm({ message: question, action: label }))) return;
         await signOut();
         router.replace("/marketer/sign-in");
         router.refresh();

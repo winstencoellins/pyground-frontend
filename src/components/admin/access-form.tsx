@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useConfirm } from "@/components/ui/confirm-dialog";
 import { useRouter } from "@/i18n/navigation";
 import { api } from "@/lib/api";
+import { FormMessage } from "@/components/auth/fields";
 
 type Labels = {
   grant: string;
@@ -97,12 +98,8 @@ export function AccessForm({ userId, canRevoke, labels }: { userId: string; canR
             {labels.revoke}
           </button>
         )}
-        <span
-          aria-live="polite"
-          className={state === "failed" ? "text-[0.85rem] text-destructive" : "text-[0.85rem] text-success"}
-        >
-          {state === "saved" ? labels.saved : state === "failed" ? labels.failed : ""}
-        </span>
+        {state === "saved" && <FormMessage tone="success">{labels.saved}</FormMessage>}
+        {state === "failed" && <FormMessage tone="error">{labels.failed}</FormMessage>}
       </div>
     </form>
   );

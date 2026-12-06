@@ -103,7 +103,7 @@ export function BankForm({ bank, labels }: { bank: Bank | null; labels: Labels }
         maxLength={24}
         className="font-mono tabular-nums"
       />
-      {result && <FormMessage tone={result === "saved" ? "info" : "error"}>{labels[result]}</FormMessage>}
+      {result && <FormMessage tone={result === "saved" ? "success" : "error"}>{labels[result]}</FormMessage>}
       <div className="sm:max-w-[16rem]">
         <SubmitButton pending={pending}>{labels.save}</SubmitButton>
       </div>

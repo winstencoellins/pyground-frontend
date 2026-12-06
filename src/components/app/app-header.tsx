@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { HeaderAuth } from "@/components/header-auth";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { brand } from "@/config/brand";
+import { Logo } from "@/components/logo";
 import { Link } from "@/i18n/navigation";
 import { AppNav, NavLinks } from "./app-nav";
 
@@ -32,11 +32,8 @@ export function AppHeader() {
       <header className="group sticky top-0 z-20 border-b bg-background/85 backdrop-blur">
         <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-6">
-            <Link href="/dashboard" className="flex items-center gap-2.5 text-[1.05rem] font-semibold tracking-tight">
-              <span className="grid size-8 place-items-center rounded-full bg-foreground font-mono text-[0.72rem] font-semibold text-background">
-                py
-              </span>
-              <span className="sr-only sm:not-sr-only">{brand.name}</span>
+            <Link href="/dashboard" className="flex items-center">
+              <Logo className="h-7 w-auto" />
             </Link>
             <Suspense fallback={<NavLinks label={t("navLabel")} items={items} className="hidden md:flex" />}>
               <AppNav label={t("navLabel")} items={items} className="hidden md:flex" />
@@ -59,6 +56,7 @@ export function AppHeader() {
                 signIn: header("signIn"),
                 start: header("start"),
                 signOut: account("signOut"),
+                signOutConfirm: common("signOutConfirm"),
                 dashboard: account("dashboard"),
                 profile: t("nav.profile"),
               }}

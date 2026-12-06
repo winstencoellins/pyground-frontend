@@ -2,17 +2,26 @@
 
 import { LogOut } from "lucide-react";
 import { Suspense } from "react";
+import { useConfirm } from "@/components/ui/confirm-dialog";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { signOut, useSession } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 
-type Labels = { signIn: string; start: string; signOut: string; dashboard: string; profile?: string };
+type Labels = {
+  signIn: string;
+  start: string;
+  signOut: string;
+  signOutConfirm: string;
+  dashboard: string;
+  profile?: string;
+};
 
 /** Header buttons: sign in / start free when signed out, name + sign out when signed in. */
 /** inApp: inside the signed-in area, so no Dashboard shortcut. */
 export function HeaderAuth({ labels, inApp = false }: { labels: Labels; inApp?: boolean }) {
   const { data: session, isPending } = useSession();
   const router = useRouter();
+  const confirm = useConfirm();
 
   if (session) {
     const { name } = session.user;
@@ -35,6 +44,7 @@ export function HeaderAuth({ labels, inApp = false }: { labels: Labels; inApp?: 
           type="button"
           aria-label={labels.signOut}
           onClick={async () => {
+            if (!(await confirm({ message: labels.signOutConfirm, action: labels.signOut }))) return;
             await signOut();
             router.replace("/");
             router.refresh();

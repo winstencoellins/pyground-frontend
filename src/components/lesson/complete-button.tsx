@@ -4,6 +4,7 @@ import { Check, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { api } from "@/lib/api";
+import { FormMessage } from "@/components/auth/fields";
 
 type Labels = { markComplete: string; completed: string; saving: string; completeFailed: string };
 
@@ -53,9 +54,7 @@ export function CompleteButton({
         )}
         {state === "saving" ? labels.saving : labels.markComplete}
       </button>
-      <p aria-live="polite" className="m-0 text-[0.85rem] text-destructive">
-        {state === "failed" && labels.completeFailed}
-      </p>
+      {state === "failed" && <FormMessage tone="error">{labels.completeFailed}</FormMessage>}
     </div>
   );
 }

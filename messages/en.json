@@ -11,6 +11,7 @@
       "VIRTUAL_ACCOUNT_BRI": "BRI Virtual Account",
       "VIRTUAL_ACCOUNT_BNI": "BNI Virtual Account",
       "VIRTUAL_ACCOUNT_BANK_PERMATA": "Permata Virtual Account",
+      "VIRTUAL_ACCOUNT_DOKU": "DOKU Virtual Account",
       "EMONEY_SHOPEE_PAY": "ShopeePay",
       "EMONEY_OVO": "OVO",
       "EMONEY_DANA": "DANA",
@@ -23,7 +24,12 @@
       "id": "Bahasa Indonesia",
       "en": "English"
     },
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "dialog": {
+      "confirm": "Continue",
+      "cancel": "Cancel"
+    },
+    "signOutConfirm": "Sign out of Pyground?"
   },
   "Header": {
     "nav": {
@@ -1245,10 +1251,6 @@
     "allStages": "All",
     "lessonsNote": "All time. Bars compare completions with the most-finished lesson.",
     "lessonCount": "{count} lessons",
-    "dialog": {
-      "confirm": "Continue",
-      "cancel": "Cancel"
-    },
     "shell": {
       "nav": "Admin navigation",
       "menu": "Open menu",
@@ -1481,12 +1483,23 @@
     "note": "One-time payment. Nothing is charged automatically.",
     "methodTitle": "Payment method",
     "groups": {
-      "qris": "QRIS",
-      "va": "Virtual account",
-      "ewallet": "E-wallet",
-      "card": "Card"
+      "va": "Virtual account"
     },
-    "qrisHint": "Scan with any bank or e-wallet app",
+    "dokuHint": "Bank not listed? Pay by transfer from any bank.",
     "pay": "Continue to payment"
+  },
+  "ErrorPage": {
+    "home": "Back to home",
+    "notFound": {
+      "title": "This page wandered off",
+      "body": "The link may be broken, or the page has moved. Let's get you back to learning.",
+      "dashboard": "Go to dashboard"
+    },
+    "crash": {
+      "title": "Something went wrong",
+      "body": "Something broke on our side, not yours. Try again, and if it keeps happening, let us know.",
+      "retry": "Try again",
+      "reference": "Error reference"
+    }
   }
 }

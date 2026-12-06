@@ -6,6 +6,7 @@ import { useConfirm } from "@/components/ui/confirm-dialog";
 import { useRouter } from "@/i18n/navigation";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { FormMessage } from "@/components/auth/fields";
 
 type Rates = { passPrice: number; discountPercent: number; commissionPercent: number };
 type Labels = {
@@ -161,22 +162,11 @@ export function PricingForm({ initial, locale, labels }: { initial: Rates; local
               {labels.reset}
             </button>
           )}
-          <span
-            aria-live="polite"
-            className={cn(
-              "text-[0.85rem]",
-              state === "failed" ? "text-destructive" : state === "saved" ? "text-success" : "text-muted-foreground",
-            )}
-          >
-            {state === "saved"
-              ? labels.saved
-              : state === "failed"
-                ? labels.failed
-                : changed
-                  ? valid
-                    ? labels.unsaved
-                    : labels.invalid
-                  : ""}
+          <span aria-live="polite" className={cn("text-[0.85rem]", "text-muted-foreground")}>
+            {state === "saved" && <FormMessage tone="success">{labels.saved}</FormMessage>}
+            {state === "failed" && <FormMessage tone="error">{labels.failed}</FormMessage>}
+            {/* Unsaved / invalid stay inline: they describe the inputs as you type, not a result. */}
+            {state === "saved" || state === "failed" ? "" : changed ? (valid ? labels.unsaved : labels.invalid) : ""}
           </span>
         </div>
       </div>

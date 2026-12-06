@@ -7,7 +7,6 @@ import { RouteSkeleton } from "@/components/admin/route-skeleton";
 import { PageSkeleton } from "@/components/admin/skeletons";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { ConfirmProvider } from "@/components/ui/confirm-dialog";
 import { redirect } from "@/i18n/navigation";
 import { serverApi } from "@/lib/api-server";
 import { getMe } from "@/lib/session";
@@ -62,6 +61,7 @@ export default async function AdminLayout({ children, params }: LayoutProps<"/[l
     close: t("shell.close"),
     backToApp: t("shell.backToApp"),
     signOut: t("shell.signOut"),
+    signOutConfirm: common("signOutConfirm"),
   };
   const controls = (
     <>
@@ -100,11 +100,7 @@ export default async function AdminLayout({ children, params }: LayoutProps<"/[l
         <div className="mx-auto grid w-full max-w-[1180px] grid-cols-[minmax(0,1fr)] content-start gap-6 px-4 pt-6 pb-16 sm:px-6 lg:px-10 lg:pt-9">
           <Suspense fallback={<PageSkeleton label={app("loading")} />}>
             <Suspense fallback={<RouteSkeleton label={app("loading")} />}>
-              <AdminGate locale={locale}>
-                <ConfirmProvider labels={{ confirm: t("dialog.confirm"), cancel: t("dialog.cancel") }}>
-                  {children}
-                </ConfirmProvider>
-              </AdminGate>
+              <AdminGate locale={locale}>{children}</AdminGate>
             </Suspense>
           </Suspense>
         </div>

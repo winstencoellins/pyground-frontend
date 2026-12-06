@@ -32,7 +32,11 @@ export default async function MarketerLayout({ children, params }: LayoutProps<"
 
 /** The proxy bounced visitors without a cookie; this catches expired sessions and student accounts. */
 async function MarketerGate({ locale, children }: { locale: Locale; children: React.ReactNode }) {
-  const [{ status }, t] = await Promise.all([getMarketer(), getTranslations({ locale, namespace: "Marketer" })]);
+  const [{ status }, t, common] = await Promise.all([
+    getMarketer(),
+    getTranslations({ locale, namespace: "Marketer" }),
+    getTranslations({ locale, namespace: "Common" }),
+  ]);
   if (status === 401) redirect({ href: "/marketer/sign-in", locale });
   if (status !== 403) return children;
   return (
@@ -48,7 +52,7 @@ async function MarketerGate({ locale, children }: { locale: Locale; children: Re
         >
           {t("notMarketer.dashboard")}
         </Link>
-        <SignOutButton label={t("signOut")} />
+        <SignOutButton label={t("signOut")} question={common("signOutConfirm")} />
       </div>
     </section>
   );

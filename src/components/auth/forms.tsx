@@ -186,6 +186,7 @@ export function VerifyPanel() {
     e.preventDefault();
     setPending(true);
     setError(null);
+    setSent(false); // remount the "resent" message so a second resend toasts again
     const err = await attempt(() =>
       authClient.sendVerificationEmail({ email: email.trim(), callbackURL: verifyCallback(locale) }),
     );
