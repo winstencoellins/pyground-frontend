@@ -2,12 +2,12 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { AFTER_AUTH_PATH, authClient, safeNext } from "@/lib/auth-client";
 import { AuthHeading } from "./auth-shell";
 import { authErrorKey, type AuthErrorKey } from "./errors";
-import { FormMessage, PasswordField, SubmitButton, TextField } from "./fields";
+import { FormMessage, PasswordField, SubmitButton, TextField, useResetOnLeave } from "./fields";
 
 const MIN_PASSWORD = 8; // matches minPasswordLength in pyground-backend/src/lib/auth.ts
 
@@ -43,6 +43,10 @@ export function SignUpForm() {
   const router = useRouter();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<AuthErrorKey | null>(null);
+  const formRef = useResetOnLeave(() => {
+    setPending(false);
+    setError(null);
+  });
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -70,7 +74,7 @@ export function SignUpForm() {
   return (
     <>
       <AuthHeading title={t("signUp.title")} body={t("signUp.body")} />
-      <form onSubmit={onSubmit} className="grid gap-4" noValidate={false}>
+      <form ref={formRef} onSubmit={onSubmit} className="grid gap-4" noValidate={false}>
         {error && <FormMessage tone="error">{t(`errors.${error}`)}</FormMessage>}
         <TextField label={t("fields.name")} name="name" autoComplete="name" required maxLength={100} />
         <TextField label={t("fields.email")} name="email" type="email" autoComplete="email" required />
@@ -106,6 +110,11 @@ export function SignInForm() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<AuthErrorKey | null>(null);
   const [unverified, setUnverified] = useState<string | null>(null);
+  const formRef = useResetOnLeave(() => {
+    setPending(false);
+    setError(null);
+    setUnverified(null);
+  });
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -134,7 +143,7 @@ export function SignInForm() {
   return (
     <>
       <AuthHeading title={t("signIn.title")} body={t("signIn.body")} />
-      <form onSubmit={onSubmit} className="grid gap-4">
+      <form ref={formRef} onSubmit={onSubmit} className="grid gap-4">
         {error && <FormMessage tone="error">{t(`errors.${error}`)}</FormMessage>}
         {unverified && <FormMessage tone="info">{t("signIn.unverified", { email: unverified })}</FormMessage>}
         <TextField label={t("fields.email")} name="email" type="email" autoComplete="email" required />
@@ -255,6 +264,12 @@ export function ForgotForm() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<AuthErrorKey | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
+  const formRef = useResetOnLeave(() => {
+    setPending(false);
+    setError(null);
+  });
+  // The "sent" screen has no form, so it is cleared separately when the page is hidden.
+  useLayoutEffect(() => () => setSentTo(null), []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -284,7 +299,7 @@ export function ForgotForm() {
   return (
     <>
       <AuthHeading title={t("forgot.title")} body={t("forgot.body")} />
-      <form onSubmit={onSubmit} className="grid gap-4">
+      <form ref={formRef} onSubmit={onSubmit} className="grid gap-4">
         {error && <FormMessage tone="error">{t(`errors.${error}`)}</FormMessage>}
         <TextField label={t("fields.email")} name="email" type="email" autoComplete="email" required />
         <SubmitButton pending={pending}>{t("forgot.submit")}</SubmitButton>

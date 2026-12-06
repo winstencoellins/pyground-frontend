@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { authErrorKey, type AuthErrorKey } from "@/components/auth/errors";
-import { FormMessage, PasswordField, TextField } from "@/components/auth/fields";
+import { FormMessage, PasswordField, TextField, useResetOnLeave } from "@/components/auth/fields";
 import { Link, useRouter } from "@/i18n/navigation";
 import { authClient } from "@/lib/auth-client";
 
@@ -81,6 +81,10 @@ export function PasswordForm() {
   const auth = useTranslations("Auth");
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState<Result>(null);
+  const formRef = useResetOnLeave(() => {
+    setPending(false);
+    setResult(null);
+  });
   const fields = { showLabel: auth("fields.showPassword"), hideLabel: auth("fields.hidePassword") };
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -102,7 +106,7 @@ export function PasswordForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4">
+    <form ref={formRef} onSubmit={onSubmit} className="grid gap-4">
       <PasswordField
         label={t("current")}
         name="current"

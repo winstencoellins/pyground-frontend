@@ -1,7 +1,7 @@
 "use client";
 
 import { Eye, EyeOff } from "lucide-react";
-import { useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -72,6 +72,24 @@ export function PasswordField({
       )}
     </div>
   );
+}
+
+/**
+ * Next keeps a page alive, hidden, after you navigate away (cacheComponents + React Activity), so a form would come
+ * back still "pending" and filled in, passwords included. Pass the returned ref to the <form>: when the page is
+ * hidden its fields are cleared and `reset` runs (put the form's setState calls back to their start there).
+ */
+export function useResetOnLeave(reset: () => void) {
+  const latest = useRef(reset);
+  useLayoutEffect(() => {
+    latest.current = reset;
+  });
+  return useCallback((form: HTMLFormElement | null) => {
+    return () => {
+      form?.reset();
+      latest.current();
+    };
+  }, []);
 }
 
 export function SubmitButton({ pending, children }: { pending: boolean; children: React.ReactNode }) {

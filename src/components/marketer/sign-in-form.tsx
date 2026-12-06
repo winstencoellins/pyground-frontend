@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { AuthHeading } from "@/components/auth/auth-shell";
 import { authErrorKey, type AuthErrorKey } from "@/components/auth/errors";
-import { FormMessage, PasswordField, SubmitButton, TextField } from "@/components/auth/fields";
+import { FormMessage, PasswordField, SubmitButton, TextField, useResetOnLeave } from "@/components/auth/fields";
 import { Link, useRouter } from "@/i18n/navigation";
 import { api } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
@@ -17,6 +17,11 @@ export function MarketerSignInForm() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<AuthErrorKey | "NOT_MARKETER" | null>(null);
   const [unverified, setUnverified] = useState<string | null>(null);
+  const formRef = useResetOnLeave(() => {
+    setPending(false);
+    setError(null);
+    setUnverified(null);
+  });
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -48,7 +53,7 @@ export function MarketerSignInForm() {
   return (
     <>
       <AuthHeading title={t("title")} body={t("body")} />
-      <form onSubmit={onSubmit} className="grid gap-4">
+      <form ref={formRef} onSubmit={onSubmit} className="grid gap-4">
         {error && (
           <FormMessage tone="error">
             {error === "NOT_MARKETER" ? t("notMarketer") : auth(`errors.${error}`)}
