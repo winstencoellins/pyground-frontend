@@ -4,7 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { MarketerSignInForm } from "@/components/marketer/sign-in-form";
-import { brand } from "@/config/brand";
+import { Logo } from "@/components/logo";
 import { Link, redirect } from "@/i18n/navigation";
 import { getMarketer } from "@/lib/marketer";
 
@@ -71,13 +71,7 @@ async function SkipIfMarketer({ locale }: { locale: Locale }) {
 function Mark({ label, small = false }: { label: string; small?: boolean }) {
   return (
     <p className={`m-0 flex items-center gap-2.5 font-semibold tracking-tight ${small ? "text-[1.05rem]" : "text-lg"}`}>
-      <span
-        aria-hidden
-        className={`grid place-items-center rounded-full font-mono font-semibold ${small ? "size-8 bg-foreground text-[0.72rem] text-background" : "size-9 bg-white text-[0.78rem] text-ink"}`}
-      >
-        py
-      </span>
-      {brand.name}
+      <Logo className={small ? "h-7 w-auto" : "h-8 w-auto"} />
       <span
         className={`rounded-full px-2.5 py-0.5 text-[0.78rem] font-semibold ${small ? "bg-primary/10 text-primary-text" : "bg-ink-accent text-ink"}`}
       >

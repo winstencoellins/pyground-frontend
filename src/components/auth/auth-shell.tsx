@@ -1,6 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { brand } from "@/config/brand";
+import { Logo } from "@/components/logo";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -18,11 +18,8 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
         className="relative hidden flex-col justify-between overflow-hidden p-10 text-white lg:flex"
         style={{ background: "var(--gradient-ink)" }}
       >
-        <Link href="/" className="flex w-fit items-center gap-2.5 text-lg font-semibold tracking-tight">
-          <span className="grid size-9 place-items-center rounded-full bg-white font-mono text-[0.78rem] font-semibold text-ink">
-            py
-          </span>
-          {brand.name}
+        <Link href="/" className="flex w-fit items-center">
+          <Logo className="h-8 w-auto" />
         </Link>
         <div className="grid max-w-md gap-4">
           <h2 className="text-[2.2rem] leading-[1.08] font-semibold tracking-[-0.035em]">{t("asideTitle")}</h2>
@@ -55,14 +52,8 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
       <main className="flex flex-col px-4 py-6 sm:px-8 sm:py-8">
         <div className="flex items-center justify-between gap-4">
           {/* Below lg the brand panel is hidden: keep the brand on the page so the form isn't anonymous. */}
-          <p className="m-0 flex items-center gap-2 text-[1.05rem] font-semibold tracking-tight lg:hidden">
-            <span
-              aria-hidden
-              className="grid size-8 place-items-center rounded-full bg-foreground font-mono text-[0.72rem] font-semibold text-background"
-            >
-              py
-            </span>
-            {brand.name}
+          <p className="m-0 lg:hidden">
+            <Logo className="h-7 w-auto" />
           </p>
           <Link
             href="/"
