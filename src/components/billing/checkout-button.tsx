@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowRight, CreditCard, Landmark, Loader2, QrCode, Wallet, X } from "lucide-react";
+import { ArrowRight, Landmark, Loader2, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import type { METHOD_GROUPS, PaymentMethod } from "@/lib/payment-method";
 import { cn } from "@/lib/utils";
+import { FormMessage } from "@/components/auth/fields";
 
 const CODE_ERRORS = ["CODE_INVALID", "CODE_EXPIRED", "CODE_OWN", "CODE_FIRST_ONLY", "CODE_ATTRIBUTED"] as const;
 type CodeError = (typeof CODE_ERRORS)[number] | "RATE_LIMITED" | "UNKNOWN";
@@ -45,13 +46,12 @@ function codeError(error: { status: number; value: unknown } | null): CodeError 
 
 export type MethodLabels = {
   legend: string;
-  qrisHint: string;
   groups: Record<keyof typeof METHOD_GROUPS, string>;
-  /** Each group's methods with their display names, in METHOD_GROUPS order. */
-  options: Record<keyof typeof METHOD_GROUPS, { id: PaymentMethod; name: string }[]>;
+  /** Each group's methods in METHOD_GROUPS order: display name, logo (METHOD_LOGO) and an optional line under the name. */
+  options: Record<keyof typeof METHOD_GROUPS, { id: PaymentMethod; name: string; logo: string; hint?: string }[]>;
 };
 
-const GROUP_ICON = { qris: QrCode, va: Landmark, ewallet: Wallet, card: CreditCard } as const;
+const GROUP_ICON = { va: Landmark } as const;
 
 /**
  * The checkout form: promo code, payment method, then creates the order and sends the learner to DOKU's page
@@ -78,7 +78,7 @@ export function CheckoutButton({
   const [applied, setApplied] = useState<Applied | null>(null);
   const [error, setError] = useState<CodeError | null>(null);
   const [checking, setChecking] = useState(false);
-  const [method, setMethod] = useState<PaymentMethod>("QRIS");
+  const [method, setMethod] = useState<PaymentMethod>("VIRTUAL_ACCOUNT_BCA");
   const inputId = useId();
   const autoChecked = useRef(false);
   const money = (n: number) => `Rp${n.toLocaleString(locale === "en" ? "en-US" : "id-ID")}`;
@@ -219,7 +219,10 @@ export function CheckoutButton({
                 {methods.options[group].map((m) => (
                   <label
                     key={m.id}
-                    className="flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border bg-card px-4 py-2.5 text-[0.92rem] font-semibold has-checked:border-primary has-checked:bg-primary/5 has-focus-visible:ring-4 has-focus-visible:ring-ring/50"
+                    className={cn(
+                      "flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border bg-card px-4 py-2.5 text-[0.92rem] font-semibold has-checked:border-primary has-checked:bg-primary/5 has-focus-visible:ring-4 has-focus-visible:ring-ring/50",
+                      m.hint && "sm:col-span-2", // the any-bank fallback: full width, under the banks
+                    )}
                   >
                     <input
                       type="radio"
@@ -229,11 +232,14 @@ export function CheckoutButton({
                       onChange={() => setMethod(m.id)}
                       className="size-4 accent-primary"
                     />
+                    {/* White tile in both themes: most bank logos are dark blue and vanish on the dark card. */}
+                    <span className="grid h-9 w-16 shrink-0 place-items-center rounded-lg bg-white px-1.5 ring-1 ring-black/5">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- small static SVGs, nothing to optimise */}
+                      <img src={m.logo} alt="" className="max-h-6 max-w-full object-contain" />
+                    </span>
                     <span className="grid">
                       {m.name}
-                      {m.id === "QRIS" && (
-                        <span className={cn("text-[0.8rem] font-normal", muted)}>{methods.qrisHint}</span>
-                      )}
+                      {m.hint && <span className={cn("text-[0.8rem] font-normal", muted)}>{m.hint}</span>}
                     </span>
                   </label>
                 ))}
@@ -256,9 +262,7 @@ export function CheckoutButton({
             <ArrowRight className="size-4" aria-hidden />
           )}
         </button>
-        <p aria-live="polite" className="m-0 text-[0.88rem] text-destructive">
-          {state === "failed" && labels.failed}
-        </p>
+        {state === "failed" && <FormMessage tone="error">{labels.failed}</FormMessage>}
       </div>
     </div>
   );

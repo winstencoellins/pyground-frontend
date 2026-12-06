@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { CheckoutButton } from "@/components/billing/checkout-button";
 import { PassPrice } from "@/components/landing/pass-price";
 import { Link, redirect } from "@/i18n/navigation";
-import { getPaymentMethodName, METHOD_GROUPS } from "@/lib/payment-method";
+import { getPaymentMethodName, METHOD_GROUPS, METHOD_LOGO } from "@/lib/payment-method";
 import { getMe } from "@/lib/session";
 
 type Locale = "id" | "en";
@@ -55,13 +55,20 @@ export default async function CheckoutPage({ params, searchParams }: PageProps<"
             initialCode={typeof code === "string" ? code.slice(0, 40) : undefined}
             methods={{
               legend: t("methodTitle"),
-              qrisHint: t("qrisHint"),
               groups: Object.fromEntries(groups.map((g) => [g, t(`groups.${g}`)])) as Record<
                 (typeof groups)[number],
                 string
               >,
               options: Object.fromEntries(
-                groups.map((g) => [g, METHOD_GROUPS[g].map((id) => ({ id, name: method(id) }))]),
+                groups.map((g) => [
+                  g,
+                  METHOD_GROUPS[g].map((id) => ({
+                    id,
+                    name: method(id),
+                    logo: METHOD_LOGO[id],
+                    ...(id === "VIRTUAL_ACCOUNT_DOKU" && { hint: t("dokuHint") }),
+                  })),
+                ]),
               ) as never,
             }}
             code={{

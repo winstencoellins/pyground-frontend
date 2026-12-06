@@ -882,7 +882,7 @@ declare const routes: Elysia<"", {
                 post: {
                     body: {
                         code?: string | undefined;
-                        method: "QRIS" | "VIRTUAL_ACCOUNT_BCA" | "VIRTUAL_ACCOUNT_BANK_MANDIRI" | "VIRTUAL_ACCOUNT_BRI" | "VIRTUAL_ACCOUNT_BNI" | "VIRTUAL_ACCOUNT_BANK_PERMATA" | "EMONEY_SHOPEE_PAY" | "EMONEY_OVO" | "EMONEY_DANA" | "CREDIT_CARD";
+                        method: "VIRTUAL_ACCOUNT_BCA" | "VIRTUAL_ACCOUNT_BANK_MANDIRI" | "VIRTUAL_ACCOUNT_BRI" | "VIRTUAL_ACCOUNT_BNI" | "VIRTUAL_ACCOUNT_BANK_PERMATA" | "VIRTUAL_ACCOUNT_DOKU";
                     };
                     params: {};
                     query: {};
@@ -3380,7 +3380,7 @@ export declare const app: Elysia<"", {
                 post: {
                     body: {
                         code?: string | undefined;
-                        method: "QRIS" | "VIRTUAL_ACCOUNT_BCA" | "VIRTUAL_ACCOUNT_BANK_MANDIRI" | "VIRTUAL_ACCOUNT_BRI" | "VIRTUAL_ACCOUNT_BNI" | "VIRTUAL_ACCOUNT_BANK_PERMATA" | "EMONEY_SHOPEE_PAY" | "EMONEY_OVO" | "EMONEY_DANA" | "CREDIT_CARD";
+                        method: "VIRTUAL_ACCOUNT_BCA" | "VIRTUAL_ACCOUNT_BANK_MANDIRI" | "VIRTUAL_ACCOUNT_BRI" | "VIRTUAL_ACCOUNT_BNI" | "VIRTUAL_ACCOUNT_BANK_PERMATA" | "VIRTUAL_ACCOUNT_DOKU";
                     };
                     params: {};
                     query: {};
