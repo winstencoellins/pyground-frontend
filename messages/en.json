@@ -229,7 +229,7 @@
     "label": "No auto-renewal",
     "title": "Start free, pay when you're sure",
     "body": "Buy 30 days of access and extend it yourself if you want to keep learning.",
-    "methods": "QRIS · Virtual account · ShopeePay · OVO · DANA · Credit card",
+    "methods": "Bank virtual account: BCA · Mandiri · BRI · BNI · Permata · DOKU VA",
     "free": {
       "name": "Free",
       "price": "Rp0",
@@ -907,7 +907,7 @@
     },
     "PENDING": {
       "title": "Waiting for payment",
-      "body": "Finish paying with the instructions on the DOKU page (for example QRIS or a virtual account). This page updates automatically once the payment arrives."
+      "body": "Finish paying with the instructions on the DOKU page (transfer to the virtual account number). This page updates automatically once the payment arrives."
     },
     "FAILED": {
       "title": "Payment didn't go through",

@@ -229,7 +229,7 @@
     "label": "Tanpa langganan otomatis",
     "title": "Mulai gratis, bayar kalau sudah yakin",
     "body": "Beli akses 30 hari dan perpanjang sendiri kalau masih mau belajar.",
-    "methods": "QRIS · Virtual account · ShopeePay · OVO · DANA · Kartu kredit",
+    "methods": "Virtual account bank: BCA · Mandiri · BRI · BNI · Permata · DOKU VA",
     "free": {
       "name": "Gratis",
       "price": "Rp0",
@@ -907,7 +907,7 @@
     },
     "PENDING": {
       "title": "Menunggu pembayaran",
-      "body": "Selesaikan pembayaran sesuai instruksi di halaman DOKU (misalnya QRIS atau virtual account). Halaman ini diperbarui otomatis setelah pembayaran diterima."
+      "body": "Selesaikan pembayaran sesuai instruksi di halaman DOKU (transfer ke nomor virtual account). Halaman ini diperbarui otomatis setelah pembayaran diterima."
     },
     "FAILED": {
       "title": "Pembayaran tidak berhasil",
