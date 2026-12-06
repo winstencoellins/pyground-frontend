@@ -49,10 +49,9 @@ type Labels = Record<
 >;
 
 /*
- * Where each stage sits on the map, in % of the map's width and height. Three lanes: Python (1 → 2 → 3) in the
- * middle, then the web above it (4, which needs no Python, meets Python at Flask) and data below (6, after 3).
- * Wide screens run left to right; phones run top to bottom, web on the right, Python then data on the left.
- * A stage missing here (a future one) falls back to a row of its own at the end.
+ * Wide screens: where each stage sits on the map, in % of the map's width and height. Three lanes: Python
+ * (1 → 2 → 3) in the middle, the web above it (4, which needs no Python, meets Python at Flask) and data below
+ * (7, after 3). A stage missing here (a future one) falls back to a row of its own at the end.
  */
 const WIDE: Record<number, [number, number]> = {
   1: [10, 54],
@@ -63,17 +62,17 @@ const WIDE: Record<number, [number, number]> = {
   6: [84, 38],
   7: [70, 86],
 };
-const TALL: Record<number, [number, number]> = {
-  1: [27, 10],
-  2: [27, 28],
-  3: [27, 46],
-  4: [73, 10],
-  5: [73, 28],
-  6: [73, 60],
-  7: [27, 82],
-};
-/** The first stage of each lane carries the lane's name. */
+/** The first stage of each lane carries the lane's name on the wide map. */
 const LANE: Record<number, "pythonPath" | "webPath" | "dataPath"> = { 1: "pythonPath", 4: "webPath", 7: "dataPath" };
+/**
+ * Phones: one stacked column per lane, so boxes can grow (long titles wrap) without colliding. A stage that
+ * isn't listed (a future one) joins the last lane.
+ */
+const LANES: ["pythonPath" | "webPath" | "dataPath", number[]][] = [
+  ["pythonPath", [1, 2, 3]],
+  ["webPath", [4, 5, 6]],
+  ["dataPath", [7]],
+];
 
 /** Every stage `n` builds on, directly or not. */
 function ancestors(stages: TreeStage[], n: number, seen = new Set<number>()): Set<number> {
@@ -124,15 +123,13 @@ export function RoadmapTree({ stages, signedIn, labels }: { stages: TreeStage[];
         ? "next"
         : "idle";
 
-  const lines = (map: typeof WIDE, vertical: boolean) => (
+  const lines = (map: typeof WIDE) => (
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden>
       {edges.map(({ from, to }) => {
         const i = stages.findIndex((s) => s.stage === to);
         const [x1, y1] = pos(from, map, i);
         const [x2, y2] = pos(to, map, i);
-        const d = vertical
-          ? `M${x1} ${y1} C${x1} ${(y1 + y2) / 2} ${x2} ${(y1 + y2) / 2} ${x2} ${y2}`
-          : `M${x1} ${y1} C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
+        const d = `M${x1} ${y1} C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
         const state = edgeState(from, to);
         const src = stages.find((s) => s.stage === from);
         return (
@@ -157,25 +154,126 @@ export function RoadmapTree({ stages, signedIn, labels }: { stages: TreeStage[];
     </svg>
   );
 
+  /** One stage on the map. row: the phone layout (number on the left, text beside it). */
+  const node = (s: TreeStage, row = false) => {
+    const done = finished(s);
+    // Needs from another lane (e.g. Flask after Intermediate), spelled out where no line can show them.
+    const prev = LANES.find(([, l]) => l.includes(s.stage))?.[1];
+    const crossNeeds = row ? s.needs.filter((n) => !prev || prev[prev.indexOf(s.stage) - 1] !== n) : [];
+    return (
+      <button
+        type="button"
+        aria-pressed={s.stage === selected}
+        aria-controls="roadmap-detail"
+        onClick={() => setSelected(s.stage)}
+        className={cn(
+          "relative w-full rounded-[18px] border bg-card transition-[box-shadow,border-color,translate] duration-300 outline-none hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-ring/50 motion-reduce:transition-none [&>*]:transition-opacity",
+          row
+            ? "flex items-center gap-3 px-3 py-3 text-left"
+            : "grid justify-items-center gap-1.5 px-2.5 pt-3 pb-2.5 text-center",
+          s.stage === selected
+            ? "border-primary shadow-[0_0_0_3px_color-mix(in_oklab,var(--primary)_18%,transparent)]"
+            : "hover:border-foreground/30",
+          !related(s.stage) && "[&>*]:opacity-50 hover:[&>*]:opacity-100",
+        )}
+      >
+        {s.here && (
+          <span
+            className={cn(
+              "absolute -top-2.5 rounded-full bg-highlight px-2 py-0.5 text-[0.68rem] font-semibold whitespace-nowrap text-highlight-foreground",
+              row && "right-3",
+            )}
+          >
+            {labels.here}
+          </span>
+        )}
+        <span
+          className={cn(
+            "relative grid size-10 shrink-0 place-items-center rounded-full text-[0.95rem] font-semibold tabular-nums",
+            done && "bg-primary text-primary-foreground",
+          )}
+        >
+          {!done && <Ring value={signedIn ? s.done / s.total : 0} />}
+          {done ? <Check className="size-5" strokeWidth={3} aria-hidden /> : s.stage}
+        </span>
+        <span className={cn("grid gap-1", row ? "min-w-0 flex-1" : "justify-items-center")}>
+          <span className="text-[0.88rem] leading-tight font-semibold">{s.title}</span>
+          <span className="flex items-center gap-1 text-[0.75rem] text-muted-foreground tabular-nums">
+            {s.locked && <Lock className="size-3" aria-label={labels.locked} />}
+            {signedIn ? `${s.done}/${s.total}` : fill(labels.lessons, { count: s.total })}
+            {s.isFree && <span className="ml-1 font-semibold text-highlight-text">{labels.free}</span>}
+          </span>
+          {crossNeeds.length > 0 && (
+            <span className="text-[0.75rem] text-muted-foreground">
+              {labels.needs}: {crossNeeds.map(title).join(", ")}
+            </span>
+          )}
+        </span>
+      </button>
+    );
+  };
+
+  const placed = new Set(LANES.flatMap(([, l]) => l));
+  const lanes = LANES.map(
+    ([key, l], i) =>
+      [
+        key,
+        [
+          ...l.filter((n) => stages.some((s) => s.stage === n)),
+          ...(i === LANES.length - 1 ? stages.map((s) => s.stage).filter((n) => !placed.has(n)) : []),
+        ],
+      ] as const,
+  ).filter(([, l]) => l.length > 0);
+
   return (
     <div className="grid gap-6">
       <div role="group" aria-label={labels.tree} className="rounded-[22px] border bg-card">
-        {/* The map: lines underneath, one button per stage on top. */}
-        <div className="relative mx-3 mt-6 h-[680px] sm:mx-6 lg:mt-2 lg:h-[470px]">
-          <div className="lg:hidden">{lines(TALL, true)}</div>
-          <div className="max-lg:hidden">{lines(WIDE, false)}</div>
+        {/* Phones: lanes stacked top to bottom, each a column of stages joined by a short line. */}
+        <div className="grid gap-6 px-4 pt-5 pb-2 lg:hidden">
+          {lanes.map(([key, l]) => (
+            <section key={key} aria-label={labels[key]} className="grid gap-3">
+              <span className="inline-flex h-6 w-fit items-center rounded-full bg-muted px-2.5 text-[0.72rem] font-semibold text-muted-foreground">
+                {labels[key]}
+              </span>
+              <ol className="grid">
+                {l.map((n, k) => {
+                  const s = stages.find((x) => x.stage === n)!;
+                  const next = l[k + 1];
+                  const state =
+                    next !== undefined && stages.find((x) => x.stage === next)?.needs.includes(n)
+                      ? edgeState(n, next)
+                      : null;
+                  return (
+                    <li key={n} className="grid">
+                      {node(s, true)}
+                      {next !== undefined && (
+                        // The link to the next stage in this lane, under the number's ring.
+                        <span
+                          aria-hidden
+                          className={cn(
+                            "ml-[2.15rem] h-4 w-0.5 rounded-full transition-colors duration-300",
+                            state === "path" || state === "next" ? "bg-primary" : "bg-border",
+                          )}
+                        />
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+          ))}
+        </div>
+        {/* Wide screens, the map: lines underneath, one button per stage on top. */}
+        <div className="relative mx-6 mt-2 h-[470px] max-lg:hidden">
+          {lines(WIDE)}
           {stages.map((s, i) => {
             const [wx, wy] = pos(s.stage, WIDE, i);
-            const [tx, ty] = pos(s.stage, TALL, i);
-            const done = finished(s);
             const lane = LANE[s.stage];
             return (
               <div
                 key={s.stage}
-                style={
-                  { "--wx": `${wx}%`, "--wy": `${wy}%`, "--tx": `${tx}%`, "--ty": `${ty}%` } as React.CSSProperties
-                }
-                className="absolute top-(--ty) left-(--tx) w-[min(11rem,44%)] -translate-1/2 lg:top-(--wy) lg:left-(--wx) lg:w-[9.5rem]"
+                style={{ "--wx": `${wx}%`, "--wy": `${wy}%` } as React.CSSProperties}
+                className="absolute top-(--wy) left-(--wx) w-[9.5rem] -translate-1/2"
               >
                 {lane && (
                   // Pinned to its lane's first stage, so it can't drift away from (or under) the boxes.
@@ -183,40 +281,7 @@ export function RoadmapTree({ stages, signedIn, labels }: { stages: TreeStage[];
                     {labels[lane]}
                   </span>
                 )}
-                <button
-                  type="button"
-                  aria-pressed={s.stage === selected}
-                  aria-controls="roadmap-detail"
-                  onClick={() => setSelected(s.stage)}
-                  className={cn(
-                    "relative grid w-full justify-items-center gap-1.5 rounded-[18px] border bg-card px-2.5 pt-3 pb-2.5 text-center transition-[box-shadow,border-color,translate] duration-300 outline-none hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-ring/50 motion-reduce:transition-none [&>*]:transition-opacity",
-                    s.stage === selected
-                      ? "border-primary shadow-[0_0_0_3px_color-mix(in_oklab,var(--primary)_18%,transparent)]"
-                      : "hover:border-foreground/30",
-                    !related(s.stage) && "[&>*]:opacity-50 hover:[&>*]:opacity-100",
-                  )}
-                >
-                  {s.here && (
-                    <span className="absolute -top-2.5 rounded-full bg-highlight px-2 py-0.5 text-[0.68rem] font-semibold whitespace-nowrap text-highlight-foreground">
-                      {labels.here}
-                    </span>
-                  )}
-                  <span
-                    className={cn(
-                      "relative grid size-10 place-items-center rounded-full text-[0.95rem] font-semibold tabular-nums",
-                      done && "bg-primary text-primary-foreground",
-                    )}
-                  >
-                    {!done && <Ring value={signedIn ? s.done / s.total : 0} />}
-                    {done ? <Check className="size-5" strokeWidth={3} aria-hidden /> : s.stage}
-                  </span>
-                  <span className="text-[0.88rem] leading-tight font-semibold">{s.title}</span>
-                  <span className="flex items-center gap-1 text-[0.75rem] text-muted-foreground tabular-nums">
-                    {s.locked && <Lock className="size-3" aria-label={labels.locked} />}
-                    {signedIn ? `${s.done}/${s.total}` : fill(labels.lessons, { count: s.total })}
-                    {s.isFree && <span className="ml-1 font-semibold text-highlight-text">{labels.free}</span>}
-                  </span>
-                </button>
+                {node(s)}
               </div>
             );
           })}
